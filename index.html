@@ -10799,7 +10799,7 @@ on('screen',n=>{try{if(n==='me'){zqMe();setTimeout(zqMe,0)}}catch(e){}});
 (function(){try{const st_=document.createElement('style');st_.textContent=`
 #app .zq-mesky{position:absolute;left:0;right:0;top:0;height:520px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent)}
 #app .zq-mesky i{position:absolute;display:block}
-#app .zq-mesky .zq-moon{right:9%;top:70px;width:42px;height:42px}
+#app .zq-mesky .zq-moon{right:auto;left:62%;top:118px;width:40px;height:40px}  /* не під кнопкою теми (знімок автора з iPhone) */
 #app .zq-mesky .zq-town{height:120px;bottom:40px;opacity:.38}
 :root[data-theme="light"] #app .zq-mesky{opacity:.45}
 body.zq-on #app:has(.zq-mesky)>:not(.zq-mesky){position:relative;z-index:1}
@@ -10921,6 +10921,11 @@ on('item:render',()=>{setTimeout(zqCardScene,0);setTimeout(zqCardScene,200)});
 #app .zq-cscene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#120e26cc)}
 #app .zq-cscene small{position:absolute;left:12px;bottom:8px;z-index:1;font-size:13px;font-weight:700;color:#fff3d6;text-shadow:0 1px 6px #000}
 @media (max-height:700px){#app .zq-cscene{display:none}}
+`;document.head.appendChild(st_)}catch(e){}})();
+
+
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+body.nh-on::before,:root:not([data-theme="light"]) body.zq-on::before,:root:not([data-theme="light"]) body.zq-start::before{background:linear-gradient(180deg,#0b0a22d9,#0b0a2200)!important}
 `;document.head.appendChild(st_)}catch(e){}})();
 
 bootApp();bigLoad();
