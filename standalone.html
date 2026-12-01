@@ -22255,6 +22255,169 @@ function tyRun(root){try{if(!root||root.nodeType!==1)return;if(root.matches&&roo
     if(q.size)Promise.resolve().then(flush)}).observe(document.body,{childList:true,subtree:true,characterData:true});
   tyRun(document.body)}catch(e){}})();
 
+const NH_DAYS_UK=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],NH_DAYS_EN=['Mo','Tu','We','Th','Fr','Sa','Su'];
+function nhRnd(seed){let s=seed>>>0||1;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function nhSh(c,k){const n=parseInt(c.slice(1),16),f=v=>Math.min(255,Math.round(v*k));return '#'+[f(n>>16&255),f(n>>8&255),f(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+function nhWeek(){try{const ds=wgWeek(0),t=today();return ds.map(d=>{const on=d<=t&&wgActive(d);return d===t?(on?3:2):(on?1:0)})}catch(e){return [0,0,0,0,0,0,2]}}
+const NH_MAIL='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>';
+const NH_SPARK='M0-9C1-3 3-1 9 0 3 1 1 3 0 9-1 3-3 1-9 0-3-1-1-3 0-9z';
+function nhSceneSVG(lit){
+  const W=390,H=330,base=262,R=nhRnd(7),en=typeof uiEn==='function'&&uiEn(),DN=en?NH_DAYS_EN:NH_DAYS_UK;
+  const cols=[['#c96f4a','#a9573a'],['#e3b94f','#c49a35'],['#3f6f8f','#315a75'],['#b84a5a','#963a48'],['#6d8f5a','#577447'],['#d98b5f','#b8714a'],['#7a5aa0','#634784']];
+  const widths=[54,50,58,52,56,50,56],heights=[158,172,150,166,154,176,160],kinds=['mansard','curve','pediment','mansard','step','mansard','curve'];
+  let front='',refl='',glow='',plq='',x=7;const L=i=>lit[i]>0&&lit[i]!==2; // засвічено: 1 — минулий день, 3 — сьогодні вже зараховано
+  for(let i=0;i<7;i++){const w=widths[i],h=heights[i],y=base-h,[c,cs]=cols[i],k=kinds[i],cx=x+w/2,on_=L(i),winF=on_?'url(#nhLit)':'#1b1830';
+    front+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#nhFac)"/>`;
+    if(i===3||i===6)for(let yy=y+6;yy<base-30;yy+=6)front+=`<path d="M${x} ${yy}h${w}" stroke="${nhSh(c,.82)}" stroke-width=".6"/>`;
+    front+=`<rect x="${x+w-6}" y="${y}" width="6" height="${h}" fill="${cs}" opacity=".9"/>`;
+    if(k==='curve'){const top=y-26,d=`M${x} ${y}C${x} ${y-10},${x+10} ${y-10},${x+12} ${y-16}C${x+14} ${y-24},${cx-6} ${top},${cx} ${top}C${cx+6} ${top},${x+w-14} ${y-24},${x+w-12} ${y-16}C${x+w-10} ${y-10},${x+w} ${y-10},${x+w} ${y}`;
+      front+=`<path d="${d}Z" fill="${c}"/><path d="${d}" fill="none" stroke="#fff6ea" stroke-width="2.2"/><path d="M${cx-9} ${top+3}q9 -6 18 0q-4 3 -9 3q-5 0 -9 -3z" fill="#fbfaff"/><circle cx="${cx}" cy="${y-12}" r="5.5" fill="${winF}" stroke="#fff6ea" stroke-width="1.4"/>`}
+    else if(k==='step'){const st=6,n=4;let d=`M${x} ${y}`;for(let s=0;s<n;s++)d+=` v-${st} h${st}`;d+=` v-${st} h${w-2*st*n} v${st}`;for(let s=0;s<n;s++)d+=` h${st} v${st}`;d+='Z';
+      front+=`<path d="${d}" fill="${c}"/><path d="${d}" fill="none" stroke="#fff6ea" stroke-width="1.6"/>`;
+      for(let s=0;s<=n;s++)front+=`<rect x="${x+s*st-1}" y="${y-(s+1)*st-1.5}" width="${st+2}" height="2.6" fill="#fbfaff"/><rect x="${x+w-(s+1)*st-1}" y="${y-(s+1)*st-1.5}" width="${st+2}" height="2.6" fill="#fbfaff"/>`;
+      front+=`<rect x="${cx-6}" y="${y-(n+1)*st+4}" width="12" height="13" rx="6" fill="${winF}" stroke="#fff6ea" stroke-width="1.2"/>`}
+    else if(k==='mansard'){front+=`<path d="M${x-2} ${y}L${x+6} ${y-20}H${x+w-6}L${x+w+2} ${y}Z" fill="#8a3b33"/>`;
+      for(let t=0;t<4;t++)front+=`<path d="M${x+2+t*1.5} ${y-4-t*5}H${x+w-2-t*1.5}" stroke="#6e2c27" stroke-width="1"/>`;
+      front+=`<path d="M${x+4} ${y-22}H${x+w-4}l2 4q-6 3 -12 0q-7 3 -13 0q-6 3 -12 0l-2 -4z" fill="#fbfaff"/>`;
+      for(const dx of [x+12,x+w-22])front+=`<path d="M${dx-2} ${y-8}v-10l7 -6l7 6v10z" fill="#f2ece4"/><rect x="${dx+1}" y="${y-16}" width="8" height="8" fill="${winF}"/><path d="M${dx-3} ${y-18}l8 -7l8 7" stroke="#fbfaff" stroke-width="2.2" fill="none"/>`}
+    else{front+=`<polygon points="${x-2},${y} ${cx},${y-24} ${x+w+2},${y}" fill="${nhSh(c,.9)}"/><polyline points="${x-2},${y} ${cx},${y-24} ${x+w+2},${y}" fill="none" stroke="#fff6ea" stroke-width="2.4"/><path d="M${x+2} ${y-3}L${cx} ${y-23}L${x+w-2} ${y-3}l-3 1q-5 3 -9 0q-6 3 -11 0q-5 3 -10 0z" fill="#fbfaff" opacity=".95"/><circle cx="${cx}" cy="${y-9}" r="5" fill="${winF}" stroke="#fff6ea" stroke-width="1.4"/>`}
+    if(i%2===0){const chx=x+w-14,chy=y-30;front+=`<rect x="${chx}" y="${chy}" width="7" height="14" fill="#7a3a30"/><rect x="${chx-1}" y="${chy-2}" width="9" height="3" fill="#fbfaff"/>`;
+      if(on_)front+=`<path class="nh-smoke" d="M${chx+3} ${chy-4}q-6 -6 0 -12q6 -6 0 -12" stroke="#ffffff33" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+    front+=`<rect x="${x-2}" y="${y}" width="${w+4}" height="4" fill="#fff6ea"/><rect x="${x-2}" y="${y+4}" width="${w+4}" height="2" fill="#00000033"/>`;
+    for(let r=0;r<5;r++){const wy=y+12+r*27;if(wy+22>base-40)break;if(r>0)front+=`<rect x="${x}" y="${wy-6}" width="${w}" height="2" fill="#fff6ea" opacity=".75"/>`;
+      const ww=10,gap=(w-6-3*ww)/4;
+      for(let cc=0;cc<3;cc++){const wx=x+gap+cc*(ww+gap),on=(on_&&R()<.62)||R()<.12;
+        front+=`<rect x="${wx-1.5}" y="${wy-1.5}" width="${ww+3}" height="21" rx="1" fill="#fff6ea"/><rect x="${wx}" y="${wy}" width="${ww}" height="18" fill="${on?'url(#nhLit)':'#1a1730'}"/><path d="M${wx+ww/2} ${wy}v18M${wx} ${wy+6}h${ww}M${wx} ${wy+12}h${ww}" stroke="#fff6ea" stroke-width=".9"/><rect x="${wx-2.5}" y="${wy+18}" width="${ww+5}" height="2.4" fill="#fbfaff"/>`;
+        if(on){glow+=`<circle cx="${wx+ww/2}" cy="${wy+9}" r="15" fill="url(#nhGl)" opacity=".5"/>`;const q=R();
+          if(q<.35)front+=`<path transform="translate(${wx+ww/2} ${wy+9}) scale(.45)" d="${NH_SPARK}" fill="#fff"/>`;else if(q<.6)front+=`<rect x="${wx+ww/2-1.2}" y="${wy+11}" width="2.4" height="6" fill="#fff"/><circle class="nh-cdl" cx="${wx+ww/2}" cy="${wy+10}" r="1.4" fill="#ffd36e"/>`}}}
+    const gy=base-36;front+=`<rect x="${x}" y="${gy-4}" width="${w}" height="3" fill="#fff6ea" opacity=".9"/>`;
+    if(i===1||i===4){let st='';for(let t=0;t<Math.floor((w-4)/6);t++)st+=`<rect x="${x+2+t*6}" y="${gy}" width="3" height="8" fill="#fff"/>`;
+      front+=`<path d="M${x+1} ${gy}h${w-2}l-3 9h-${w-8}z" fill="#c23b4b"/>${st}<rect x="${x+4}" y="${gy+12}" width="12" height="16" fill="url(#nhLit)" opacity=".85"/>`}
+    const dx=cx-8,dy=base-28,st=lit[i];
+    front+=`<rect x="${dx-2}" y="${dy-2}" width="20" height="30" rx="9" fill="#fff6ea"/><rect x="${dx}" y="${dy}" width="16" height="28" rx="8" fill="${on_?nhSh(cs,.75):'#3b2a40'}"/><path d="M${dx} ${dy+8}a8 8 0 0 1 16 0z" fill="${on_?'url(#nhLit)':'#141226'}"/>`;
+    if(on_){glow+=`<circle cx="${cx}" cy="${dy+10}" r="${st===3?30:20}" fill="url(#nhGl)"/>`;
+      front+=`<circle cx="${cx}" cy="${dy+16}" r="5.2" fill="none" stroke="#2f6a45" stroke-width="2.8"/><circle cx="${cx-3}" cy="${dy+12}" r="1" fill="#e23a4a"/><circle cx="${cx+3.5}" cy="${dy+17}" r="1" fill="#e23a4a"/><path d="M${cx-2} ${dy+21}l2 -2l2 2" stroke="#e23a4a" stroke-width="1.4" fill="none"/>`}
+    if(st===2)plq+=`<rect class="nh-today" x="${dx-6}" y="${dy-6}" width="28" height="38" rx="13" fill="none" stroke="#ffb3d1" stroke-width="2" stroke-dasharray="3 3"/>`;
+    front+=`<rect x="${dx-4}" y="${base-2}" width="24" height="2.5" fill="#d9d2e6"/><rect x="${x+w-2}" y="${y+2}" width="1.6" height="${h-2}" fill="#00000040"/>`;
+    const rh=h*.55;refl+=`<rect x="${x}" y="${base+6}" width="${w}" height="${rh}" fill="${c}" opacity=".22"/>`;if(on_)refl+=`<rect x="${cx-4}" y="${base+10}" width="8" height="${rh*.9}" fill="url(#nhLane)" opacity=".9"/>`;
+    const tod=st>=2;plq+=`<rect x="${cx-10}" y="${base-41}" width="20" height="10" rx="3" fill="${tod?'#ffb3d1':'#1d1830'}" stroke="#fff6ea" stroke-width=".8"/><text x="${cx}" y="${base-33}" text-anchor="middle" font-size="7.5" font-weight="800" fill="${tod?'#3a0f24':'#f1ecff'}" font-family="-apple-system,system-ui,sans-serif">${DN[i]}</text>`;
+    x+=w}
+  let quay=`<rect x="0" y="${base}" width="${W}" height="7" fill="#4a4266"/>`;for(let t=0;t<44;t++)quay+=`<path d="M${t*9} ${base+1}h7M${t*9+4} ${base+4}h7" stroke="#ffffff1c" stroke-width="1"/>`;
+  for(const bx of [24,140,250,366])quay+=`<rect x="${bx}" y="${base-5}" width="5" height="6" rx="1.5" fill="#1b1631"/><rect x="${bx-1}" y="${base-7}" width="7" height="2.5" fill="#fbfaff"/>`;
+  let lamps='';for(const lx of [61,169,277])lamps+=`<ellipse cx="${lx}" cy="${base+3}" rx="24" ry="5" fill="#ffcf6e" opacity=".35"/><rect x="${lx-1.2}" y="${base-46}" width="2.4" height="46" fill="#1a1630"/><path d="M${lx-6} ${base-52}h12l-2 9h-8z" fill="#1a1630"/><circle cx="${lx}" cy="${base-47}" r="10" fill="url(#nhGl)"/><rect x="${lx-3.5}" y="${base-51}" width="7" height="7" rx="1" fill="#ffe7a3"/>`;
+  const ship=(sx,Ln,mh0,hull,stripe)=>{const wl=base+26;let g=`<path d="M${sx-Ln/2} ${wl-12}H${sx+Ln/2+10}L${sx+Ln/2} ${wl+4}H${sx-Ln/2+6}Z" fill="${hull}"/><rect x="${sx-Ln/2+2}" y="${wl-9}" width="${Ln}" height="3" fill="${stripe}"/><rect x="${sx-Ln/2}" y="${wl-16}" width="${Ln+6}" height="4" fill="#5a3a26"/>`;
+    for(let t=0;t<Math.floor(Ln/9);t++)g+=`<circle cx="${sx-Ln/2+8+t*9}" cy="${wl-4}" r="1.5" fill="#ffd36e" opacity=".8"/>`;
+    [sx-Ln*.22,sx+Ln*.2].forEach((mx,k)=>{const mh=mh0-k*18,ty=wl-16-mh;g+=`<rect x="${mx-1.6}" y="${ty}" width="3.2" height="${mh}" fill="#3a2418"/>`;
+      for(const yy of [wl-16-mh*.75,wl-16-mh*.45])g+=`<rect x="${mx-14}" y="${yy}" width="28" height="2" fill="#3a2418"/><path d="M${mx-13} ${yy+2}q13 9 26 0" fill="#f0e6d2" opacity=".25"/>`;
+      for(const end of [sx-Ln/2-4,sx+Ln/2+10]){g+=`<path d="M${mx} ${ty}L${end} ${wl-16}" stroke="#2a1c14" stroke-width=".6" opacity=".7"/>`;
+        for(let t=1;t<9;t++){const a=mx+(end-mx)*t/9,b=ty+(wl-16-ty)*t/9,cc=t%2?'#ffd36e':'#fff1b8';g+=`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.6" fill="${cc}" opacity=".25"/><circle class="nh-tw${t%3}" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="1.3" fill="${cc}"/>`}}
+      g+=`<path d="M${mx} ${ty-1}l8 3l-8 3z" fill="#c8102e"/>`});return g};
+  const ships=ship(70,92,118,'#3a2418','#e8d9b8')+ship(300,96,126,'#22303e','#d9e3ee');
+  let stars='',snow='',water='',back='';const R2=nhRnd(21);
+  for(let t=0;t<46;t++)stars+=`<circle class="nh-tw${t%3}" cx="${Math.round(R2()*W)}" cy="${Math.round(4+R2()*116)}" r="${[.6,.9,1.2,1.6][t%4]}" fill="#fff" opacity="${[.4,.7,1][t%3]}"/>`;
+  for(let t=0;t<40;t++)snow+=`<circle cx="${Math.round(R2()*W)}" cy="${Math.round(R2()*H)}" r="${[1,1.4,1.8][t%3]}" fill="#fff" opacity="${[.5,.7,.9][t%3]}"/>`;
+  for(let t=0;t<10;t++)water+=`<path d="M${Math.round(R2()*350)} ${base+12+t*7}h${16+Math.round(R2()*24)}" stroke="#ffffff22" stroke-width="1.4" stroke-linecap="round"/>`;
+  let bx=-6;while(bx<W){const w=26+Math.round(R2()*14),h=70+Math.round(R2()*40),y=200-h;back+=`<rect x="${bx}" y="${y}" width="${w}" height="${h}" fill="#221d3f"/>`;bx+=w+2}
+  back+='<path d="M300 92L304 40L308 92Z" fill="#1d1838"/><circle cx="304" cy="96" r="10" fill="#2a5a55"/><rect x="292" y="96" width="24" height="60" fill="#1d1838"/>';
+  const mp=Math.max(0,Math.min(1,window.NH_DAYP||0)),C=188.5;
+  const moon=`<g transform="translate(326 104) scale(.85)"><circle r="22" fill="#2a2550"/><path d="M0-22A22 22 0 0 1 0 22A12 22 0 0 0 0-22z" fill="#fff3d6"/><circle r="30" fill="none" stroke="#fff3d6" stroke-opacity=".15" stroke-width="3"/>${mp>0?`<circle r="30" fill="none" stroke="#ffb3d1" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(C*mp).toFixed(1)} ${C}" transform="rotate(-90)"/>`:''}</g>`;
+  let ti=lit.findIndex(v=>v>=2);if(ti<0)ti=6;let tx=7;for(let i=0;i<ti;i++)tx+=widths[i];tx+=widths[ti]/2;
+  const ff=`<path class="nh-trail" d="M150 150C210 90,${Math.min(360,tx+60)} 110,${tx} ${base-40}" fill="none" stroke="#ffe08a" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".85"/><g class="nh-ff" transform="translate(150 150) rotate(-15)"><circle r="22" fill="url(#nhFfg)"/><ellipse class="nh-wing" cx="-5" cy="-7" rx="7" ry="4" fill="#ffffff55" transform="rotate(-30)"/><ellipse class="nh-wing" cx="5" cy="-7" rx="7" ry="4" fill="#ffffff55" transform="rotate(30)"/><ellipse cx="0" cy="-3" rx="4" ry="6" fill="#2b2540"/><circle cx="-1.5" cy="-5" r="1.2" fill="#fff"/><circle cx="1.5" cy="-5" r="1.2" fill="#fff"/><ellipse cx="0" cy="5" rx="5" ry="6" fill="#fff3a0"/><path d="M-2 -9q-4 -6 -7 -6M2 -9q4 -6 7 -6" stroke="#2b2540" stroke-width="1.2" fill="none"/></g>`;
+  return `<svg class="nh-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="nhGl"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient>
+<radialGradient id="nhFfg"><stop offset="0" stop-color="#fff3a0"/><stop offset=".35" stop-color="#ffe066" stop-opacity=".6"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+<linearGradient id="nhFac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="nhLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffab5c"/></linearGradient>
+<linearGradient id="nhLane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf6e" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></linearGradient>
+<linearGradient id="nhSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a22"/><stop offset=".6" stop-color="#1c1648"/><stop offset="1" stop-color="#2e2058"/></linearGradient>
+<linearGradient id="nhAur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ff2c0" stop-opacity="0"/><stop offset=".35" stop-color="#5ff2c0" stop-opacity=".55"/><stop offset=".7" stop-color="#b48cff" stop-opacity=".5"/><stop offset="1" stop-color="#ff9ccf" stop-opacity="0"/></linearGradient>
+<linearGradient id="nhWat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1540"/><stop offset="1" stop-color="#0d0b22"/></linearGradient>
+<filter id="nhBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="nhBl2"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<rect width="${W}" height="${H}" fill="url(#nhSky)"/>${stars}
+<g class="nh-aur"><path d="M-20 70C80 20,160 110,260 50S380 40,420 80" stroke="url(#nhAur)" stroke-width="46" fill="none" filter="url(#nhBl)"/><path d="M-20 96C90 60,200 130,300 80S400 90,420 110" stroke="url(#nhAur)" stroke-width="22" fill="none" filter="url(#nhBl)" opacity=".7"/></g>
+${moon}<g opacity=".95">${back}</g>
+<rect x="0" y="${base}" width="${W}" height="70" fill="url(#nhWat)"/><g filter="url(#nhBl2)">${refl}</g>${water}
+<g class="nh-glow">${glow}</g>${front}${lamps}${quay}<rect x="0" y="${base-2}" width="${W}" height="4" fill="#4a3f6e"/>
+${ships}${plq}${ff}<g class="nh-snow"><g>${snow}</g><g transform="translate(0 -${H})">${snow}</g></g></svg>`}
+
+function nhSay(lit){const en=typeof uiEn==='function'&&uiEn(),n=lit.filter(v=>v===1||v===3).length,G=typeof wgGoal==='function'?wgGoal():5,todayOn=lit.includes(3);
+  if(en)return todayOn?`<b>Tonight's window is lit</b> — ${n} ${n===1?'night':'nights'} this week ✨`:`<b>One more window</b> — and ${n+1} ${n+1===1?'night':'nights'} this week ✨`;
+  return todayOn?`<b>Сьогоднішнє вікно світиться</b> — ${n} ${pluralUk(n,['ніч','ночі','ночей'])} цього тижня ✨`:(n?`<b>Ще одне вікно</b> — і ${n+1} ${pluralUk(n+1,['ніч','ночі','ночей'])} цього тижня ✨`:`<b>Засвіти перше вікно</b> цього тижня ✨`)}
+
+function nhHome(){try{const app=document.getElementById('app');if(!app||!app.querySelector('.nf-step')||app.querySelector('.nh-scene'))return;
+  const en=typeof uiEn==='function'&&uiEn(),lit=nhWeek();
+  try{const B=planBlocks();window.NH_DAYP=B.length?B.filter(b=>b.done).length/B.length:0}catch(e){window.NH_DAYP=0}
+  document.body.classList.add('nh-on');
+  const nm=S.name?esc(S.name)+' · ':'',day=(en?'Day ':'День ')+(typeof nfDayNo==='function'?nfDayNo():1),lv=typeof maxLv==='function'?maxLv():'A1';
+  const flag=typeof LANG_FLAG!=='undefined'&&LANG_FLAG[S.lang]?LANG_FLAG[S.lang]:'',code={en:'US',da:'DA'}[S.lang]||'';
+  const ini=esc(((S.name||'')+'').trim().charAt(0).toUpperCase()||'✦');
+  app.insertAdjacentHTML('afterbegin',`<section class="nh-scene" aria-label="${en?'Your Nyhavn street: a window for each day of this week':'Твоя вулиця Нюхавн: вікно за кожен день цього тижня'}">
+    ${nhSceneSVG(lit)}
+    <div class="nh-hd"><button class="nh-chip" onclick="meScreen()"><b class="nh-ava" aria-hidden="true">${ini}</b>${nm}${day}</button><button class="nh-chip" onclick="meScreen()">${flag}<span>${code} · ${lv}</span></button></div>
+    <p class="nh-say" aria-live="polite">${nhSay(lit)}</p></section>`);
+  {const sc=app.querySelector('.nh-scene'),r=sc.getBoundingClientRect();sc.style.marginTop=-(r.top+window.scrollY)+'px';sc.style.marginLeft=-r.left+'px';sc.style.width=document.documentElement.clientWidth+'px'}
+  const step=app.querySelector('.nf-step');
+  let known=0;try{known=typeof nxWordCounts==='function'?nxWordCounts().known:WORDS.filter(w=>w[S.lang]&&learned(w)).length}catch(e){}
+  const G=typeof wgGoal==='function'?wgGoal():5,n=lit.filter(v=>v===1||v===3).length;
+  const dots=Array.from({length:G},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+  const ws=typeof wsShow==='function'?wsShow():null;
+  const right=ws?`<button class="nh-tile nh-letter" onclick="nhLetter()"><span class="nh-seal" aria-hidden="true">${NH_MAIL}</span><b>${en?'A letter from Svitlyk':'Лист від Світлика'}</b><small>${en?'about last week':'про минулий тиждень'}</small></button>`
+    :`<button class="nh-tile" onclick="meScreen()"><span class="nh-lv">${lv}</span><b>${en?'Level':'Рівень'} ${lv}</b><small>${en?'progress and goal':'прогрес і мета'}</small></button>`;
+  step.insertAdjacentHTML('afterend',`<div class="nh-tiles"><button class="nh-tile" onclick="meScreen()"><b class="nh-big">${known} <span>${en?(known===1?'word':'words'):pluralUk(known,['слово','слова','слів'])}</span></b><span class="nh-dots" aria-hidden="true">${dots}</span><small>${typeof wgOf==='function'?wgOf(n,G):n+' / '+G} ${en?'this week':'цього тижня'}</small></button>${right}</div>`);
+  const eb=step.querySelector('.nf-eyebrow');if(eb&&!eb.querySelector('.nh-ring'))eb.insertAdjacentHTML('afterbegin',`<span class="nh-ring" style="--p:${Math.round((window.NH_DAYP||0)*100)}%" aria-hidden="true"></span>`);
+}catch(e){}}
+function nhLetter(){try{const r=wsShow&&wsShow();if(!r)return meScreen();const h=wsCardHTML(r);
+  bkSheet(`<span class="bk-pic" aria-hidden="true">${NH_MAIL}</span>`,typeof uiEn==='function'&&uiEn()?'A letter from Svitlyk':'Лист від Світлика',typeof uiEn==='function'&&uiEn()?'about last week':'про минулий тиждень',`<li class="nh-lt">${h}</li>`)}catch(e){meScreen()}}
+on('home:after',()=>setTimeout(nhHome,0));
+on('screen',k=>{if(k!=='home')document.body.classList.remove('nh-on')});
+
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+body.nh-on #app>.nf-hd{position:absolute!important;left:0;top:0;width:1px;height:1px;overflow:hidden;visibility:hidden!important;pointer-events:none}
+html.zi-note .nh-hd{visibility:hidden}
+body.nh-on #app .nf-stages,body.nh-on #app .wg-card,body.nh-on #app .ws-card,body.nh-on #app>.nf-lv,body.nh-on #app .sk-mini,body.nh-on #app .tp-plan,body.nh-on #app .tp-dup-h{display:none!important}
+.nh-scene{position:relative;margin:0 0 -34px;height:calc(352px + env(safe-area-inset-top,0px));overflow:hidden;border-radius:0 0 28px 28px;isolation:isolate;background:#0b0a22}
+.nh-svg{position:absolute;inset:auto 0 0 0;width:100%;height:330px;display:block}
+.nh-hd{position:absolute;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;justify-content:space-between;gap:8px;z-index:2}
+.nh-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px 6px 6px;border-radius:999px;font:700 14px var(--body,system-ui);color:#fff;background:#ffffff18;border:1px solid #ffffff2a;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-shadow:0 1px 8px #0008;cursor:pointer}
+.nh-chip:last-child{padding-left:13px}.nh-chip svg,.nh-chip img{width:18px;height:auto}
+.nh-ava{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#1a0f22;background:linear-gradient(135deg,#ff8fc0,#b48cff)}
+.nh-say{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:2;margin:0;max-width:calc(100% - 28px);width:max-content;padding:8px 14px;border-radius:14px;font-size:13.5px;line-height:1.3;color:#fff;text-align:center;background:#120f2aa8;border:1px solid #ffffff26;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nh-say b{color:#ffe08a}
+body.nh-on #app .nf-step{position:relative;z-index:3}
+:root:not([data-theme="light"]) body.nh-on{background:#1d1838}
+:root:not([data-theme="light"]) body.nh-on::after{background:linear-gradient(180deg,#151230 0%,#1d1840 45%,#271a44 100%)!important;opacity:1!important}
+:root:not([data-theme="light"]) body.nh-on #app .nf-step{background:linear-gradient(160deg,#ffffff1f,#ffffff08)!important;border:1px solid #ffffff2a!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 60px -24px #000,inset 0 1px 0 #ffffff30!important}
+body.nh-on #app .nf-step .nf-step-t{display:inline-block;background:linear-gradient(90deg,var(--ink,#fff) 20%,#ffd0e4 60%,#c9b8ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] body.nh-on #app .nf-step .nf-step-t{display:inline-block;background:none;color:var(--ink)}
+body.nh-on #app .nf-step .nf-cta{position:relative;overflow:hidden}
+body.nh-on #app .nf-step .nf-cta::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:60px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffffaa,transparent);animation:nhShine 4.5s ease-in-out 1.2s infinite;pointer-events:none}
+.nh-ring{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:7px;background:conic-gradient(var(--lime,#ffb3d1) var(--p),#ffffff26 0)}
+.nh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.nh-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px;border-radius:22px;text-align:left;font:inherit;color:var(--ink);background:var(--s1);border:1px solid var(--line);cursor:pointer}
+:root:not([data-theme="light"]) .nh-tile{background:#ffffff0c;border-color:#ffffff18;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nh-tile b{font-size:16px;line-height:1.2}.nh-tile small{color:var(--mut);font-size:13px}
+.nh-big{font:900 24px var(--display,system-ui)!important}.nh-big span{font-size:14px;color:var(--mut)}
+.nh-dots{display:flex;gap:5px}.nh-dots i{width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,transparent)}.nh-dots i.on{background:linear-gradient(#fff1b8,#ffab5c);box-shadow:0 0 10px #ffcf6e99}
+.nh-seal{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ffb3d1,#c2457a);box-shadow:0 4px 12px #c2457a88}.nh-seal svg{width:16px;height:16px}
+.nh-letter b{padding-right:36px}
+.nh-lv{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:900 13px var(--display,system-ui);color:var(--lime);background:color-mix(in srgb,var(--lime) 18%,transparent)}
+:root[data-theme="light"] .nh-lv{color:var(--ink);background:color-mix(in srgb,var(--lime) 30%,#fff)}
+.nh-lt{list-style:none}.nh-lt .ws-x{display:none}.nh-lt .ws-card{margin:0;background:none;border:0;padding:0}
+#tabbar button.on{border-radius:16px;background:color-mix(in srgb,var(--lime) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime) 40%,transparent),0 0 18px color-mix(in srgb,var(--lime) 30%,transparent)}
+@keyframes nhShine{0%,70%{left:-30%}100%{left:130%}}
+@keyframes nhFall{to{transform:translateY(330px)}}
+@keyframes nhTw{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes nhBob{0%,100%{transform:translate(150px,150px) rotate(-15deg)}50%{transform:translate(154px,142px) rotate(-10deg)}}
+@keyframes nhDash{to{stroke-dashoffset:-24}}
+@keyframes nhAur{0%,100%{transform:translateX(0);opacity:.9}50%{transform:translateX(-18px);opacity:1}}
+@keyframes nhSmoke{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:no-preference){
+ .nh-snow{animation:nhFall 14s linear infinite}
+ .nh-tw0{animation:nhTw 2.6s ease-in-out infinite}.nh-tw1{animation:nhTw 3.4s ease-in-out .8s infinite}.nh-tw2{animation:nhTw 4.2s ease-in-out 1.6s infinite}
+ .nh-ff{animation:nhBob 3.2s ease-in-out infinite}.nh-trail{animation:nhDash 1.6s linear infinite}.nh-today{animation:nhDash 2.4s linear infinite}
+ .nh-aur{animation:nhAur 12s ease-in-out infinite}.nh-smoke{animation:nhSmoke 3.6s ease-out infinite}.nh-cdl{animation:nhTw 1.8s ease-in-out infinite}}
+`;document.head.appendChild(st_)}catch(e){}})();
+
 bootApp();bigLoad();
 </script>
 </body>
