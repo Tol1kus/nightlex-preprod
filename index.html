@@ -11284,6 +11284,39 @@ on('result',()=>{zqTomorrow();setTimeout(zqTomorrow,400)});
 #app .le-say .mic-na{display:flex;gap:8px;align-items:flex-start;margin:10px 2px 0;font-size:13px;line-height:1.35;color:var(--mut)}#app .le-say .mic-na svg{width:16px;height:16px;flex:none;margin-top:1px;opacity:.8}
 `;document.head.appendChild(st_)}catch(e){}})();
 
+
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+#app .pic-q.pq-blur:not(.reveal){background:radial-gradient(120% 90% at 50% 40%,#3a3366,#221d40)!important;box-shadow:inset 0 0 0 1px #ffffff1a,0 12px 28px -16px #000}
+#app .pic-q.pq-blur:not(.reveal) img{opacity:.32!important;filter:blur(18px) saturate(1.4) brightness(.9)!important;mix-blend-mode:screen}
+#app .pic-q.reveal{background:linear-gradient(170deg,#f7f3ec,#ece6f6)!important;box-shadow:inset 0 0 0 1px #ffffff40,0 14px 30px -16px #000}
+#app .pic-q.reveal img,#app :is(.pic,.nf-wpic,.nf-xc>.pic) .pimg.ai-img{mix-blend-mode:multiply}
+:root{--pic:#EFEAF6}
+#app :is(.pic,.nf-wpic,.nf-xc>.pic) .pimg.ai-img{background:linear-gradient(170deg,#f7f3ec,#ece6f6)!important;box-shadow:0 10px 24px -14px #000}
+`;document.head.appendChild(st_)}catch(e){}})();
+
+
+{const _dsL=distractors;distractors=function(w,key,n=3){const pool=_dsL.call(this,w,key,n+8);try{if(pool.length<=n)return pool;
+  const L=x=>String((x&&x[key])||'').length,t=L(w);
+  return pool.map((x,i)=>({x,s:Math.abs(L(x)-t)/Math.max(4,t)+i*.04})).sort((a,b)=>a.s-b.s).slice(0,n).map(o=>o.x)}catch(e){return pool.slice(0,n)}}}
+
+
+if(typeof renderBuild==='function'){const _rbA1=renderBuild;renderBuild=function(it){try{const lv=typeof hardLv==='function'?hardLv():0,s=it&&it.w&&it.w.sent&&it.w.sent[S.lang],g=s&&parseGap(s);
+  if(lv<1&&g&&!it.bank&&tokens(g.full).filter(t=>normTok(t)).length>7&&typeof renderFill==='function'){it.kind='fill';return renderFill(it)}}catch(e){}return _rbA1.apply(this,arguments)}}
+
+
+function zqMemoFold(id){try{const m=document.querySelector('#app .st-card.st-memo');if(!m||m.closest('.zq-memo-mini'))return;
+  const L=S.lang,T=S.zqTip=S.zqTip||{},R=T[L]=T[L]||{},r=R[id]=R[id]||{n:0,d:''};if(r.d!==today()){r.n++;r.d=today();try{save()}catch(e){}}
+  if(r.n<=3)return;const ttl=((m.querySelector('small')||{}).textContent||'').trim()||'Як краще запам\'ятати';
+  const d=document.createElement('details');d.className='zq-memo-mini';d.innerHTML=`<summary>${typeof icn==='function'?icn('bulb'):'💡'}<span>${esc(ttl)}</span></summary>`;m.replaceWith(d);d.appendChild(m)}catch(e){}}
+if(typeof stepTip==='function'){const _stMemo=stepTip;stepTip=function(id){const r=_stMemo.apply(this,arguments);zqMemoFold(id);setTimeout(()=>zqMemoFold(id),0);return r}}
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+#app .zq-memo-mini{margin:10px 0 0;border-radius:16px;border:1px dashed #ffffff26;padding:0}
+#app .zq-memo-mini>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--mut)}
+#app .zq-memo-mini>summary::-webkit-details-marker{display:none}#app .zq-memo-mini>summary svg{width:16px;height:16px;color:#ffd58a}
+#app .zq-memo-mini>summary::after{content:"›";margin-left:auto;transition:transform .2s}#app .zq-memo-mini[open]>summary::after{transform:rotate(90deg)}
+#app .zq-memo-mini[open]>.st-memo{border:0!important;margin-top:0!important}#app .zq-memo-mini>.st-memo>small{display:none}
+`;document.head.appendChild(st_)}catch(e){}})();
+
 bootApp();bigLoad();
 </script>
 </body>
