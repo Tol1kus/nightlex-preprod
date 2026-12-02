@@ -22622,35 +22622,54 @@ body.zq-on .dv-row .dv-tile img{width:100%;height:100%;object-fit:cover}
 `;document.head.appendChild(st_)}catch(e){}})();
 
 
-function zqSkylineSVG(){ // 1.12.2026 v3 (автор: «квадрати в квадратах»): вікна з рамами й перетинками і теплим ореолом, двері, ліхтарі на набережній, човен; відблиски — м'які мерехтливі смуги
-  const C=['#3b2f5e','#4d3157','#2f3a5e','#56324c','#3a2f55','#2f4058','#4a2c52','#36325c','#523050','#2f3b5c','#46305a','#35345e','#3d2d4f','#2c3656'];
-  let r=7,g='',w='',gl='',rf='',x=0,i=0;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const sh=(c,k)=>c;
-  while(x<600){let wd=32+Math.round(rnd()*14);if(600-x-wd<32)wd=600-x;const h=92+Math.round(rnd()*42),y=170-h,c=C[i%C.length],kind=i%4;
-    if(kind===0)g+=`<path d="M${x} ${y}L${x+wd/2} ${y-20}L${x+wd} ${y}Z" fill="${c}"/><path d="M${x+wd/2-3} ${y-9}a3 3 0 0 1 6 0v5h-6z" fill="#1b1836"/>`;
-    else if(kind===1){const st=wd/5;g+=`<path d="M${x} ${y}v-6h${st}v-6h${st}v-6h${st}v6h${st}v6h${st}v6z" fill="${c}"/>`}
-    else if(kind===2)g+=`<path d="M${x-1} ${y}h${wd+2}l-6-14h-${wd-10}z" fill="${c}" opacity=".92"/><rect x="${x+wd/2-4}" y="${y-11}" width="8" height="7" rx="1" fill="#ffd58a" opacity=".8"/>`;
-    else g+=`<path d="M${x} ${y}q${wd/2} -24 ${wd} 0z" fill="${c}"/>`;
-    g+=`<rect x="${x}" y="${y}" width="${wd}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${wd}" height="2" fill="#ffffff" opacity=".07"/><rect x="${x+wd-7}" y="${y-(kind===0?15:11)}" width="5" height="12" fill="${c}"/>`;
-    const dx=x+wd/2-4;g+=`<path d="M${dx} 170v-13a4 4 0 0 1 8 0v13z" fill="#1d1934" stroke="#ffffff22" stroke-width=".6"/>`;
-    if(rnd()<.45)g+=`<circle cx="${dx+4}" cy="152" r="2.4" fill="#ffd58a" opacity=".85"/>`;
-    const cols=wd>40?3:2,ww=Math.min(9,(wd-8-(cols-1)*5)/cols),gap=(wd-cols*ww)/(cols+1);
-    for(let row=0;row<3;row++)for(let k=0;k<cols;k++){const on=rnd()<.45,wx=x+gap+k*(ww+gap),wy=y+14+row*24,wh=13;if(wy+wh>150)continue;
-      if(on)gl+=`<circle cx="${(wx+ww/2).toFixed(1)}" cy="${wy+wh/2}" r="11" fill="url(#zg)"/>`;
-      w+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="${ww.toFixed(1)}" height="${wh}" rx="1.2" fill="${on?'url(#zw)':'#1b1836'}" stroke="#f3ecdf" stroke-opacity="${on?.55:.18}" stroke-width=".8"/>`+
-        `<path d="M${(wx+ww/2).toFixed(1)} ${wy}v${wh}M${wx.toFixed(1)} ${wy+wh*.45}h${ww.toFixed(1)}" stroke="${on?'#c98a3a':'#f3ecdf'}" stroke-opacity="${on?.6:.14}" stroke-width=".7"/>`+
-        `<rect x="${(wx-1).toFixed(1)}" y="${wy+wh}" width="${(ww+2).toFixed(1)}" height="1.6" fill="#f3ecdf" opacity=".22"/>`;
-      if(on){const rx_=(wx+ww/2).toFixed(1),ry=178+(150-wy)*.22;for(let s=0;s<4;s++)rf+=`<rect x="${(wx+ww/2-ww*(.55-s*.1)).toFixed(1)}" y="${(ry+s*5).toFixed(1)}" width="${(ww*(1.1-s*.2)).toFixed(1)}" height="1.6" rx=".8" fill="#ffd58a" opacity="${(.32-s*.07).toFixed(2)}"/>`}}
+function zqSkylineSVG(city,light){ // 2.12.2026 v4 (автор: «картинку нічного Нюгавна чи Нью-Йорка… універсальну для білого фона»):
+  const ny=city==='ny',P=light?{C:['#c9bde8','#e6c6dc','#bccbe8','#efcbd2','#d2c4ee','#c4d6ea','#e2c9e6','#cbc6ee'],door:'#9c8fc6',off:'#b3a7d9',fr:'#ffffff',fro:.5,
+      wa1:'#d8cff0',wa2:'#c6bbe6',quay:'#a99cd4',post:'#8d80bd',ripple:'#8d80bd',hull:'#8d80bd',sail:'#b9aee0',edge:'#ffffff',edgeO:.35,glow:'#ffb35c',win2:'#ffbf66'}
+    :{C:['#3b2f5e','#4d3157','#2f3a5e','#56324c','#3a2f55','#2f4058','#4a2c52','#36325c','#523050','#2f3b5c','#46305a','#35345e'],door:'#1d1934',off:'#1b1836',fr:'#f3ecdf',fro:.18,
+      wa1:'#1d1b3e',wa2:'#0e0c20',quay:'#4a4270',post:'#1b1836',ripple:'#c9b8ff',hull:'#2a2140',sail:'#3b3160',edge:'#ffffff',edgeO:.07,glow:'#ffd58a',win2:'#ffc768'};
+  let r=ny?11:7,g='',w='',gl='',rf='',x=0,i=0;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+  while(x<600){let wd=(ny?26:32)+Math.round(rnd()*(ny?22:14));if(600-x-wd<(ny?26:32))wd=600-x;
+    const h=ny?(i%3===1?150:96)+Math.round(rnd()*(i%3===1?16:50)):92+Math.round(rnd()*42),y=170-h,c=P.C[i%P.C.length],kind=i%4;
+    if(ny){ // дахи хмарочосів: шпиль, уступи, водонапірна бочка, антена
+      if(kind===0)g+=`<path d="M${x+wd*.3} ${y}L${x+wd/2} ${y-26}L${x+wd*.7} ${y}Z" fill="${c}"/><path d="M${x+wd/2} ${y-26}v-14" stroke="${c}" stroke-width="1.6"/><circle cx="${x+wd/2}" cy="${y-40}" r="1.6" fill="#ff7a7a"/>`;
+      else if(kind===1)g+=`<rect x="${x+wd*.15}" y="${y-12}" width="${wd*.7}" height="12" fill="${c}"/><rect x="${x+wd*.3}" y="${y-22}" width="${wd*.4}" height="10" fill="${c}"/>`;
+      else if(kind===2)g+=`<path d="M${x+wd-14} ${y}v-6M${x+wd-6} ${y}v-6" stroke="${P.post}" stroke-width="1.2"/><path d="M${x+wd-16} ${y-6}h12v-9l-6-4-6 4z" fill="${P.post}"/>`;
+      else g+=`<path d="M${x+wd*.35} ${y}v-18" stroke="${c}" stroke-width="2"/>`;
+      g+=`<rect x="${x}" y="${y}" width="${wd}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${wd}" height="2" fill="${P.edge}" opacity="${P.edgeO}"/><rect x="${x+wd-1}" y="${y}" width="1" height="${h}" fill="#000" opacity=".12"/>`;
+      const cols=Math.max(2,Math.floor((wd-6)/9)),ww=5,gap=(wd-cols*ww)/(cols+1);
+      for(let wy=y+8;wy<160;wy+=12)for(let k=0;k<cols;k++){const on=rnd()<.38,wx=x+gap+k*(ww+gap);
+        w+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="${ww}" height="7" rx=".6" fill="${on?'url(#zw)':P.off}" opacity="${on?1:.8}"/>`;
+        if(on&&wy>110&&rnd()<.5)rf+=`<rect x="${(wx-1).toFixed(1)}" y="${(178+(170-wy)*.3).toFixed(1)}" width="${ww+2}" height="1.5" rx=".7" fill="${P.glow}" opacity=".3"/>`}
+    }else{ // будиночки Нюгавна: щипці, сходинки, мансарди, хвилясті фронтони
+      if(kind===0)g+=`<path d="M${x} ${y}L${x+wd/2} ${y-20}L${x+wd} ${y}Z" fill="${c}"/><path d="M${x+wd/2-3} ${y-9}a3 3 0 0 1 6 0v5h-6z" fill="${P.door}"/>`;
+      else if(kind===1){const st=wd/5;g+=`<path d="M${x} ${y}v-6h${st}v-6h${st}v-6h${st}v6h${st}v6h${st}v6z" fill="${c}"/>`}
+      else if(kind===2)g+=`<path d="M${x-1} ${y}h${wd+2}l-6-14h-${wd-10}z" fill="${c}" opacity=".92"/><rect x="${x+wd/2-4}" y="${y-11}" width="8" height="7" rx="1" fill="${P.glow}" opacity=".8"/>`;
+      else g+=`<path d="M${x} ${y}q${wd/2} -24 ${wd} 0z" fill="${c}"/>`;
+      g+=`<rect x="${x}" y="${y}" width="${wd}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${wd}" height="2" fill="${P.edge}" opacity="${P.edgeO}"/><rect x="${x+wd-7}" y="${y-(kind===0?15:11)}" width="5" height="12" fill="${c}"/>`;
+      const dx=x+wd/2-4;g+=`<path d="M${dx} 170v-13a4 4 0 0 1 8 0v13z" fill="${P.door}" stroke="${P.fr}" stroke-opacity=".2" stroke-width=".6"/>`;
+      if(rnd()<.45)g+=`<circle cx="${dx+4}" cy="152" r="2.4" fill="${P.glow}" opacity=".85"/>`;
+      const cols=wd>40?3:2,ww=Math.min(9,(wd-8-(cols-1)*5)/cols),gap=(wd-cols*ww)/(cols+1);
+      for(let row=0;row<3;row++)for(let k=0;k<cols;k++){const on=rnd()<.45,wx=x+gap+k*(ww+gap),wy=y+14+row*24,wh=13;if(wy+wh>150)continue;
+        if(on)gl+=`<circle cx="${(wx+ww/2).toFixed(1)}" cy="${wy+wh/2}" r="11" fill="url(#zg)"/>`;
+        w+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="${ww.toFixed(1)}" height="${wh}" rx="1.2" fill="${on?'url(#zw)':P.off}" stroke="${P.fr}" stroke-opacity="${on?.55:P.fro}" stroke-width=".8"/>`+
+          `<path d="M${(wx+ww/2).toFixed(1)} ${wy}v${wh}M${wx.toFixed(1)} ${wy+wh*.45}h${ww.toFixed(1)}" stroke="${on?'#c98a3a':P.fr}" stroke-opacity="${on?.6:P.fro*.8}" stroke-width=".7"/>`;
+        if(on){const ry=178+(150-wy)*.22;for(let s=0;s<4;s++)rf+=`<rect x="${(wx+ww/2-ww*(.55-s*.1)).toFixed(1)}" y="${(ry+s*5).toFixed(1)}" width="${(ww*(1.1-s*.2)).toFixed(1)}" height="1.6" rx=".8" fill="${P.glow}" opacity="${(.32-s*.07).toFixed(2)}"/>`}}}
     x+=wd;i++}
-  let qs='';for(let lx=40;lx<600;lx+=140)qs+=`<path d="M${lx} 170v-24" stroke="#1b1836" stroke-width="2"/><circle cx="${lx}" cy="144" r="3" fill="#fff1c4"/><circle cx="${lx}" cy="144" r="12" fill="url(#zg)"/><rect x="${lx-1}" y="180" width="2" height="14" rx="1" fill="#ffd58a" opacity=".25"/>`;
-  const boat=`<g transform="translate(470 0)"><path d="M0 176h70l-9 9H8z" fill="#2a2140" stroke="#c9b8ff44" stroke-width=".8"/><path d="M34 176V122" stroke="#c9b8ff88" stroke-width="1.4"/><path d="M34 126l22 46H34z" fill="#3b3160" opacity=".9"/><path d="M34 124L6 172M34 124l30 48" stroke="#c9b8ff55" stroke-width=".6"/><circle cx="34" cy="121" r="1.8" fill="#ffd58a"/>${[0,1,2,3,4].map(k=>`<circle cx="${8+k*6.5}" cy="${172-k*12}" r="1.1" fill="#ffd58a" opacity=".8"/>`).join('')}</g>`;
+  let qs='';for(let lx=40;lx<600;lx+=140)qs+=`<path d="M${lx} 170v-24" stroke="${P.post}" stroke-width="2"/><circle cx="${lx}" cy="144" r="3" fill="#fff1c4"/><circle cx="${lx}" cy="144" r="12" fill="url(#zg)"/><rect x="${lx-1}" y="180" width="2" height="14" rx="1" fill="${P.glow}" opacity=".25"/>`;
+  const boat=ny // пором з вогниками / вітрильник
+    ?`<g transform="translate(455 0)"><path d="M0 178h84l-8 8H6z" fill="${P.hull}"/><rect x="12" y="168" width="58" height="10" rx="2" fill="${P.sail}"/><rect x="24" y="161" width="30" height="7" rx="2" fill="${P.sail}"/>${[0,1,2,3,4,5].map(k=>`<rect x="${16+k*9}" y="171" width="5" height="4" rx="1" fill="${P.glow}" opacity=".9"/>`).join('')}</g>`
+    :`<g transform="translate(470 0)"><path d="M0 176h70l-9 9H8z" fill="${P.hull}"/><path d="M34 176V122" stroke="${P.post}" stroke-width="1.4"/><path d="M34 126l22 46H34z" fill="${P.sail}" opacity=".9"/><path d="M34 124L6 172M34 124l30 48" stroke="${P.post}" stroke-opacity=".5" stroke-width=".6"/><circle cx="34" cy="121" r="1.8" fill="${P.glow}"/></g>`;
   const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220"><defs>`+
-    `<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1b3e"/><stop offset="1" stop-color="#0e0c20"/></linearGradient>`+
-    `<linearGradient id="zw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0"/><stop offset="1" stop-color="#ffc768"/></linearGradient>`+
-    `<radialGradient id="zg"><stop offset="0" stop-color="#ffd58a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>`+
-    `${g}${gl}${w}<rect y="170" width="600" height="50" fill="url(#wa)"/><rect y="169" width="600" height="3" fill="#4a4270"/>${qs}${rf}`+
-    `<path d="M30 200h60M150 206h90M300 196h70M420 212h80M520 204h50" stroke="#c9b8ff" stroke-opacity=".1" stroke-linecap="round"/>${boat}</svg>`;
+    `<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.wa1}"/><stop offset="1" stop-color="${P.wa2}"/></linearGradient>`+
+    `<linearGradient id="zw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d0"/><stop offset="1" stop-color="${P.win2}"/></linearGradient>`+
+    `<radialGradient id="zg"><stop offset="0" stop-color="${P.glow}" stop-opacity="${light?.45:.35}"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient></defs>`+
+    `${g}${gl}${w}<rect y="170" width="600" height="50" fill="url(#wa)"/><rect y="169" width="600" height="3" fill="${P.quay}"/>${qs}${rf}`+
+    `<path d="M30 200h60M150 206h90M300 196h70M420 212h80M520 204h50" stroke="${P.ripple}" stroke-opacity="${light?.25:.1}" stroke-linecap="round"/>${boat}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(s)}")`}
-try{document.documentElement.style.setProperty('--zq-sky',zqSkylineSVG())}catch(e){}
+let ZQ_SKY_K='';function zqSkySync(){try{const lt=document.documentElement.dataset.theme==='light',c=(typeof S!=='undefined'&&S.lang==='en')?'ny':'cph',k=c+(lt?'L':'D');
+  if(k!==ZQ_SKY_K){ZQ_SKY_K=k;document.documentElement.style.setProperty('--zq-sky',zqSkylineSVG(c,lt))}}catch(e){}}
+zqSkySync();if(typeof on==='function')on('screen',zqSkySync);
+if(typeof applyTheme==='function'){const _atSky=applyTheme;applyTheme=function(){const v=_atSky.apply(this,arguments);zqSkySync();return v}}
 const ZQ_FLAG_UA='<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#0057b7"/><rect y="10" width="30" height="10" fill="#ffd700"/></svg>';
 function zqStart(){try{const r=document.querySelector('#app .nf-launch');if(!r)return;document.body.classList.add('zq-start');
   if(!r.querySelector('.zq-sky'))r.insertAdjacentHTML('afterbegin','<div class="zq-sky" aria-hidden="true"><i class="zq-aur"></i><i class="zq-aur b"></i><i class="zq-stars"></i><i class="zq-moon"></i><i class="zq-shoot"></i><i class="zq-town"></i></div>');
@@ -22670,7 +22689,7 @@ on('screen',()=>{try{if(!document.querySelector('#app .nf-launch,#app .ds-goalsc
 .zq-shoot{left:20%;top:16%;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;transform:rotate(-24deg)}
 .zq-stars{inset:0;background-image:radial-gradient(1.4px 1.4px at 8% 12%,#fff9,transparent),radial-gradient(1px 1px at 22% 30%,#fffa,transparent),radial-gradient(1.6px 1.6px at 76% 9%,#fff,transparent),radial-gradient(1px 1px at 64% 24%,#fff8,transparent),radial-gradient(1.2px 1.2px at 90% 36%,#fff9,transparent),radial-gradient(1px 1px at 40% 6%,#fff7,transparent),radial-gradient(1.3px 1.3px at 52% 42%,#fff6,transparent),radial-gradient(1px 1px at 14% 50%,#fff6,transparent),radial-gradient(1.2px 1.2px at 84% 58%,#fff5,transparent)}
 .zq-town{left:0;right:0;bottom:0;height:min(26vh,220px);background:var(--zq-sky) bottom left/auto 100% repeat-x;opacity:.9;-webkit-mask:linear-gradient(180deg,transparent,#000 30%);mask:linear-gradient(180deg,transparent,#000 30%)}
-:root[data-theme="light"] .zq-town{opacity:.35}
+:root[data-theme="light"] .zq-town{opacity:.95}
 :root:not([data-theme="light"]) body.zq-start{background:#141226}
 :root:not([data-theme="light"]) body.zq-start::after{background:linear-gradient(180deg,#141226 0%,#1d1838 55%,#271a44 100%)!important;opacity:1!important}
 body.zq-start #app .nf-lang{background:linear-gradient(160deg,#3a3060e6,#241d40e0)!important;border:1px solid #ffffff22!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px -22px #000,inset 0 1px 0 #ffffff22}
@@ -22775,7 +22794,7 @@ if(typeof nfGuide==='function'){const _o=nfGuide;nfGuide=function(){const v=_o.a
 
 
 function zqMe(){try{const a=document.getElementById('app'),me=a&&a.querySelector('.nf-me');if(!me||a.querySelector('.zq-mesky'))return;
-  a.insertAdjacentHTML('afterbegin',`<div class="zq-mesky" aria-hidden="true"><i class="zq-aur"></i><i class="zq-stars"></i><i class="zq-moon"></i>${S.lang==='en'?'':'<i class="zq-town"></i>'}</div>`)}catch(e){}}  // курс США — без данського силуету
+  a.insertAdjacentHTML('afterbegin',`<div class="zq-mesky" aria-hidden="true"><i class="zq-aur"></i><i class="zq-stars"></i><i class="zq-moon"></i><i class="zq-town"></i></div>`)}catch(e){}}  // 2.12.2026: курс США — свій силует Нью-Йорка (zqSkylineSVG 'ny')
 on('screen',n=>{try{if(n==='me'){zqMe();setTimeout(zqMe,0)}}catch(e){}});
 (function(){try{const st_=document.createElement('style');st_.textContent=`
 #app .zq-mesky{position:absolute;left:0;right:0;top:0;height:520px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent)}
@@ -23011,26 +23030,6 @@ body.in-session #app .build-line .wtile.off{border-style:dashed!important}
 `;document.head.appendChild(st_)}catch(e){}})();
 
 
-const ZQ_AU_MAX=12000;let ZQ_AU_T0=0;
-function zqAudioBusy(){try{if(typeof SS==='undefined'||!SS||!document.body.classList.contains('in-session'))return false;
-  const a=typeof AU!=='undefined'&&AU.cur,on=!!(a&&!a.paused&&!a.ended)||!!(window.speechSynthesis&&speechSynthesis.speaking);
-  if(!on){ZQ_AU_T0=0;return false}if(!ZQ_AU_T0)ZQ_AU_T0=Date.now();return Date.now()-ZQ_AU_T0<ZQ_AU_MAX}catch(e){return false}}
-function zqIsNext(b){if(!b||b.tagName!=='BUTTON')return false;if(b.classList.contains('an-next')||b.id==='nextBtn')return true;
-  const oc=b.getAttribute('onclick')||'';if(/nextItem\(/.test(oc))return true;return /^\s*(далі|next|continue)(?![a-zа-яіїєґ])/i.test(b.textContent||'')}
-function zqAuTick(){const busy=zqAudioBusy();document.documentElement.classList.toggle('zq-au',busy);
-  if(busy)document.querySelectorAll('#app button').forEach(b=>{if(zqIsNext(b))b.classList.add('zq-au-wait')});
-  else document.querySelectorAll('.zq-au-wait').forEach(b=>b.classList.remove('zq-au-wait'))}
-setInterval(zqAuTick,150);
-document.addEventListener('click',e=>{try{const b=e.target&&e.target.closest&&e.target.closest('button');if(!zqIsNext(b)||!zqAudioBusy())return;
-  e.preventDefault();e.stopImmediatePropagation();b.classList.add('zq-au-wait');b.classList.remove('zq-au-nope');void b.offsetWidth;b.classList.add('zq-au-nope')}catch(_){}},true);
-if(typeof nextItem==='function'){const _niA=nextItem;nextItem=function(){if(zqAudioBusy()&&!(SS&&SS.sim))return;return _niA.apply(this,arguments)}}
-(function(){try{const st_=document.createElement('style');st_.textContent=`
-.zq-au-wait{opacity:.55!important;filter:saturate(.6);position:relative}
-html.zq-au .zq-au-wait::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:zqAuSpin .8s linear infinite}
-.zq-au-nope{animation:zqAuNope .32s ease}
-@keyframes zqAuSpin{to{transform:rotate(360deg)}}
-@keyframes zqAuNope{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-`;document.head.appendChild(st_)}catch(e){}})();
 
 
 (function(){try{const st_=document.createElement('style');st_.textContent=`
