@@ -11321,6 +11321,47 @@ if(typeof stepTip==='function'){const _stMemo=stepTip;stepTip=function(id){const
 #app .zq-memo-mini[open]>.st-memo{border:0!important;margin-top:0!important}#app .zq-memo-mini>.st-memo>small{display:none}
 `;document.head.appendChild(st_)}catch(e){}})();
 
+
+function zqDays(a,b){try{return Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)}catch(e){return 0}}
+function zqLearnedN(){try{return Object.keys((S.srs||{})[S.lang]||{}).length}catch(e){return 0}}
+function zqPauseOn(){const p=S.pause;return !!(p&&p.to&&today()<=p.to)}
+function zqPauseEnd(){try{const p=S.pause;if(!p)return;const used=Math.max(0,zqDays(p.from,today()<p.to?today():p.to));
+  if(used>0)for(const L in (S.srs||{})){const R=S.srs[L]||{};for(const k in R){const x=R[k];if(x&&x.due&&x.due>=p.from)x.due=addDaysFrom(x.due,used)}}  // повтори паузи — вперед
+  S.streak=Math.max(S.streak|0,p.streak|0);delete S.pause;try{save()}catch(e){}}catch(e){}}
+function zqPauseStart(n){try{S.pause={from:today(),to:addDays(n),streak:S.streak|0};save();toast((typeof uiEn==='function'&&uiEn())?`Pause until ${zqDate(S.pause.to)} — your streak is safe`:`Пауза до ${zqDate(S.pause.to)} — серія збережена`);settingsScreen()}catch(e){}}
+function zqPauseCancel(){zqPauseEnd();try{settingsScreen()}catch(e){}}
+function zqDate(d){try{const [y,m,dd]=d.split('-');return `${+dd}.${m}`}catch(e){return d}}
+(function(){try{const p=S.pause;if(!p)return;const t=today();
+  if(t<=addDaysFrom(p.to,1)){S.streak=Math.max(S.streak|0,p.streak|0);if(!S.lastDay||S.lastDay<addDays(-1))S.lastDay=addDays(-1)}
+  if(t>p.to)zqPauseEnd()}catch(e){}})();
+(function(){try{const t=today();if(S.zqBack&&S.zqBack.d===t)return;const last=S.zqLast||S.lastDay;if(!last||last>=t||S.pause)return;
+  const gap=zqDays(last,t);if(gap>=3&&zqLearnedN()>=4){S.zqBack={d:t,gap};try{save()}catch(e){}}}catch(e){}})();
+on('session:end',()=>{try{S.zqLast=today();if(S.pause)zqPauseEnd()}catch(e){}});
+function zqRefreshWords(){try{const R=(S.srs||{})[S.lang]||{};return Object.keys(R).filter(k=>R[k]&&R[k].due).sort((a,b)=>R[a].due<R[b].due?-1:1).map(k=>WORDS.find(w=>w.id===k)).filter(w=>w&&w[S.lang]).slice(0,8)}catch(e){return []}}
+function zqRefresh(){try{const ws=zqRefreshWords();if(!ws.length)return;const items=ws.map(w=>({kind:reviewKind(w),w,toUk:dirToUk(),phase:(typeof uiEn==='function'&&uiEn())?'Refresh':'Освіжити'}));
+  runSession(items,{title:(typeof uiEn==='function'&&uiEn())?'Refreshed!':'Слова освіжено!',onFinish:()=>{try{if(S.zqBack)S.zqBack.done=1;save()}catch(e){}}})}catch(e){}}
+function zqBackCard(){try{const B=S.zqBack;if(!B||B.d!==today()||B.done)return;const step=document.querySelector('#app .nf-step');if(!step||document.querySelector('#app .zq-back'))return;
+  if(!zqRefreshWords().length)return;const en=typeof uiEn==='function'&&uiEn();
+  step.insertAdjacentHTML('beforebegin',`<section class="zq-back" data-noi18n><button class="zq-back-x" aria-label="${en?'Hide':'Сховати'}" onclick="S.zqBack.done=1;save();this.closest('.zq-back').remove()">✕</button>
+    <small>${en?'🌙 Welcome back':'🌙 З поверненням!'}</small><b>${en?`You were away ${B.gap} days — that's okay.`:`Тебе не було ${B.gap} ${pluralUk(B.gap,['день','дні','днів'])} — це нормально.`}</b>
+    <p>${en?'3 minutes, and the words are fresh again.':'3 хвилини — і слова знову свіжі.'}</p><button class="zq-back-go" onclick="zqRefresh()">${en?'Refresh · 3 min':'Освіжити · 3 хв'}</button></section>`)}catch(e){}}
+on('home:after',()=>{setTimeout(zqBackCard,0);setTimeout(zqBackCard,120)});
+function zqPauseBanner(){try{if(!zqPauseOn())return;const step=document.querySelector('#app .nf-step');if(!step||document.querySelector('#app .zq-pausebn'))return;const en=typeof uiEn==='function'&&uiEn();
+  step.insertAdjacentHTML('beforebegin',`<p class="zq-pausebn" data-noi18n>⏸ ${en?`Pause until ${zqDate(S.pause.to)} · streak is safe`:`Пауза до ${zqDate(S.pause.to)} · серія збережена`} · <button onclick="zqPauseCancel();home()">${en?'end now':'завершити'}</button></p>`)}catch(e){}}
+on('home:after',()=>{setTimeout(zqPauseBanner,0)});
+if(typeof settingsScreen==='function'){const _ssP=settingsScreen;settingsScreen=function(){const r=_ssP.apply(this,arguments);try{if(document.querySelector('#app .zq-pauserow'))return r;
+  const g=document.querySelector('#app .zq-goalrow');if(!g)return r;const en=typeof uiEn==='function'&&uiEn();
+  const h=zqPauseOn()?`<div class="k-srow zq-pauserow" data-noi18n><span>${en?'Pause':'Пауза'}<small class="k-sub2">${en?`until ${zqDate(S.pause.to)} · streak is safe`:`до ${zqDate(S.pause.to)} · серія збережена`}</small></span><button class="lt-chip" onclick="zqPauseCancel()">${en?'End pause':'Завершити'}</button></div>`
+    :`<div class="k-srow zq-pauserow" data-noi18n><span>${en?'Take a pause':'Взяти паузу'}<small class="k-sub2">${en?'streak and words wait for you':'серія й слова тебе дочекаються'}</small></span><div class="k-seg">${[3,7,14].map(n=>`<button onclick="zqPauseStart(${n})">${n} ${en?'d':'дн.'}</button>`).join('')}</div></div>`;
+  g.insertAdjacentHTML('afterend',h)}catch(e){}return r}}
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+#app .zq-back{position:relative;margin:0 0 14px;padding:16px 18px 16px;border-radius:24px;background:radial-gradient(120% 120% at 85% 0%,#ffd58a22,transparent 60%),linear-gradient(165deg,#332b5ce6,#221c40e6);border:1px solid #ffd58a40;box-shadow:0 14px 34px -18px #000,0 0 24px #ffd58a14;color:var(--ink)}
+#app .zq-back small{display:block;font-size:13px;font-weight:800;color:#ffd58a;margin-bottom:4px}#app .zq-back b{display:block;font-size:17px;line-height:1.3;padding-right:36px}#app .zq-back p{margin:4px 0 12px;color:var(--mut);font-size:14.5px}
+#app .zq-back-go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #ffd58a88;color:#ffe2a8;font-weight:800;font-size:15px;background:#ffd58a14}
+#app .zq-back-x{all:unset;cursor:pointer;position:absolute;right:12px;top:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--mut);font-size:14px}
+#app .zq-pausebn{position:relative;z-index:3;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#2a2450e6;border:1px solid #ffffff1f;font-size:13.5px;color:var(--ink);text-align:center}#app .zq-pausebn button{all:unset;cursor:pointer;color:#ffd58a;text-decoration:underline}
+`;document.head.appendChild(st_)}catch(e){}})();
+
 bootApp();bigLoad();
 </script>
 </body>
