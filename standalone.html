@@ -23248,6 +23248,10 @@ function zqTomorrow(){try{const box=document.querySelector('#app .result.rs, #ap
   const en=typeof uiEn==='function'&&uiEn(),d=new Date(today()+'T12:00');d.setDate(d.getDate()+1);const tm=d.toISOString().slice(0,10);
   const srs=(S.srs||{})[S.lang]||{};let due=0;for(const k in srs){const x=srs[k];if(x&&x.due&&x.due<=tm)due++}
   const nx=ZQ_ST[zqStOpen()],xp=S.xp|0,parts=[];
+  const pz=typeof zqPauseOn==='function'&&zqPauseOn()&&S.pause.to>today();  // 3.12.2026 (огляд колег): на паузі не «Завтра: 21 слово на повтор»
+  if(pz){const t=S.pause.to.slice(8,10)+'.'+S.pause.to.slice(5,7);parts.push(en?'review waits until you are back':'повтор чекає на тебе');if(nx)parts.push(en?`${nx[3]-xp} XP to “${zqStName(nx)}”`:`до «${zqStName(nx)}» ще ${nx[3]-xp} XP`);
+    const hero=box.querySelector(':scope > .rs-hero'),at=box.querySelector('.row');const h=`<p class="zq-tmr"><b>${en?'Pause until '+t:'Пауза до '+t}:</b> ${esc(parts.join(' · '))}</p>`;
+    if(hero)hero.insertAdjacentHTML('afterend',h);else if(at)at.insertAdjacentHTML('beforebegin',h);else box.insertAdjacentHTML('beforeend',h);return}
   if(due)parts.push(en?`${due} ${due===1?'word':'words'} to review`:`${due} ${pluralUk(due,['слово','слова','слів'])} на повтор`);
   if(nx)parts.push(en?`${nx[3]-xp} XP to “${zqStName(nx)}”`:`до «${zqStName(nx)}» ще ${nx[3]-xp} XP`);
   if(!parts.length)return;
@@ -23367,6 +23371,42 @@ if(typeof speak==='function'){const _spkT=speak;speak=function(){ZQ_SPK_T=Date.n
 (function(){try{const st_=document.createElement('style');st_.textContent=`#app .zq-wait{filter:brightness(1.15);box-shadow:0 0 0 2px #ffffff55 inset!important}`;document.head.appendChild(st_)}catch(e){}})();
 
 (function(){try{const st_=document.createElement('style');st_.textContent=`#app .dz-sch{white-space:nowrap}`;document.head.appendChild(st_)}catch(e){}})();  // чип «Обставина (коли? де?)» — без переносу всередині (огляд колег 2.12)
+
+
+const ZQ_PPL={kf:'girl',km:'boy',af:'woman girlfriend wife mother mom mum sister lady aunt grandmother grandma bride',am:'man guy boyfriend husband father dad brother gentleman uncle grandfather grandpa groom',
+  g:'person people partner friend neighbor neighbour child kid children baby daughter son parent parents family adult teenager colleague cousin stranger guest'};
+const ZQ_PAIR=[['girl','girlfriend'],['boy','boyfriend'],['guy','boyfriend'],['guy','boy'],['guy','man'],['person','people'],['partner','boyfriend'],['partner','girlfriend'],['partner','husband'],['partner','wife'],['child','kid'],['mom','mother'],['dad','father']];
+const zqEnKey=w=>String((w&&w.en)||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/^(a|an|the|to)\s+/,'').trim();
+const zqPplG=w=>{const k=zqEnKey(w);for(const g in ZQ_PPL)if((' '+ZQ_PPL[g]+' ').includes(' '+k+' '))return g;return null};
+const zqFormK=(w,k)=>{const s=String((w&&w[k])||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/^(en|et|a|an|the|to|at)\s+/,'').replace(/[^\p{L}\s'-]/gu,'').trim();return s};
+function zqClash(w,x,pic){try{if(!w||!x)return false;const a=zqEnKey(w),b=zqEnKey(x);
+  if(ZQ_PAIR.some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a)))return true;
+  for(const k of [S.lang,'uk']){const p=zqFormK(w,k),q=zqFormK(x,k);if(p&&p===q)return true}
+  const gw=zqPplG(w),gx=zqPplG(x);if(gw&&gx&&(gw===gx||(pic&&(gw==='g'||gx==='g'))))return true}catch(e){}return false}
+{const _dsC=distractors;distractors=function(w,key,n=3){const pool=_dsC.call(this,w,key,n+6);try{const ok=pool.filter(x=>!zqClash(w,x,false));return (ok.length>=n?ok:ok.concat(pool.filter(x=>!ok.includes(x)))).slice(0,n)}catch(e){return pool.slice(0,n)}}}
+if(typeof picPool==='function'){const _ppC=picPool;picPool=function(w){let out=_ppC.apply(this,arguments);try{if(out.some(x=>zqClash(w,x,true))){
+  const used=new Set([w.img].concat(out.map(o=>o.img)));const keep=out.filter(x=>!zqClash(w,x,true));
+  const more=shuffle(ALL().filter(x=>x!==w&&hasPic(x)&&x[S.lang]&&!used.has(x.img)&&!zqClash(w,x,true)&&(x.lv===w.lv||x.topic===w.topic)));
+  for(const x of more){if(keep.length>=3)break;if(!keep.some(o=>o.img===x.img))keep.push(x)}out=keep;try{PIC_LAST=[w.img].concat(out.map(o=>o.img))}catch(e){}}}catch(e){}return out}}
+function zqUniqForms(ws){const seen=new Set();return ws.filter(w=>{const k=zqFormK(w,S.lang);if(!k)return true;if(seen.has(k))return false;seen.add(k);return true})}
+if(typeof pickNew==='function'){const _pnC=pickNew;pickNew=function(n){try{return zqUniqForms(_pnC.call(this,n+4)).slice(0,n)}catch(e){return _pnC.call(this,n)}}}
+if(typeof dayWordList==='function'){const _dwC=dayWordList;dayWordList=function(){const r=_dwC.apply(this,arguments);try{if(Array.isArray(r)){const u=zqUniqForms(r);if(u.length<r.length){const D=S.dayWords&&S.dayWords[S.lang];if(D&&D.d===today()&&D.ids)D.ids=D.ids.filter(id=>u.some(w=>w.id===id));return u}}}catch(e){}return r}}
+
+
+{const _plE=pluralUk;pluralUk=function(n,f){const r=_plE.apply(this,arguments);try{if(typeof uiEn==='function'&&uiEn()&&f&&r===f[0]){const k=Math.abs(parseInt(String(n).replace(/\s|\u00a0/g,''),10));if(k!==1)return f[2]}}catch(e){}return r}}
+
+
+(function(){const st=document.createElement('style');st.textContent=
+ '#app .zq-albx small{white-space:normal!important;text-overflow:clip!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'+
+ '#app .t9-grid>.t9-tile.zq-pic:last-child:nth-child(odd){grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;height:auto!important;min-height:92px;padding:0 12px 0 0!important;gap:12px}'+
+ '#app .t9-grid>.t9-tile.zq-pic:last-child:nth-child(odd) .sp-ic{width:40%!important;height:92px!important;margin:0!important;border-radius:18px 0 0 18px!important}'+
+ '#app .t9-grid>.t9-tile.zq-pic:last-child:nth-child(odd) .sp-t{flex:1;min-width:0}'+
+ '#app .zq-barsp{height:0;pointer-events:none}';document.head.appendChild(st)})();
+function zqBarSpace(){try{const app=document.getElementById('app');if(!app)return;app.querySelectorAll('.zq-barsp').forEach(e=>e.remove());
+  const upFx=b=>{for(let e=b;e&&e!==app;e=e.parentElement)if(getComputedStyle(e).position==='fixed')return e;return null};
+  const fx=[...app.querySelectorAll('button')].map(upFx).filter((d,i,a)=>d&&a.indexOf(d)===i&&d.offsetHeight>0&&d.getBoundingClientRect().top>innerHeight*.5);
+  if(!fx.length)return;const h=Math.max(...fx.map(d=>innerHeight-d.getBoundingClientRect().top));const sp=document.createElement('div');sp.className='zq-barsp';sp.style.height=Math.round(h+8)+'px';app.appendChild(sp)}catch(e){}}
+on('result',()=>{setTimeout(zqBarSpace,60);setTimeout(zqBarSpace,700)});
 
 bootApp();bigLoad();
 </script>
