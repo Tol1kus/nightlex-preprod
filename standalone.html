@@ -18751,7 +18751,8 @@ function rdOpenGroup(g,lv){const G=RD_GROUPS.find(x=>x[0]===g);if(!G)return;cons
 {const _rt=readTab;readTab=function(){const r=_rt.apply(this,arguments);try{document.querySelectorAll('#app .rd-attr').forEach(x=>x.remove())}catch(e){}return r}}
 
 
-const AUTO_NEXT_MS=2200;let AN_T=0,AN_START=0;
+const AUTO_NEXT_MS=2200;
+function anVoiceBusy(){try{const a=typeof AU!=='undefined'&&AU.cur;return !!(a&&!a.paused&&!a.ended)||!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))}catch(e){return false}}let AN_T=0,AN_START=0;
 const AUTO_NEXT_CLICK=false;
 function anAddNext(){try{if(anNextBtn()||[...document.querySelectorAll('#app button')].some(b=>!b.classList.contains('an-next')&&/^\s*(далі|next|continue)/i.test(b.textContent)&&b.offsetParent!==null))return;const fb=document.querySelector('#app #fb');if(fb&&fb.querySelector('.feedback.ok')&&!fb.querySelector('.an-next'))fb.insertAdjacentHTML('beforeend','<div class="row an-row"><button class="btn big nf-cta an-next" onclick="nextItem()">Далі</button></div>')}catch(e){}}
 function anMark(){try{if(!AN_T&&!AN_START)return;let nb=anNextBtn();
@@ -18765,7 +18766,7 @@ function anNextBtn(){return [...document.querySelectorAll('#app #fb button, #app
     const ok=document.querySelector('#app #fb .feedback.ok');if(!ok||ok.dataset.an)return;if(document.querySelector('#app #fb .feedback.bad'))return;
     ok.dataset.an='1';if(!AUTO_NEXT_CLICK&&!window.AUTO_NEXT_FORCE_CLICK){anAddNext();return}const i=SS.i,items=SS.items;clearTimeout(AN_T);
     AN_START=Date.now();anMark();
-    AN_T=setTimeout(()=>{AN_T=0;AN_START=0;try{if(typeof SS==='undefined'||!SS||SS.i!==i||SS.items!==items)return;const b=anNextBtn();if(b)b.click()}catch(e){}},AUTO_NEXT_MS)}catch(e){}}).observe(app,{childList:true,subtree:true})}catch(e){}})();
+    AN_T=setTimeout(function anFire(w){AN_T=0;try{if(typeof SS==='undefined'||!SS||SS.i!==i||SS.items!==items)return;w=w|0;if(anVoiceBusy()&&w<4000){AN_T=setTimeout(()=>anFire(w+250),250);return}AN_START=0;const b=anNextBtn();if(b)b.click()}catch(e){}},AUTO_NEXT_MS)}catch(e){}}).observe(app,{childList:true,subtree:true})}catch(e){}})();
 document.addEventListener('pointerdown',e=>{try{if(!AN_T)return;const nb=anNextBtn();if(nb&&nb.contains(e.target))return;clearTimeout(AN_T);AN_T=0;AN_START=0;document.querySelectorAll('#app .an-run').forEach(r=>r.classList.remove('an-run'))}catch(_){}},true);
 
 function ddBonusList(){const bon=bonusSteps();
@@ -21125,14 +21126,16 @@ function dzPos(t,r){try{const g=DZ_RG[r];if(g==='verb'||g==='verb2')return 'Ді
   if(best)return best;if(g==='subj'||g==='obj')return 'Іменник';return dzRLabel(r)}catch(e){return dzRLabel(r)}}
 function dzRG(r){return DZ_RG[r]||'x'}
 const DZ_T={subj:['Підмет','хто? що?'],verb:['Присудок','що робить?'],verb2:['Друге дієслово','що робити?'],obj:['Додаток','кого? що?'],tp:['Обставина','коли? де?']};
-function dzT(r){if(r==='aux')return ['Допоміжне дієслово',''];if(r==='iobj')return ['Додаток','кому?'];const t=DZ_T[DZ_RG[r]];return t||[dzRLabel(r),'']}
+const DZ_T_EN={subj:['Subject','who? what?'],verb:['Verb','does what?'],verb2:['Second verb','do what?'],obj:['Object','whom? what?'],tp:['Time / place','when? where?']};
+function dzT(r){const en=typeof uiEn==='function'&&uiEn();if(r==='aux')return [en?'Helper verb':'Допоміжне дієслово',''];if(r==='iobj')return en?['Object','to whom?']:['Додаток','кому?'];
+  const t=(en?DZ_T_EN:DZ_T)[DZ_RG[r]||r];return t||[dzRLabel(r),'']}  // англ. інтерфейс — свої підписи (без автоперекладу «the object»)
 function dzQ(r){return dzT(r)[0]}
 function dzRLabel(r){const g=DZ_RG[r];if(DZ_RL[r])return DZ_RL[r];if(g){const x=DZ_GROUPS.find(y=>y[0]===g);return x?x[1]:r}
   try{const d=SD(),n=d&&d.roles&&d.roles[r]&&d.roles[r].name_uk;return n?n.split(/ \(| \/ /)[0]:r}catch(e){return r}}
 function dzSentLesson(g){try{const m=(DZ_GMAP[S.lang]||[]).find(([re])=>re.test(g&&g.t||''));const d=typeof SD==='function'&&SD();return m&&d&&d.lessons?d.lessons.find(l=>l.id===m[1])||null:null}catch(e){return null}}
 
 const DZ_HOW={
-  en:[['Твердження','хто → дія → що → коли',[[[['I','subj'],['drink','verb'],['coffee','obj'],['every morning','time']],'Я п’ю каву щоранку.']]],
+  en:[['Твердження','підмет → присудок → додаток → обставина',[[[['I','subj'],['drink','verb'],['coffee','obj'],['every morning','time']],'Я п’ю каву щоранку.']]],
     ['Заперечення','don’t — перед дієсловом',[[[['I','subj'],['don’t','neg'],['drink','verb'],['coffee','obj']],'Я не п’ю кави.']]],
     ['Питання','do — на початку',[[[['Do','aux'],['you','subj'],['drink','verb'],['coffee','obj']],'Ти п’єш каву?'],[[['Where','qw'],['do','aux'],['you','subj'],['live','verb']],'Де ти живеш?']]]],
   da:[['Твердження','дієслово завжди друге',[[[['Jeg','subj'],['drikker','verb'],['kaffe','obj'],['hver morgen','time']],'Я п’ю каву щоранку.','I drink coffee every morning.'],
@@ -22520,7 +22523,7 @@ function zqPath(){const app_=document.getElementById('app');if(!app_)return;
 function zqGram(){const sec=document.querySelector('#app .dz-gleg');if(!sec||sec.classList.contains('zq-min')&&sec.querySelector('.zq-more'))return;
   sec.classList.add('zq-min');const en=typeof uiEn==='function'&&uiEn(),h=sec.querySelector('.dz-hb-h');
   if(h)h.insertAdjacentHTML('beforeend',`<button class="zq-more" onclick="zqMore(this)" aria-expanded="false">${en?'All patterns':'Усі схеми'}</button>`);
-  const L_=en?[['subj','S','who'],['verb','V','action'],['obj','O','what'],['tp','T','when\u00a0/\u00a0where']]:[['subj','S','хто'],['verb','V','дія'],['obj','O','що'],['tp','T','коли\u00a0/\u00a0де']];
+  const L_=en?[['subj','S','subject'],['verb','V','verb'],['obj','O','object'],['tp','T','time\u00a0/\u00a0place']]:[['subj','S','підмет'],['verb','V','присудок'],['obj','O','додаток'],['tp','T','обставина']];  // 2.12.2026: одна мова термінів на екрані (огляд колег)
   if(h&&!sec.querySelector('.zq-leg'))h.insertAdjacentHTML('afterend',`<p class="zq-leg" data-noi18n>${L_.map(([r,k,t])=>`<span class="dz-rl r-${r}"><i>${k}</i></span>${t}`).join(' ')}</p>`)}
 function zqNavGram(){try{const b=document.querySelector('#tabbar button[data-tab="path"]');if(b&&b.getAttribute('onclick')!=="tabGo('gram')")b.setAttribute('onclick',"tabGo('gram')")}catch(e){}}
 zqNavGram();
@@ -23307,29 +23310,32 @@ function zqDays(a,b){try{return Math.round((new Date(b+'T12:00')-new Date(a+'T12
 function zqLearnedN(){try{return Object.keys((S.srs||{})[S.lang]||{}).length}catch(e){return 0}}
 function zqPauseOn(){const p=S.pause;return !!(p&&p.to&&today()<=p.to)}
 function zqPauseEnd(){try{const p=S.pause;if(!p)return;const used=Math.max(0,zqDays(p.from,today()<p.to?today():p.to));
-  if(used>0)for(const L in (S.srs||{})){const R=S.srs[L]||{};for(const k in R){const x=R[k];if(x&&x.due&&x.due>=p.from)x.due=addDaysFrom(x.due,used)}}  // повтори паузи — вперед
+  if(used>0)for(const L in (S.srs||{})){const R=S.srs[L]||{};for(const k in R){const x=R[k];if(x&&x.due&&x.due>=p.from&&!(x.lr&&x.lr>=p.from))x.due=addDaysFrom(x.due,used)}}  // повторене під час паузи — не зсуваємо  // повтори паузи — вперед
   S.streak=Math.max(S.streak|0,p.streak|0);delete S.pause;try{save()}catch(e){}}catch(e){}}
 function zqPauseStart(n){try{S.pause={from:today(),to:addDays(n),streak:S.streak|0};save();toast((typeof uiEn==='function'&&uiEn())?`Pause until ${zqDate(S.pause.to)} — your streak is safe`:`Пауза до ${zqDate(S.pause.to)} — серія збережена`);settingsScreen()}catch(e){}}
 function zqPauseCancel(){zqPauseEnd();try{settingsScreen()}catch(e){}}
 function zqDate(d){try{const [y,m,dd]=d.split('-');return `${+dd}.${m}`}catch(e){return d}}
 (function(){try{const p=S.pause;if(!p)return;const t=today();
   if(t<=addDaysFrom(p.to,1)){S.streak=Math.max(S.streak|0,p.streak|0);if(!S.lastDay||S.lastDay<addDays(-1))S.lastDay=addDays(-1)}
-  if(t>p.to)zqPauseEnd()}catch(e){}})();
-(function(){try{const t=today();if(S.zqBack&&S.zqBack.d===t)return;const last=S.zqLast||S.lastDay;if(!last||last>=t||S.pause)return;
+  if(t>p.to){if(!S.lastDay||S.lastDay<p.to)S.lastDay=p.to;if(!S.zqLast||S.zqLast<p.to)S.zqLast=p.to;zqPauseEnd()}}catch(e){}})();  // дні паузи не рахуються як пропуск: далі — звичайні правила серії від кінця паузи
+(function(){try{const t=today();if(S.zqBack&&S.zqBack.d===t)return;const a_=S.zqLast||'',b_=S.lastDay||'',last=a_>b_?a_:b_;if(!last||last>=t||S.pause)return;
   const gap=zqDays(last,t);if(gap>=3&&zqLearnedN()>=4){S.zqBack={d:t,gap};try{save()}catch(e){}}}catch(e){}})();
-on('session:end',()=>{try{S.zqLast=today();if(S.pause)zqPauseEnd()}catch(e){}});
+on('session:end',()=>{try{S.zqLast=today()}catch(e){}});  // 2.12.2026 (огляд колег): вправа під час паузи паузу НЕ завершує
 function zqRefreshWords(){try{const R=(S.srs||{})[S.lang]||{};return Object.keys(R).filter(k=>R[k]&&R[k].due).sort((a,b)=>R[a].due<R[b].due?-1:1).map(k=>WORDS.find(w=>w.id===k)).filter(w=>w&&w[S.lang]).slice(0,8)}catch(e){return []}}
 function zqRefresh(){try{const ws=zqRefreshWords();if(!ws.length)return;const items=ws.map(w=>({kind:reviewKind(w),w,toUk:dirToUk(),phase:(typeof uiEn==='function'&&uiEn())?'Refresh':'Освіжити'}));
   runSession(items,{title:(typeof uiEn==='function'&&uiEn())?'Refreshed!':'Слова освіжено!',onFinish:()=>{try{if(S.zqBack)S.zqBack.done=1;save()}catch(e){}}})}catch(e){}}
 function zqBackCard(){try{const B=S.zqBack;if(!B||B.d!==today()||B.done)return;const step=document.querySelector('#app .nf-step');if(!step||document.querySelector('#app .zq-back'))return;
-  if(!zqRefreshWords().length)return;const en=typeof uiEn==='function'&&uiEn();
+  if(!zqRefreshWords().length)return;const en=typeof uiEn==='function'&&uiEn(),rv=step.querySelector('.nf-cta[onclick*="heroGo(\'review\')"]');
   step.insertAdjacentHTML('beforebegin',`<section class="zq-back" data-noi18n><button class="zq-back-x" aria-label="${en?'Hide':'Сховати'}" onclick="S.zqBack.done=1;save();this.closest('.zq-back').remove()">✕</button>
     <small>${en?'🌙 Welcome back':'🌙 З поверненням!'}</small><b>${en?`You were away ${B.gap} days — that's okay.`:`Тебе не було ${B.gap} ${pluralUk(B.gap,['день','дні','днів'])} — це нормально.`}</b>
-    <p>${en?'3 minutes, and the words are fresh again.':'3 хвилини — і слова знову свіжі.'}</p><button class="zq-back-go" onclick="zqRefresh()">${en?'Refresh · 3 min':'Освіжити · 3 хв'}</button></section>`)}catch(e){}}
+    <p>${en?'3 minutes, and the words are fresh again.':'3 хвилини — і слова знову свіжі.'}</p>${rv?'':`<button class="zq-back-go" onclick="zqRefresh()">${en?'Refresh · 3 min':'Освіжити · 3 хв'}</button>`}</section>`);
+  if(rv){const h=step.querySelector('.nf-step-t'),pp=step.querySelector('.nf-step-top p'),nn=step.querySelector('.nf-step-n');if(h)h.textContent=en?'Refresh':'Освіжити';const eb=step.querySelector('.nf-eyebrow');if(eb)for(const n of eb.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/≈ ?\d+ ?(хв|min)/,en?'≈ 3 min':'≈ 3 хв');
+    if(pp)pp.textContent=en?'8 words that slipped a little':'8 слів, які встигли призабутися';if(nn)nn.remove();
+    rv.setAttribute('onclick','zqRefresh()');const ic=rv.querySelector('svg');rv.textContent=(en?'Refresh':'Освіжити')+' ';if(ic)rv.appendChild(ic)}}catch(e){}}
 on('home:after',()=>{setTimeout(zqBackCard,0);setTimeout(zqBackCard,120)});
 function zqPauseBanner(){try{if(!zqPauseOn())return;const step=document.querySelector('#app .nf-step');if(!step||document.querySelector('#app .zq-pausebn'))return;const en=typeof uiEn==='function'&&uiEn();
   step.insertAdjacentHTML('beforebegin',`<p class="zq-pausebn" data-noi18n>⏸ ${en?`Pause until ${zqDate(S.pause.to)} · streak is safe`:`Пауза до ${zqDate(S.pause.to)} · серія збережена`} · <button onclick="zqPauseCancel();home()">${en?'end now':'завершити'}</button></p>`)}catch(e){}}
-on('home:after',()=>{setTimeout(zqPauseBanner,0)});
+on('home:after',()=>{setTimeout(zqPauseBanner,0);setTimeout(()=>{try{if(!zqPauseOn())return;document.querySelectorAll('#app .nf-step .nf-eyebrow').forEach(e=>{const tw=document.createTreeWalker(e,4);let n;while((n=tw.nextNode()))if(/обов.язково/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/обов.язково/,'за бажанням')})  /* усі вкладені вузли: 99zl загортає слова в span.ty-nw */}catch(e){}},30)});
 if(typeof settingsScreen==='function'){const _ssP=settingsScreen;settingsScreen=function(){const r=_ssP.apply(this,arguments);try{if(document.querySelector('#app .zq-pauserow'))return r;
   const g=document.querySelector('#app .zq-goalrow');if(!g)return r;const en=typeof uiEn==='function'&&uiEn();
   const h=zqPauseOn()?`<div class="k-srow zq-pauserow" data-noi18n><span>${en?'Pause':'Пауза'}<small class="k-sub2">${en?`until ${zqDate(S.pause.to)} · streak is safe`:`до ${zqDate(S.pause.to)} · серія збережена`}</small></span><button class="lt-chip" onclick="zqPauseCancel()">${en?'End pause':'Завершити'}</button></div>`
@@ -23342,6 +23348,25 @@ if(typeof settingsScreen==='function'){const _ssP=settingsScreen;settingsScreen=
 #app .zq-back-x{all:unset;cursor:pointer;position:absolute;right:12px;top:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--mut);font-size:14px}
 #app .zq-pausebn{position:relative;z-index:3;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#2a2450e6;border:1px solid #ffffff1f;font-size:13.5px;color:var(--ink);text-align:center}#app .zq-pausebn button{all:unset;cursor:pointer;color:#ffd58a;text-decoration:underline}
 `;document.head.appendChild(st_)}catch(e){}})();
+
+(function(){try{const st_=document.createElement('style');st_.textContent=`
+#app .zq-back{padding:12px 16px 12px!important;margin-bottom:10px!important}#app .zq-back small{margin-bottom:2px!important}#app .zq-back b{font-size:15.5px!important}
+#app .zq-back p{margin:2px 0 8px!important;font-size:13.5px!important}#app .zq-back-go{min-height:40px!important;padding:0 16px!important;font-size:14px!important}
+`;document.head.appendChild(st_)}catch(e){}})();
+
+
+{const _caV=cardAnswer;let busy=0;cardAnswer=function(q){if(busy)return;const self=this,args=arguments,t0=Date.now();
+  const go=()=>{busy=0;document.querySelectorAll('#app .zq-wait').forEach(b=>b.classList.remove('zq-wait'));return _caV.apply(self,args)};
+  const vb=()=>typeof anVoiceBusy==='function'&&anVoiceBusy(),young=()=>ZQ_SPK_T>=ZQ_ITEM_T0&&Date.now()-ZQ_SPK_T<700;  // голос для цієї картки вмикали, але він ще міг не початися
+  const auto=!!(navigator.webdriver||/jsdom/i.test(navigator.userAgent||''));
+  if((!vb()&&!young())||(SS&&SS.sim)||auto)return go();
+  busy=1;try{const ev=window.event,t=ev&&ev.target&&ev.target.closest?ev.target.closest('button'):null,b=t||document.activeElement;if(b&&b.tagName==='BUTTON')b.classList.add('zq-wait')}catch(e){}  /* WebKit не фокусує кнопку при дотику — беремо з події */
+  (function wait(){if((!vb()&&!young())||Date.now()-t0>2500)return go();setTimeout(wait,80)})()}}
+let ZQ_ITEM_T0=0,ZQ_SPK_T=0;on('item:render',()=>{ZQ_ITEM_T0=Date.now()});
+if(typeof speak==='function'){const _spkT=speak;speak=function(){ZQ_SPK_T=Date.now();return _spkT.apply(this,arguments)}}
+(function(){try{const st_=document.createElement('style');st_.textContent=`#app .zq-wait{filter:brightness(1.15);box-shadow:0 0 0 2px #ffffff55 inset!important}`;document.head.appendChild(st_)}catch(e){}})();
+
+(function(){try{const st_=document.createElement('style');st_.textContent=`#app .dz-sch{white-space:nowrap}`;document.head.appendChild(st_)}catch(e){}})();  // чип «Обставина (коли? де?)» — без переносу всередині (огляд колег 2.12)
 
 bootApp();bigLoad();
 </script>
