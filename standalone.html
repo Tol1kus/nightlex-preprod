@@ -23600,6 +23600,70 @@ statsScreen=function(){try{applyTheme();const en=typeof uiEn==='function'&&uiEn(
  '#app .zb-bz-top{margin-bottom:10px}#app .zb-bz-top + *{margin-top:6px}'+
  '';document.head.appendChild(st)})();
 
+
+const ZQ_SE_R={
+ s3:['Після he / she / it дієслово в теперішньому часі має закінчення -s: She <b>plays</b>.','After he / she / it the present verb takes -s: She <b>plays</b>.'],
+ an:['<b>an</b> — перед голосним звуком (an apple), <b>a</b> — перед приголосним (a book).','<b>an</b> before a vowel sound (an apple), <b>a</b> before a consonant (a book).'],
+ be:['he / she / it → <b>is</b>; we / you / they → <b>are</b>.','he / she / it → <b>is</b>; we / you / they → <b>are</b>.'],
+ hv:['he / she / it → <b>has</b>; I / you / we / they → <b>have</b>.','he / she / it → <b>has</b>; I / you / we / they → <b>have</b>.'],
+ dz:['he / she / it → <b>doesn\'t</b>; I / you / we / they → <b>don\'t</b>.','he / she / it → <b>doesn\'t</b>; I / you / we / they → <b>don\'t</b>.'],
+ pl:['Після two, three, many… іменник у множині: two <b>cats</b>.','After two, three, many… the noun is plural: two <b>cats</b>.'],
+ art:['Рід іменника вчимо разом зі словом: <b>en</b> hund, <b>et</b> hus.','Learn the gender with the noun: <b>en</b> hund, <b>et</b> hus.'],
+ v2:['У данському реченні дієслово стоїть <b>другим</b>: I dag <b>går</b> jeg… (не «I dag jeg går»).','In Danish the verb comes <b>second</b>: I dag <b>går</b> jeg… (not “I dag jeg går”).']};
+let ZQ_SE_V=null,ZQ_SE_N=null,ZQ_SE_G=null,ZQ_SE_L='';
+function zqSeSets(){if(ZQ_SE_L===S.lang&&ZQ_SE_V)return;ZQ_SE_L=S.lang;ZQ_SE_V=new Set();ZQ_SE_N=new Set();ZQ_SE_G={};
+  WORDS.forEach(w=>{const t=String(w[S.lang]||'').toLowerCase().trim();if(!t)return;
+    if(S.lang==='en'){const m=t.match(/^to ([a-z]+)$/);if(m)ZQ_SE_V.add(m[1]);else if(/^[a-z]+$/.test(t))ZQ_SE_N.add(t)}
+    else if(S.lang==='da'){const m=t.match(/^(en|et) ([a-zæøå]+)$/);if(m)ZQ_SE_G[m[2]]=m[1]}})}
+function zqSeMake(s){try{zqSeSets();const T=s.split(/\s+/).filter(Boolean),bare=x=>x.replace(/[.,!?;:«»"“”—]/g,''),out=[];
+  const put=(i,nw,k)=>{const t=T.slice();const pre=T[i].match(/^[«"“]*/)[0],post=T[i].match(/[.,!?;:»"”]*$/)[0];t[i]=pre+nw+post;return {toks:t,i,ok:T[i],bad:t[i],k}};
+  if(S.lang==='en'){for(let i=0;i<T.length-1;i++){const a=bare(T[i]),b=bare(T[i+1]),bl=b.toLowerCase();
+      if(/^(he|she|it)$/i.test(a)){
+        if(bl==='is')out.push(put(i+1,b.replace(/is/,'are'),'be'));
+        else if(bl==='has')out.push(put(i+1,b.replace(/has/,'have'),'hv'));
+        else if(bl==="doesn't")out.push(put(i+1,b.replace(/doesn't/,"don't"),'dz'));
+        else if(/^[a-z]+s$/.test(b)&&!/(ss|us|is)$/.test(b)){let base=/ies$/.test(b)?b.slice(0,-3)+'y':/(sh|ch|x|o)es$/.test(b)?b.slice(0,-2):b.slice(0,-1);if(ZQ_SE_V.has(base))out.push(put(i+1,base,'s3'))}}
+      if(/^(we|they|you)$/i.test(a)&&bl==='are')out.push(put(i+1,b.replace(/are/,'is'),'be'));
+      if(a==='an'&&/^[aeio]/i.test(b))out.push(put(i,'a','an'));
+      if(a==='a'&&/^[bcdfgjklmnpqrstvwxyz]/i.test(b)&&!/^(u|eu|one|h)/i.test(b))out.push(put(i,'an','an'));
+      if(/^(two|three|four|five|six|seven|eight|nine|ten|many)$/i.test(a)&&/^[a-z]+s$/.test(b)&&ZQ_SE_N.has(b.slice(0,-1))&&!/ss$/.test(b))out.push(put(i+1,b.slice(0,-1),'pl'))}}
+  else if(S.lang==='da'){for(let i=0;i<T.length-1;i++){const a=bare(T[i]).toLowerCase(),b=bare(T[i+1]).toLowerCase();
+      if((a==='en'||a==='et')&&ZQ_SE_G[b]===a)out.push(put(i,a==='en'?(T[i][0]==='E'?'Et':'et'):(T[i][0]==='E'?'En':'en'),'art'))}
+    const m=s.match(/^(I dag|I morgen|I går|I aften|Nu|Her|Så|Hver dag|Om morgenen|Om aftenen|I weekenden|Bagefter|Derfor)\s+(\S+)\s+(jeg|du|han|hun|vi|de|man)\b/);
+    if(m){const n=m[1].split(' ').length;if(bare(T[n]).toLowerCase()===m[2].toLowerCase()){const t=T.slice();[t[n],t[n+1]]=[t[n+1],t[n]];out.push({toks:t,i:n,i2:n+1,ok:T[n],bad:t[n],k:'v2',swap:true})}}}
+  if(!out.length)return null;const ks=[...new Set(out.map(o=>o.k))],k=ks[Math.floor(Math.random()*ks.length)],o2=out.filter(o=>o.k===k);return o2[Math.floor(Math.random()*o2.length)]}catch(e){return null}}  // спершу випадковий тип помилки, потім місце — щоб не було самих a/an
+function zqSeItem(w){try{const s=w&&w.sent&&w.sent[S.lang]&&typeof parseGap==='function'&&parseGap(w.sent[S.lang]);if(!s||!s.full)return null;const e=zqSeMake(s.full);return e?{kind:'spoterr',w,se:e,full:s.full,phase:'🔎 Знайди помилку'}:null}catch(e){return null}}
+RENDER_X.spoterr=function(it){const en=typeof uiEn==='function'&&uiEn(),e=it.se;it.done=false;
+  app.innerHTML=topRow()+`<div class="nf-ex"><div class="q-label">${en?'Find the mistake':'Знайди помилку'}</div>
+   <div class="nf-sentcard se-card"><p class="se-hint">${en?'Tap the word with the mistake':'Торкнись слова з помилкою'}</p>
+    <div class="se-sent" lang="${S.lang}">${e.toks.map((t,i)=>`<button class="se-w" onclick="zqSeA(${i})">${esc(t)}</button>`).join('')}</div>
+    ${it.w.sent&&it.w.sent.uk&&!en?`<div class="nf-sent-uk">${ukSentence(it.w.sent.uk,false)}</div>`:''}</div><div id="fb"></div></div>`};
+function zqSeA(i){const it=SS.items[SS.i];if(!it||it.done)return;it.done=true;const e=it.se,en=typeof uiEn==='function'&&uiEn();
+  const hit=i===e.i||(e.swap&&i===e.i2),bs=[...document.querySelectorAll('#app .se-w')];bs.forEach(b=>b.disabled=true);
+  bs.forEach((b,k)=>{if(k===e.i||(e.swap&&k===e.i2))b.classList.add('err');if(k===i)b.classList.add(hit?'ok':'bad')});
+  SS.graded++;if(hit){SS.right++;SS.xp+=12}try{logAct&&logAct(null,0)}catch(x){}
+  const fixed=it.full.split(/\s+/).filter(Boolean).map((t,k)=>(k===e.i||(e.swap&&k===e.i2))?`<b class="se-fix">${esc(t)}</b>`:esc(t)).join(' ');
+  const R=ZQ_SE_R[e.k]||['',''];try{speak(it.full)}catch(x){}
+  $('#fb').innerHTML=pipe('feedback',`<div class="feedback ${hit?'ok':'bad'}">${hit?(en?'✓ Found it! +12 XP':'✓ Знайшов(ла)! +12 XP'):(en?'✗ The mistake was here:':'✗ Помилка була тут:')}<br><span class="se-right" style="font-weight:600">${fixed}</span></div>
+   <div class="hintbox soft"><div class="hl-line">💡 ${R[en?1:0]}</div></div><div class="row"><button class="btn" onclick="nextItem()">${en?'Next →':'Далі →'}</button></div>`,{it,ok:hit,given:e.toks[i],gw:null})}
+try{SEC.spoterr=20}catch(e){}
+on('session:start',ss=>{try{if(!ss||!ss.items||ss.items.length<4||ss.items.some(x=>x.kind==='spoterr')||ss.sim)return;
+  if(!/закріплено|Слова закріплено|practice/i.test(String(ss.title||''))&&!(ss.items.filter(x=>x.kind==='fill').length>=3))return;
+  const cand=shuffle(ss.items.map(x=>x.w).filter(Boolean));for(const w of cand){const it=zqSeItem(w);if(it){const at=Math.min(ss.items.length,Math.max(2,Math.floor(ss.items.length/2)));ss.items.splice(at,0,it);break}}}catch(e){}});
+(function(){const st=document.createElement('style');st.textContent=
+ '#app .se-card{padding:18px 16px}#app .se-hint{margin:0 0 12px;color:var(--mut);font-weight:700;font-size:14px}'+
+ '#app .se-sent{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}'+
+ '#app .se-w{font:inherit;font-weight:800;font-size:19px;padding:9px 13px;border-radius:14px;border:0;color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s}'+
+ '#app .se-w:active{transform:scale(.95)}#app .se-w.err{box-shadow:inset 0 0 0 2px #ffd36e;background:rgba(255,211,110,.14)}'+
+ '#app .se-w.ok{box-shadow:inset 0 0 0 2px #7cf0c5,0 0 18px rgba(124,240,197,.35);background:rgba(124,240,197,.16)}#app .se-w.bad{box-shadow:inset 0 0 0 2px #ff9a9a;background:rgba(255,154,154,.14)}'+
+ '#app .se-fix{color:#7cf0c5}';document.head.appendChild(st)})();
+
+
+function zqGbTag(w){try{return S.lang==='en'&&w&&w.gb&&w.us&&w.gb.toLowerCase()!==String(w.en||'').toLowerCase()?`<small class="zq-gb" title="${(typeof uiEn==='function'&&uiEn())?'British English':'Британська англійська'}">🇬🇧 ${esc(w.gb)}</small>`:''}catch(e){return ''}}
+on('item:render',it=>{try{if(!it||it.kind!=='card'||!it.w)return;const t=zqGbTag(it.w);if(!t)return;const u=document.querySelector('#app .nf-wuk');if(u&&!document.querySelector('#app .zq-gb'))u.insertAdjacentHTML('afterend',' '+t)}catch(e){}});
+if(typeof dvRow==='function'){const _dvG=dvRow;dvRow=function(o){let h=_dvG.apply(this,arguments);try{const w=o&&o.id&&typeof WBYID!=='undefined'&&WBYID[o.id];const t=w&&zqGbTag(w);if(t)h=h.replace('</strong>','</strong>'+t)}catch(e){}return h}}
+(function(){const st=document.createElement('style');st.textContent='.zq-gb{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11.5px;font-weight:700;color:#cfd8ff;background:rgba(156,200,255,.14);box-shadow:inset 0 0 0 1px rgba(156,200,255,.3);vertical-align:2px;white-space:nowrap}';document.head.appendChild(st)})();
+
 bootApp();bigLoad();
 </script>
 </body>
