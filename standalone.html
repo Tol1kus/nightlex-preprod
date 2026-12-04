@@ -14021,7 +14021,7 @@ function weekStats(off){const r={a:0,c:0,x:0,sec:0,days:0,nw:0,best:null};
     r.nw+=S.newLog[S.lang][d]||0}
   return r}
 function weekReport(){applyTheme();const w=weekStats(0),p=weekStats(1),acc=x=>x.a?Math.round(x.c/x.a*100):0;
-  const cmp=(a,b,u='')=>{if(!b)return '';const d=a-b;return `<small class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d)}${u}</small>`};
+  const cmp=(a,b,u='')=>{if(!b)return '';const d=a-b;return `<small class="${d>=0?'up':'down'}" style="${d<0?'color:var(--mut)':''}">${d>=0?'▲':'▼'} ${Math.abs(d)}${u}</small>`};
   const dn=d=>['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'][new Date(d+'T12:00').getDay()];
   const errs=Object.entries((S.errs&&S.errs[S.lang])||{}).filter(([c,e])=>e.n>0&&rule(c)).sort((a,b)=>b[1].n-a[1].n).slice(0,3);
   app.innerHTML=header()+backBar('📅 Тижневий звіт · '+L().flag,'statsScreen()')+`
@@ -22289,7 +22289,8 @@ function tyGlue(el){try{if(!el||el.nodeType!==1||el.closest(TY_SKIP))return;
   const words=el.textContent.trim().split(/\s+/).length;if(words<4)return;   // коротке — і так у рядок
   if((m[3]+m[5]).length>17)return;                                          // довгі слова не склеюємо (вилізли б за край на 375 px)
   const sp=document.createElement('span');sp.className='ty-nw';sp.textContent=m[3]+m[4]+m[5];
-  n.nodeValue=m[1]+m[2];n.after(sp);if(m[6])sp.after(document.createTextNode(m[6]))}catch(e){}}
+  n.nodeValue=m[1]+m[2];n.after(sp);if(m[6])sp.after(document.createTextNode(m[6]));
+  if(/flex|grid/.test(getComputedStyle(el).display)){const w=document.createElement('span');w.className='ty-w';n.before(w);w.append(n,sp)}}catch(e){}}
 function tyRun(root){try{if(!root||root.nodeType!==1)return;if(root.matches&&root.matches(TY_SEL))tyGlue(root);root.querySelectorAll(TY_SEL).forEach(tyGlue)}catch(e){}}
 (function(){try{
   const st=document.createElement('style');st.textContent=`${TY_SEL.split(',').map(s=>'#app '+s+',.bk-sheet '+s).join(',')}{text-wrap:pretty}.ty-nw{white-space:nowrap}`;document.head.appendChild(st);
@@ -23143,18 +23144,18 @@ addEventListener('resize',()=>zqFitOpts());
 
 
 const ZQ_ST=[ // [id, укр, англ, XP, емодзі, шар: b — за будинками / f — попереду]
- ['cat','Кіт на підвіконні','A cat on the windowsill',50,'🐈','f'],
- ['flow','Квіти на вікнах','Window flowers',120,'🌷','f'],
- ['gar','Гірлянда над вулицею','String lights',200,'💡','f'],
- ['ride','Велосипед біля дверей','A yellow cab',300,'🚲','f'],
- ['cafe','Столик кав\'ярні','A café table',420,'☕','f'],
- ['tree','Ялинка на набережній','A tree on the quay',560,'🎄','f'],
- ['lant','Небесні ліхтарики','Sky lanterns',720,'🏮','b'],
- ['mus','Вуличний музикант','A street musician',900,'🎸','f'],
- ['fly','Світлячки над водою','Fireflies over the water',1100,'✨','f'],
- ['shoot','Зорепад','Shooting stars',1350,'🌠','b'],
- ['wheel','Колесо огляду','A Ferris wheel',1650,'🎡','b'],
- ['fire','Феєрверк','Fireworks',2000,'🎆','b']];
+ ['cat','Кіт на підвіконні','A cat on the windowsill',1200,'🐈','f'],
+ ['flow','Квіти на вікнах','Window flowers',3600,'🌷','f'],
+ ['gar','Гірлянда над вулицею','String lights',8400,'💡','f'],
+ ['ride','Велосипед біля дверей','A yellow cab',18000,'🚲','f'],
+ ['cafe','Столик кав\'ярні','A café table',30000,'☕','f'],
+ ['tree','Ялинка на набережній','A tree on the quay',48000,'🎄','f'],
+ ['lant','Небесні ліхтарики','Sky lanterns',72000,'🏮','b'],
+ ['mus','Вуличний музикант','A street musician',102000,'🎸','f'],
+ ['fly','Світлячки над водою','Fireflies over the water',144000,'✨','f'],
+ ['shoot','Зорепад','Shooting stars',198000,'🌠','b'],
+ ['wheel','Колесо огляду','A Ferris wheel',270000,'🎡','b'],
+ ['fire','Феєрверк','Fireworks',360000,'🎆','b']];
 function zqStName(t){const en=typeof uiEn==='function'&&uiEn();if(t[0]==='ride'&&S.lang==='en')return en?'A yellow cab':'Жовте таксі';if(t[0]==='ride')return en?'A bike by the door':t[1];return en?t[2]:t[1]}
 function zqOm(e){try{const hs=typeof OM_MAP!=='undefined'&&OM_MAP[omNorm(e)];if(hs&&hs.length){const h=hs[0],src=omSrc(h);if(!src&&OM_MODE==='pack')omAsk(h);return `<img class="om-img zq-om" data-om="${h}"${src?` src="${src}"`:''} alt="">`}}catch(e){}return e}  // значок у стилі OpenMoji (як у словах), інакше емодзі
 function zqStIc(t){return zqOm(t[0]==='ride'&&S.lang==='en'?'🚕':t[4])}
@@ -23188,7 +23189,7 @@ function zqStPop(t){try{if(!t)return;const old=document.querySelector('.xp-pop')
 function zqMeCards(){try{const me=document.querySelector('#app .nf-me');if(!me||document.querySelector('#app .zq-stc'))return;const en=typeof uiEn==='function'&&uiEn(),n=zqStOpen(),L=ZQ_ST.length,nx=ZQ_ST[n],xp=S.xp|0;
   const prev=n?ZQ_ST[n-1][3]:0,pc=nx?Math.round((xp-prev)/(nx[3]-prev)*100):100;
   const sub=nx?`${en?'next':'далі'}: ${esc(zqStName(nx))} · ${en?'in ':'ще '}${nx[3]-xp} XP`:(en?'your street is complete ✨':'вулиця вже вся світиться ✨');
-  let h=`<button class="zq-albc zq-stc" onclick="zqStreetSheet()"><span class="zq-stbig">${n?zqStIc(ZQ_ST[n-1]):zqOm('🏠')}</span><span class="zq-albx"><b>${en?'Your street':'Твоя вулиця'} · ${n} ${en?'of':'з'} ${L}</b><small>${sub}</small><i class="zq-stbar"><i style="width:${pc}%"></i></i></span></button>`;
+  let h=`<button class="zq-albc zq-stc" onclick="zqStreetSheet()"><span class="zq-stbig">${n?zqStIc(ZQ_ST[n-1]):'<span class="zq-afstar" aria-hidden="true">'+zqAfterIc('home')+'</span>'}</span><span class="zq-albx"><b>${en?'Your street':'Твоя вулиця'} · ${n} ${en?'of':'з'} ${L}</b><small>${sub}</small><i class="zq-stbar"><i style="width:${pc}%"></i></i></span></button>`;
   const ws=typeof wsShow==='function'?wsShow():null;
   if(ws)h=`<button class="zq-albc zq-ltc" onclick="nhLetter()"><span class="zq-stbig zq-seal">${typeof NH_MAIL!=='undefined'?NH_MAIL:'✉️'}</span><span class="zq-albx"><b>${en?'A letter from Svitlyk':'Лист від Світлика'}</b><small>${en?'about last week · new':'про минулий тиждень · новий'}</small></span></button>`+h;
   const pcs=document.querySelector('#app .nf-pcs');(pcs||me).insertAdjacentHTML(pcs?'beforebegin':'afterend',h)}catch(e){}}
@@ -23196,7 +23197,7 @@ on('screen',n=>{try{if(n==='me'){zqMeCards();setTimeout(zqMeCards,0)}}catch(e){}
 function zqStreetSheet(){try{const en=typeof uiEn==='function'&&uiEn(),n=zqStOpen(),xp=S.xp|0,nx=ZQ_ST[n],rest=ZQ_ST.length-n-(nx?1:0);
   const li=ZQ_ST.slice(0,n).map(t=>`<li class="zq-stli on"><span>${zqStIc(t)}</span><b>${esc(zqStName(t))}</b><small>✓</small></li>`).join('')+
     (nx?`<li class="zq-stli nx"><span>${zqStIc(nx)}</span><b>${esc(zqStName(nx))}</b><small>${en?'in':'ще'} ${nx[3]-xp} XP</small></li>`:'')+(rest>0?`<li class="zq-stli lk"><span>${zqOm('✨')}</span><b>${en?`${rest} more surprises`:`ще ${rest} ${pluralUk(rest,['сюрприз','сюрпризи','сюрпризів'])}`}</b><small></small></li>`:'');
-  bkSheet(`<span class="bk-pic">${zqOm('🏠')}</span>`,en?'Your street':'Твоя вулиця',en?'XP bring your night street to life':'XP оживляють твою нічну вулицю',li+`<li class="zq-stli go"><button class="btn" onclick="bkClose&&bkClose();home()">${en?'See the street':'Подивитись вулицю'}</button></li>`)}catch(e){}}
+  bkSheet(`<span class="bk-pic zq-afstar" aria-hidden="true">${zqAfterIc('home')}</span>`,en?'Your street':'Твоя вулиця',en?'XP bring your night street to life':'XP оживляють твою нічну вулицю',li+`<li class="zq-stli go"><button class="btn" onclick="bkClose&&bkClose();home()">${en?'See the street':'Подивитись вулицю'}</button></li>`)}catch(e){}}
 (function(){try{const st_=document.createElement('style');st_.textContent=`
 .zq-om{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block}#app .zq-stbig .zq-om,.bk-pic .zq-om{width:38px;height:38px}.zq-stli .zq-om{width:28px;height:28px}.zq-stpop .zq-om{width:32px;height:32px}
 .zq-stpop .zq-stic{font-size:26px;line-height:1;flex:none;filter:drop-shadow(0 0 10px #ffd58a88)}
@@ -23513,7 +23514,7 @@ if(typeof buildDraw==='function'){const _bdQ=buildDraw;buildDraw=function(){cons
 
 
 {const _tqL=toast;toast=function(m){const r=_tqL.apply(this,arguments);try{const t=document.getElementById('toast');if(t&&t.classList.contains('show')&&t.textContent===String(m)){
-  const ms=Math.max(3000,Math.min(7000,String(m).length*70));clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}}catch(e){}return r}}
+  const ms=Math.max(3000,Math.min(7000,String(m).length*70));t.classList.toggle('tl',String(m).length>46);clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}}catch(e){}return r}}
 document.addEventListener('click',e=>{try{const t=document.getElementById('toast');if(t&&t.classList.contains('show')&&t.contains(e.target)){clearTimeout(toastT);t.classList.remove('show')}}catch(x){}},true);
 
 
@@ -23711,7 +23712,7 @@ function zqkCheck(){const it=SS.items[SS.i];if(!it)return;if(it.done)return next
   const f=document.getElementById('zkF');if(f)f.classList.add(ok?'ok':'bad');
   const disp=q.kind==='phone'?q.ans.replace(/(\d{2})(?=\d)/g,'$1 '):q.ans;
   const hw=q.hw||'',H=q.h,UA=['','першу','другу','третю','четверту','п\'яту','шосту','сьому','восьму','дев\'яту','десяту','одинадцяту','дванадцяту'],UN=['','перша','друга','третя','четверта','п\'ята','шоста','сьома','восьма','дев\'ята','десята','одинадцята','дванадцята'];const tip=S.lang==='da'&&q.kind==='time'&&q.tp===1?(en?`«halv ${hw}» = half before ${H} = ${q.ans}`:`«halv ${hw}» — «пів на ${UA[H]}», тобто ${q.ans}`):S.lang==='da'&&q.kind==='time'&&q.tp===3?(en?`«kvart i ${hw}» = a quarter to ${H} = ${q.ans}`:`«kvart i ${hw}» — «за чверть ${UN[H]}», тобто ${q.ans}`):S.lang==='da'&&q.kind==='time'&&q.tp===4?(en?`«fem minutter i halv ${hw}» = five to half before ${H} = ${q.ans}`:`«fem minutter i halv ${hw}» — за 5 хвилин до «halv ${hw}», тобто ${q.ans}`):S.lang==='da'&&q.kind==='time'&&q.h24?(en?'Announcements and timetables use the 24-hour clock.':'В оголошеннях і розкладах данці кажуть час за 24 години.'):q.cents?(en?'Prices with cents: “four ninety-nine” = $4.99.':'Ціни з центами: «four ninety-nine» = $4.99.'):'';
-  $('#fb').innerHTML=`<div class="feedback ${ok?'ok':'bad'}">${ok?(en?'✓ Right! +8 XP':'✓ Правильно! +8 XP'):(en?'✗ It was: ':'✗ Було: ')+'<b>'+esc(disp)+'</b>'}<br><span style="font-weight:600" lang="${S.lang}">${esc(q.say)}</span></div>${tip?`<div class="hintbox soft"><div class="hl-line">💡 ${tip}</div></div>`:''}<div class="row"><button class="btn" onclick="nextItem()">${en?'Next →':'Далі →'}</button></div>`;
+  $('#fb').innerHTML=`<div class="feedback ${ok?'ok':'bad'}">${ok?(en?'✓ Right! +8 XP':'✓ Правильно! +8 XP'):(en?'✗ Correct: ':'✗ Правильно: ')+'<b>'+esc(disp)+'</b>'}<br><span style="font-weight:600" lang="${S.lang}">${ok?'':'— '}«${esc(q.say)}»</span></div>${tip?`<div class="hintbox soft"><div class="hl-line">💡 ${tip}</div></div>`:''}<div class="row"><button class="btn" onclick="nextItem()">${en?'Next →':'Далі →'}</button></div>`;
   try{speak(q.say)}catch(e){}}
 try{SEC.kasa=15}catch(e){}
 function kasaScreen(){try{applyTheme();document.body.classList.remove('in-session');const en=ZQK_L(),T=(u,e)=>en?e:u;
@@ -23922,6 +23923,48 @@ function feedbackForm(){try{const en=typeof uiEn==='function'&&uiEn();document.q
 .zq-gddots{display:flex;gap:6px;margin:6px 0}.zq-gddots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.zq-gddots i.on{width:20px;border-radius:4px;background:#ff7aa8}
 .zq-gdb{width:100%;display:flex;gap:8px}.zq-gdb .btn{flex:1}.zq-gdb .btn.ghost{flex:0 0 auto;padding:0 18px}
 @keyframes zqGdIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}`;document.head.appendChild(st)})();
+
+
+(function(){const st=document.createElement('style');st.textContent=
+ '.zq-sti{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;flex:none}'+
+ '.zq-stpop .zq-stic{width:44px;height:44px;display:grid;place-items:center;flex:none}.zq-stpop .zq-sti{width:44px!important;height:44px!important}'+
+ '#app .zq-stbig .zq-sti{width:56px!important;height:56px!important}'+
+ '.zq-stli .zq-sti{width:34px!important;height:34px!important}';document.head.appendChild(st)})();
+
+
+const ZQ_AFTER=[
+ ['talk','Розмова','Talk','діалог у кафе чи в лікаря — і скажи вголос','a café or doctor dialogue — and say it aloud',"tabGo('talk')"],
+ ['till','Нічна каса','Night checkout','ціни, час і номери на слух','prices, times and numbers by ear',"kasaScreen()"],
+ ['lant','Ліхтарик','Lantern','фрази для аптеки, лікаря й 112','phrases for the pharmacy, doctor and 112',"lightScreen()"],
+ ['read','Читання','Reading','текст дня з перекладом дотиком','the text of the day, tap to translate',"tabGo('read')"],
+ ['dict','Словник','Dictionary','додай своє слово — навіть зі своїм фото','add your own word — even with your own photo',"tabGo('dict')"],
+ ['gram','Граматика','Grammar','одне правило з кольоровими прикладами','one rule with colour-coded examples',"tabGo('gram')"],
+ ['bolt','Блискавка','Lightning','30 секунд — скільки встигнеш?','30 seconds — how many can you get?',"blitzStart()"]];
+function zqAfterIc(k){const P={talk:'<path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',till:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ lant:'<path d="M9 3h6M10 3v2M14 3v2"/><path d="M8 7h8l1 10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/>',read:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
+ dict:'<path d="M6 4h10l2 2v14H6z"/><path d="M9 9h6M9 12h6M9 15h4"/>',gram:'<path d="M5 6h14M5 12h9M5 18h12"/>',home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
+ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(P[k]||'')+'</svg>'}
+function zqAfterWin(go){const en=typeof uiEn==='function'&&uiEn(),d=Math.floor(Date.parse(today()+'T12:00')/864e5),N=ZQ_AFTER.length,pick=[0,1,2].map(k=>ZQ_AFTER[(d*3+k)%N]);
+ const li=pick.map(t=>`<li><button class="zq-af" onclick="bkClose();${t[5]}"><span class="zq-afi">${zqAfterIc(t[0])}</span><span class="zq-aft"><b>${en?t[2]:t[1]}</b><small>${en?t[4]:t[3]}</small></span>${icn('chev')}</button></li>`).join('');
+ bkSheet('<span class="bk-pic zq-afstar" aria-hidden="true">'+zqAfterIc('bolt')+'</span>',en?'After the bonus round':'Після бонус\u2011раунду',en?'you can also try — new every day':'можна ще зазирнути — щодня інше',
+  li+`<li class="zq-afgo"><button class="btn big" onclick="bkClose();zqAfterGo()">${en?'Start the bonus round':'Почати бонус-раунд'}</button></li>`);
+ const sh=document.querySelector('.bk-sheet');if(sh)sh.classList.add('zq-afsh');ZQ_AFTER_GO=go}
+let ZQ_AFTER_GO=null;function zqAfterGo(){const g=ZQ_AFTER_GO;ZQ_AFTER_GO=null;if(g)g()}
+if(typeof bonusGo==='function'){const _bgA=bonusGo;bonusGo=function(){const args=arguments,self=this,run=()=>_bgA.apply(self,args);
+ try{const auto=!!(navigator.webdriver||/jsdom/i.test(navigator.userAgent||'')),k=S.lang,seen=(S.zqAfterDay||{})[k];
+  if(!auto&&!(args&&args[0])&&seen!==today()&&typeof bonusNext==='function'&&bonusNext()){S.zqAfterDay=Object.assign({},S.zqAfterDay,{[k]:today()});save();zqAfterWin(run);return}}catch(e){}
+ return run()}}
+(function(){const st=document.createElement('style');st.textContent=
+ '.zq-afsh .bk-sh-l{display:grid;gap:8px;padding:4px 0 6px;list-style:none}.zq-afsh .bk-sh-l>li{list-style:none;padding:0;border:0;min-height:0}.zq-afgo{margin-top:8px}.zq-afgo .btn{width:100%}'+'.bk-sh-h .zq-afstar.bk-pic,.zq-afstar{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;color:#ffd36e;background:radial-gradient(circle at 50% 40%,#ffd58a44,#2a2350);box-shadow:0 0 18px #ffd58a33}.zq-afstar svg{width:26px;height:26px}#app .zq-stbig .zq-afstar{width:100%;height:100%;box-shadow:none;background:none}'+
+ '.zq-af{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:16px;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);min-height:56px}'+
+ '.zq-afi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#ffd36e;background:rgba(255,211,110,.12)}.zq-afi svg{width:22px;height:22px}'+
+ '.zq-aft b{display:block;font-size:15.5px}.zq-aft small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;line-height:1.3}.zq-af>.ic{width:16px;height:16px;color:var(--mut)}';document.head.appendChild(st)})();
+
+
+(function(){const st=document.createElement('style');st.textContent=
+ '.toast.tl,body.in-session .toast.tl{max-height:none!important;white-space:normal!important;width:min(92vw,420px)!important;line-height:1.35}'+
+ 'body.in-session #app .opts .opt.ok::after,body.in-session #app .opts .opt.bad::after{content:none}';document.head.appendChild(st)})();
+if(typeof on==='function'){const _zlC=()=>{try{document.querySelectorAll('.zl-full').forEach(e=>e.remove())}catch(e){}};on('screen',_zlC);on('session:start',_zlC)}
 
 bootApp();bigLoad();
 </script>
