@@ -1,0 +1,15 @@
+NightLex — © 2026 NightLex. All rights reserved. / Усі права захищено.
+
+The NightLex app, website, code, design, texts, translations, exercises, word lists,
+lesson structure, AI-generated illustrations and audio recordings created for NightLex
+may not be copied, republished, redistributed or used to build another product
+without written permission.
+
+Exceptions — third-party materials keep their own open licences:
+  • Mulberry Symbols — CC BY-SA 4.0, © Steve Lee
+  • OpenMoji — CC BY-SA 4.0, openmoji.org
+  • Golos Text, Unbounded fonts — SIL Open Font License 1.1
+  • Native-speaker word recordings from Wikimedia Commons — CC BY-SA 3.0 / 4.0 or public domain (see audio/en/CREDITS.txt)
+Full list of sources: https://nightlex.com/credits.html
+
+Contact for permissions: via https://nightlex.com
