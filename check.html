@@ -95,6 +95,44 @@ details.mut.sm[open]{background:rgba(255,255,255,.08)}
 details.mut.sm>:not(summary){margin-left:16px;margin-right:16px}
 details.mut.sm>:last-child{margin-bottom:14px}
 details.mut.sm p{opacity:.92}
+
+/* 6.12.2026 (автор: «можеш модернізувати цей блок»): верх стартового екрана з «вау» — сяйво, живий логотип, перелив заголовка,
+   інфо-картки з іконками, прапорці мов, поле з іконкою, скляні картки рівнів; поява — лише при першому відкритті */
+html,body{overflow-x:clip}  /* сяйво героя ширше за екран — сторінка не має їхати вбік */
+.hero{position:relative;padding:6px 0 2px}
+.hero::before{content:"";position:absolute;left:-60px;right:-60px;top:-90px;height:360px;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 46% at 18% 34%,rgba(255,165,184,.30),transparent 70%),radial-gradient(36% 44% at 88% 18%,rgba(157,180,255,.24),transparent 70%),radial-gradient(30% 40% at 60% 70%,rgba(242,193,78,.12),transparent 70%);
+  filter:blur(8px);animation:hglow 9s ease-in-out infinite alternate}
+@keyframes hglow{to{transform:translateY(12px) scale(1.06)}}
+.brand{display:inline-flex;align-items:center;gap:2px;font:800 15px/1 Unbounded,sans-serif;letter-spacing:-.01em;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.brand b{color:var(--acc);font-weight:800}.brand svg{width:13px;height:13px;margin:-8px 0 0 2px;color:#F2C14E;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{transform:scale(.6) rotate(45deg);opacity:.6}}
+h1.ht{font-size:36px;margin:14px 0 10px;background:linear-gradient(100deg,#FBF9F6 25%,#FFA5B8 45%,#FFE0A8 55%,#FBF9F6 75%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hshine 7s linear infinite}
+@keyframes hshine{from{background-position:130% 0}to{background-position:-130% 0}}
+.lead{font-size:17px;line-height:1.55;margin:0 0 14px}
+.bdgs{display:flex;flex-wrap:wrap;gap:8px}
+.bdg{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink)}
+.bdg svg{width:16px;height:16px;flex:none}.bdg.p svg{color:var(--acc)}.bdg.b svg{color:var(--blue)}
+.info{display:grid;gap:10px;margin-top:16px}
+.inf{display:flex;gap:12px;align-items:flex-start;padding:14px 14px 14px 12px;border-radius:18px;font-size:14.5px;line-height:1.5;
+  background:linear-gradient(160deg,rgba(255,165,184,.12),rgba(255,255,255,.03));border:1px solid rgba(255,165,184,.30);box-shadow:0 14px 30px -22px rgba(255,165,184,.7)}
+.inf.b{background:linear-gradient(160deg,rgba(157,180,255,.12),rgba(255,255,255,.03));border-color:rgba(157,180,255,.30);box-shadow:0 14px 30px -22px rgba(157,180,255,.7)}
+.inf .ico{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,165,184,.16);color:var(--acc)}
+.inf.b .ico{background:rgba(157,180,255,.16);color:var(--blue)}.inf .ico svg{width:22px;height:22px}
+.chip.lg{padding:11px 16px;font-size:15px;align-items:center;gap:9px;transition:transform .15s,box-shadow .2s}
+.chip.lg svg{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.chip.on{box-shadow:0 8px 22px -10px rgba(255,165,184,.9)}
+.fld{position:relative}.fld svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.fld input.t{padding-left:44px;min-height:52px;transition:border-color .2s,box-shadow .2s}.fld input.t:focus{box-shadow:0 0 0 4px rgba(255,165,184,.18)}.fld:focus-within svg{color:var(--acc)}
+.lvb{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:18px;padding:12px 13px;transition:transform .15s,box-shadow .2s,border-color .2s;position:relative}
+.lvb.on{background:linear-gradient(165deg,rgba(255,165,184,.18),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px var(--acc),0 10px 26px -14px rgba(255,165,184,.9)}
+.lvb.rc:not(.on){border-color:rgba(255,165,184,.55)}.lvb.rc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,165,184,.45);animation:rpulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes rpulse{70%{box-shadow:0 0 0 7px rgba(255,165,184,0)}100%{box-shadow:0 0 0 0 rgba(255,165,184,0)}}
+.bar i{background:linear-gradient(90deg,var(--acc),#F2C14E)}
+@media (hover:hover){.chip.lg:hover,.lvb:hover{transform:translateY(-2px)}}
+main.anim .rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.hero::before,.brand svg,h1.ht,.lvb.rc::after,main.anim .rise{animation:none}}
 </style>
 </head>
 <body>
@@ -163,15 +201,29 @@ async function startScreen(){CUR=null;HIST=[];document.documentElement.lang=ST.l
   const cnt=lv=>((idx[ST.lang]||{}).byLevel||{})[lv]||{};
   const doneLv=lv=>Object.values(R).filter(r=>r.lv===lv&&r.st!=='skip').length;
   const total=Object.values(R).filter(r=>r.st!=='skip').length;
-  const name=el('input',{class:'t',id:'nm',value:ST.name||'',placeholder:t.namePh,autocomplete:'given-name','aria-label':t.name,oninput:e=>{ST.name=e.target.value.trim().slice(0,40);save()}});
+  const nameIn=el('input',{class:'t',id:'nm',value:ST.name||'',placeholder:t.namePh,autocomplete:'given-name','aria-label':t.name,oninput:e=>{ST.name=e.target.value.trim().slice(0,40);save()}});
+  // 6.12.2026: поява з «вау» — лише при першому показі сторінки (повторні перемальовування після натискань — без руху)
+  m.classList.toggle('anim',!startScreen.seen);startScreen.seen=1;
+  const rise=(n,i)=>{n.classList.add('rise');n.style.setProperty('--d',(i*70)+'ms');return n};
+  const SV=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+  const FLAG={da:'<svg viewBox="0 0 37 28"><rect width="37" height="28" fill="#C8102E"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg>',
+    en:'<svg viewBox="0 0 38 20" preserveAspectRatio="none"><rect width="38" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${i*20/13}" width="38" height="${20/13}" fill="#B22234"/>`).join('')+'<rect width="16" height="10.8" fill="#3C3B6E"/></svg>'};
+  const fr=String(t.friends).split('\n').map(s=>s.replace(/^\S+\s+/,''));
+  const name=el('div',{class:'fld',html:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')},nameIn);
   m.replaceChildren(
-    el('div',{class:'mut sm'},'Nightlex'),el('h1',{},t.title),el('p',{},t.intro),el('p',{class:'mut sm'},t.two),el('p',{class:'friends'},t.friends),
-    el('div',{class:'sec'},t.lang),el('div',{class:'chips'},...[['da','Dansk'],['en','English (US)']].map(([k,n])=>el('button',{class:'chip'+(ST.lang===k?' on':''),onclick:()=>{ST.langSet=1;ST.lang=k;ITEMS=null;save();startScreen()}},n))),
-    el('div',{class:'sec'},t.name),name,
+    rise(el('div',{class:'hero'},
+      el('div',{class:'brand',html:'Night<b>Lex</b><svg viewBox="-10 -10 20 20"><path fill="currentColor" d="M0-9C1-3 3-1 9 0C3 1 1 3 0 9C-1 3-3 1-9 0C-3-1-1-3 0-9Z"/></svg>'}),
+      el('h1',{class:'ht'},t.title),el('p',{class:'lead'},t.intro),
+      el('div',{class:'bdgs'},el('span',{class:'bdg p',html:SV('<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M15 15.5c2.6-.3 4.8 1 5.5 4"/>')},t.two))),0),
+    rise(el('div',{class:'info'},
+      el('div',{class:'inf'},el('span',{class:'ico',html:SV('<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>')}),el('span',{},fr[0]||'')),
+      fr[1]?el('div',{class:'inf b'},el('span',{class:'ico',html:SV('<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/>')}),el('span',{},fr[1])):''),1),
+    rise(el('div',{class:'sec'},t.lang),2),rise(el('div',{class:'chips'},...[['da','Dansk'],['en','English (US)']].map(([k,n])=>el('button',{class:'chip lg'+(ST.lang===k?' on':''),onclick:()=>{ST.langSet=1;ST.lang=k;ITEMS=null;save();startScreen()}},el('span',{html:FLAG[k],style:'display:flex'}),n))),2),
+    rise(el('div',{class:'sec'},t.name),3),rise(name,3),
     // 18.11.2026: «продовжити за іншим» — великою кнопкою одразу під ім'ям (унизу її не помічали)
 
-    el('div',{class:'sec'},t.level),el('div',{class:'lv'},...LVS.map(lv=>{const c=cnt(lv).all||0,d=doneLv(lv);
-      const o=Object.values(oth()).filter(x=>x===lv).length;const cv=covLv(lv,c);return el('button',{class:'lvb'+(ST.lv===lv?' on':''),onclick:()=>{ST.lv=lv;ST.lvPicked=true;ITEMS=null;save();startScreen()}},el('b',{},lv),recLv===lv?el('small',{class:'rec'},'★ '+t.rec):'',el('small',{},`${d}${o?' + '+o+' '+t.others:''} / ${c}`),el('div',{class:'bar'},el('i',{style:`width:${c?Math.min(100,d/c*100):0}%`})),PROG?el('small',{class:'cov'},'👥 '+Math.round(cv*100)+'%'):'')})),
+    rise(el('div',{class:'sec'},t.level),4),rise(el('div',{class:'lv'},...LVS.map(lv=>{const c=cnt(lv).all||0,d=doneLv(lv);
+      const o=Object.values(oth()).filter(x=>x===lv).length;const cv=covLv(lv,c);return el('button',{class:'lvb'+(ST.lv===lv?' on':'')+(recLv===lv?' rc':''),onclick:()=>{ST.lv=lv;ST.lvPicked=true;ITEMS=null;save();startScreen()}},el('b',{},lv),recLv===lv?el('small',{class:'rec'},'★ '+t.rec):'',el('small',{},`${d}${o?' + '+o+' '+t.others:''} / ${c}`),el('div',{class:'bar'},el('i',{style:`width:${c?Math.min(100,d/c*100):0}%`})),PROG?el('small',{class:'cov'},'👥 '+Math.round(cv*100)+'%'):'')})),4),
     el('div',{class:'sec'},t.kind),el('div',{class:'chips'},...['all','w','s','d','t','g','r'].map(k=>{const c=k==='all'?cnt(ST.lv).all:cnt(ST.lv)[k];if(k!=='all'&&!c)return null;
       return el('button',{class:'chip'+(ST.kind===k?' on':''),onclick:()=>{ST.kind=k;save();startScreen()}},t.k[k],el('small',{},String(c||0)))})),
     el('details',{class:'mut sm',style:'margin-top:14px'},el('summary',{style:'cursor:pointer;font-weight:600'},t.homeT),el('p',{},t.homeI)),
