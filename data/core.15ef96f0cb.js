@@ -16,9 +16,9 @@ const RAW = `#cur_a1_01|Привітання і ввічливість|👋|A1
 #cur_a1_02|Знайомство · 1|📛|A1
 ім'я|name|et navn|il nome|📛|||cur_a1_02.name
 пан|Mr.|hr.|il signor|🎩|||cur_a1_02.mr
-пані|Mrs.|fru|la signora|👩|||cur_a1_02.mrs
+місіс (заміжня)|Mrs.|fru|la signora|👩|||cur_a1_02.mrs
 міс (незаміжня)|Miss||la signorina|👱‍♀️|||cur_a1_02.miss
-дама|lady|en dame|la signora|👒|||cur_a1_02.lady
+пані|lady|en dame|la signora|👒|||cur_a1_02.lady
 приємний (про людину)|nice|rar|simpatico|😊|||cur_a1_02.nice
 радий|glad|glad|contento|😀|||cur_a1_02.glad
 знайомити|to introduce|at præsentere|presentare|🤝|||cur_a1_02.to_introduce
@@ -6300,7 +6300,7 @@ MitID (цифровий вхід і підпис)||MitID|||||da_b2_new.da_mitid
 вестибюль|lobby|en lobby|la hall|🛋️|||cur_b2_094.lobby
 мавзолей|mausoleum|et mausoleum|il mausoleo|🏛️|||cur_b2_094.mausoleum
 мальовничий|picturesque|malerisk|pittoresco|🏞️|||cur_b2_094.picturesque
-пані|madam|en frue|la signora|👩|||cur_b2_094.madam
+пані (звертання)|madam|en frue|la signora|👩|||cur_b2_094.madam
 приголомшливий|breathtaking|betagende|mozzafiato|😮||oszałamiający|c1m_arts.breathtaking
 #cur_b2_095|Інший транспорт|🚕|B2
 зупиняти|to hail|at praje|fermare|🚕|||cur_b2_095.to_hail
