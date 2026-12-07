@@ -2285,7 +2285,7 @@ NemKonto — рахунок для виплат від держави||en NemKon
 стовпець|column|en kolonne|la colonna|📋|||cur_a2_90.column
 символ|symbol|et symbol|il simbolo|🔣|||cur_a2_90.symbol
 #cur_a2_91|Рух і сила|💪|A2
-сила|strength|en styrke|la forza|💪|||cur_a2_91.strength
+сила, сильна сторона|strength|en styrke|la forza|💪|||cur_a2_91.strength
 контроль|control|en kontrol|il controllo|🎮|||cur_a2_91.control
 підтримка|support|støtte|il sostegno|🫶|||cur_a2_91.support
 крок|step|et skridt|il passo|👣|||cur_a2_91.step
