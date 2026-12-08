@@ -6196,7 +6196,7 @@ MitID (цифровий вхід і підпис)||MitID|||||da_b2_new.da_mitid
 #cur_b2_087|Інновації|💡|B2
 інновація|innovation|en innovation|l'innovazione|💡||innowacja|b2x02_tech.innovation
 інноваційний|innovative|innovativ|innovativo|💡|||cur_b2_087.innovative
-здобуток|advance|et fremskridt|il progresso|📈|||cur_b2_087.advance
+крок уперед, поступ|advance|et fremskridt|il progresso|📈|||cur_b2_087.advance
 поява|advent|en fremkomst|l'avvento|🌅|Advent||cur_b2_087.advent
 високотехнологічний|high-tech|højteknologisk|high-tech|🤖|||cur_b2_087.high_tech
 докорінно змінювати|to revolutionize|at revolutionere|rivoluzionare|💥|||cur_b2_087.to_revolutionize
@@ -6238,7 +6238,7 @@ MitID (цифровий вхід і підпис)||MitID|||||da_b2_new.da_mitid
 екіпаж літака|aircrew|en flybesætning|l'equipaggio di volo|👩‍✈️|||cur_b2_090.aircrew
 екіпаж|crew|en besætning|l'equipaggio|👥|||cur_b2_090.crew
 приземлення|landing|en landing|l'atterraggio|🛬|||cur_b2_090.landing
-продавати забагато квитків|to overbook|at overbooke|fare overbooking|🎟️|||cur_b2_090.to_overbook
+бронювати понад наявні місця|to overbook|at overbooke|fare overbooking|🎟️|||cur_b2_090.to_overbook
 без гарантованого місця|standby|standby|standby|⏳|||cur_b2_090.standby
 внутрішній|domestic|indenrigs|nazionale|🛫|||cur_b2_090.domestic
 далекий|long-distance|langdistance|a lunga distanza|🌏|||cur_b2_090.long_distance
@@ -6326,7 +6326,7 @@ MitID (цифровий вхід і підпис)||MitID|||||da_b2_new.da_mitid
 заміський будиночок|cottage|et sommerhus|la casetta di campagna|🏡|||cur_b2_096.cottage
 резиденція|residence|en residens|la residenza|🏢|||cur_b2_096.residence
 господиня квартири|landlady|en værtinde|la padrona di casa|👩|||cur_b2_096.landlady
-незайнятий|vacant|ledig|sfitto|🚪|||cur_b2_096.vacant
+вільний (незайнятий)|vacant|ledig|sfitto|🚪|||cur_b2_096.vacant
 комунальні послуги|utility|forbrug|le utenze|💡|||cur_b2_096.utility
 вантажник|mover|en flyttemand|il traslocatore|📦|||cur_b2_096.mover
 особисті речі|belongings|ejendele|gli effetti personali|🎒|||cur_b2_096.belongings
