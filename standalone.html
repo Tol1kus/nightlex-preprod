@@ -12553,7 +12553,7 @@ const BA_D="(?:the|my|your|our|his|her|their|this|that|a|an|en|et|min|mit|din|di
 function buildMv(s){const a=s.split(' '),n=a.length,o=[],da=S.lang==='da',adv=x=>{const t=x.join(' ');return BA_T.test(t)||BA_P[da?'da':'en'].test(t)},F=BA_F[da?'da':'en'],P2=/^(jeg|du|han|hun|vi|de|man|det|der|den)$/,c2=/ (men|but|at|som|om|hvis|fordi|that|which|who|if|because|when|når) /.test(' '+a.slice(1).join(' ')+' '),q=/^(hv|er$|var$|har$|kan$|skal$|vil$|må$|fik$|do$|does$|did$|is$|are$|can$|could$|have$|has$|what|where|when|who|how|why)/.test(a[0]),cl=/ (og|and|men|but|at|som|der|om|hvis|fordi|that|which|who|if|because|when|når) /.test(' '+a.slice(1).join(' ')+' ');
   for(let i=1;i<=4;i++)for(let j=1;j<=4;j++)if(n-i-j>=2&&adv(a.slice(-i))&&adv(a.slice(-i-j,-i)))o.push(a.slice(0,-i-j).concat(a.slice(-i),a.slice(-i-j,-i)).join(' '));
   if(!c2&&!q)for(let i=2;i<=4;i++){const t=a.slice(-i),m=a.slice(0,-i),T=t.join(' '),H=a.slice(0,i),R=a.slice(i);
-    if(!cl&&m.length>=3&&adv(t)&&(BA_T.test(T)||F.test(T))){if(!da){if(!/^(yes|no|sorry|please|thanks|thank|use|watch|go)$/.test(m[0]))o.push(t.concat(m).join(' '))}else{const v=P2.test(m[0])?1:m[0]==='i'?-1:m.findIndex((x,k)=>k&&/^(er|var|blev|bliver|har|havde|kan|skal|vil|må|får|fik)$/.test(x));if(v>0&&!/^(ja|nej|tak|undskyld)$/.test(m[0]))o.push(t.concat(m[v],m.slice(0,v),m.slice(v+1)).join(' '))}}
+    if(!cl&&m.length>=3&&adv(t)&&(BA_T.test(T)||F.test(T))){if(!da){if(!/^(yes|no|sorry|please|thanks|thank|use|watch|go)$/.test(m[0]))o.push(t.concat(m).join(' '))}else{const v=P2.test(m[0])?1:m[0]==='i'?-1:m.findIndex((x,k)=>k&&/^(er|var|blev|bliver|har|havde|kan|skal|vil|må|får|fik)$/.test(x));if(v>0&&!/^(ja|nej|tak|undskyld)$/.test(m[0])){o.push(t.concat(m[v],m.slice(0,v),m.slice(v+1)).join(' '));if(BA_T.test(T)&&v+1<m.length)o.push(m.slice(0,v+1).concat(t,m.slice(v+1)).join(' '))}  }}
     if(da&&R.length>=3&&P2.test(R[1])&&!P2.test(R[0])&&adv(H)&&(BA_T.test(H.join(' '))||F.test(H.join(' '))))o.push([R[1],R[0]].concat(R.slice(2),H).join(' '));
     if(!da&&R.length>=3&&/^(i|you|he|she|we|they|it|the|my|our)$/.test(R[0])&&adv(H))o.push(R.concat(H).join(' '))}
   if(!da){if(/^(usually|sometimes|normally)$/.test(a[1]))o.push([a[1],a[0]].concat(a.slice(2)).join(' '));const z=s.replace(/\b(no|any) (\S+) available\b/,'$1 available $2');if(z!==s)o.push(z)}
@@ -16282,7 +16282,7 @@ function storyPracticeItems(){return null}
 onBig(function(){try{Object.keys(TEXTS||{}).forEach(l=>(TEXTS[l]||[]).forEach(t=>{if(t&&t.story)t.hidden=true}))}catch(e){}});
 
 
-function nfNoDash(s){return typeof s!=='string'?s:s.replace(/^\s*[—–-]\s+/,'').replace(/([.?!…»"])\s+[—–]\s+/g,'$1 ').replace(/\s{2,}/g,' ').trim()}
+function nfNoDash(s){return typeof s!=='string'?s:s.replace(/^\s*[—–-]\s+/,'').replace(/([.?!…»"])\s+[—–]\s+/g,'$1 — ')  .replace(/\s{2,}/g,' ').trim()}
 
 const NF_TWO=new Map();
 function nfTwo(w){for(const k in w.sent){const s=w.sent[k];if(typeof s!=='string')continue;const re=/[.?!…»"]\s+[—–]\s+(\[?)([^\[\];]{2,14})/g;let m;while((m=re.exec(s))){const a=NF_TWO.get(w)||new Set();a.add(m[2].trim());if(m[1])a.gap=1;NF_TWO.set(w,a)}w.sent[k]=nfNoDash(s)}}
@@ -16794,7 +16794,7 @@ function reviewItems(){
   half.forEach(w=>items.push({kind:'card',w,phase:LST('Минулого разу','Last time')}));
   half.filter(w=>w.sent&&w.sent[S.lang]&&parseGap(w.sent[S.lang])).slice(0,h2).forEach(w=>items.push({kind:'fill',w,phase:LST('Минулого разу · речення','Last time · sentences')}));
   if(canSpeak){const au=shuffle(half).slice(0,h2),a1=typeof maxLv==='function'&&maxLv()==='A1'&&!window.NF_NO_DAY1;au.forEach(w=>items.push({kind:'listen',w,phase:LST('Минулого разу · на слух','Last time · by ear')}));
-    if(a1)half.filter((w,i)=>!au.includes(w)&&typeof buildOK==='function'&&buildOK(w)&&i>=h2).slice(0,2).forEach(w=>items.push({kind:'build',w,phase:LST('Минулого разу · речення','Last time · sentences')}));  
+    if(a1)half.filter((w,i)=>!au.includes(w)&&typeof buildOK==='function'&&buildOK(w)&&!(typeof opUnk==='function'&&opUnk(parseGap(w.sent[S.lang]).full))&&i>=h2)  .slice(0,2).forEach(w=>items.push({kind:'build',w,phase:LST('Минулого разу · речення','Last time · sentences')}));  
     else
     half.filter(w=>w.sent&&w.sent[S.lang]).slice(0,2).forEach(w=>items.push({kind:'dict',w,phase:LST('Минулого разу · диктант','Last time · dictation')}))}
   shuffle(half).slice(0,Math.ceil(half.length/3)).forEach(w=>items.push({kind:'type',w,toUk:false,phase:LST('Минулого разу · напиши','Last time · write')}));
@@ -17857,10 +17857,11 @@ const FILL_EQ={en:[[/\b(keep|turn) it down\b/i,['keep','turn','keep it down','tu
 function filltA(idk){const it=SS.items[SS.i];if(!it)return;if(it.answered)return nextItem();
   const a=document.getElementById('ans'),v=a?a.value:'';if(!idk&&!v.trim())return;const g=it.g,w=it.w;
   const u=fillNorm(v),s=fillNorm(g.answer),da=typeof deAccent==='function'?deAccent:x=>x,tol=s.length>12?2:s.length>4?1:0;
-  const eq=(FILL_EQ[S.lang]||[]).some(([re,a])=>re.test(g.full)&&a.includes(u))||S.lang==='en'&&typeof opLS==='function'&&/^(provided that|as long as|due to|because of|for instance|for example|apart from|except for)$/.test(s)&&opLS(s,u)&&!/even if|as a result|by means|as well|in addition/.test(u),exact=u===s||eq,ok=!idk&&(exact||da(u)===da(s)||(tol&&lev(u,s)<=tol));
-  if(!idk&&!ok&&(it.syn||0)<3&&(synSoft(v,g.answer)||fillClash(w,g,v))){it.syn=(it.syn||0)+1;const n=Math.min(it.syn,2),mask=g.answer.split(/\s+/).map(wd=>{const c=[...wd],k=n===1?1:Math.ceil(c.length/2);return c.map((z,i)=>i<k?z:'_').join('')}).join('   ');  
+  const eq=(FILL_EQ[S.lang]||[]).some(([re,a])=>re.test(g.full)&&a.includes(u))||S.lang==='en'&&typeof opLS==='function'&&/^(provided that|as long as|due to|because of|for instance|for example|apart from|except for)$/.test(s)&&opLS(s,u)&&!/even if|as a result|by means|as well|in addition/.test(u),exact=u===s||eq,EN=/^(e|t|s|ed|d|er|en|et|ne|ere|est|ing)$/,dw=fillNorm(stripArt(String(w[S.lang]||''),S.lang)),form=!idk&&!exact&&!!u&&(u===dw&&u!==s||s.startsWith(u)&&EN.test(s.slice(u.length))||u.startsWith(s)&&EN.test(u.slice(s.length))),ok=!idk&&!form&&(exact||da(u)===da(s)||(tol&&lev(u,s)<=tol));  
+  if(!idk&&!ok&&!form&&(it.syn||0)<3&&(synSoft(v,g.answer)||fillClash(w,g,v))){it.syn=(it.syn||0)+1;const n=Math.min(it.syn,2),mask=g.answer.split(/\s+/).map(wd=>{const c=[...wd],k=n===1?1:Math.ceil(c.length/2);return c.map((z,i)=>i<k?z:'_').join('')}).join('   ');  
     document.getElementById('fb').innerHTML=`<div class="feedback warn th" data-noi18n><small>${LST('«'+esc(v.trim())+'» близьке за змістом. Тут слово з уроку:','“'+esc(v.trim())+'” is close in meaning. The lesson word here is:')}</small><b class="th-mask">${esc(mask)}</b></div>`;if(a){a.value='';try{a.focus({preventScroll:true})}catch(e){}}return}
-  if(!idk&&!ok&&!it.sec&&!it.syn&&!it.hint&&!it.test&&!window.NF_NO_DAY1&&v.trim().length>1&&lev(u,s)>2&&synNorm(v)!==synNorm(w[S.lang])){it.sec=1;filltHint();document.getElementById('fb').insertAdjacentHTML('afterbegin',secT(v));if(a){a.value='';try{a.focus({preventScroll:true})}catch(e){}}return}
+  if(form&&!it.sec&&!it.test){it.sec=1;document.getElementById('fb').innerHTML=`<p class="muted sec-t" data-noi18n>${LST('Слово правильне, але тут потрібна інша форма. Подивись, до чого воно стосується в реченні, і спробуй ще раз.','Right word, but this sentence needs another form. Look at what it goes with and try once more.')}</p>`;if(a){a.value='';try{a.focus({preventScroll:true})}catch(e){}}return}
+  if(!idk&&!ok&&!form&&!it.sec&&!it.syn&&!it.hint&&!it.test&&!window.NF_NO_DAY1&&v.trim().length>1&&lev(u,s)>2&&synNorm(v)!==synNorm(w[S.lang])){it.sec=1;filltHint();document.getElementById('fb').insertAdjacentHTML('afterbegin',secT(v));if(a){a.value='';try{a.focus({preventScroll:true})}catch(e){}}return}
   it.answered=true;if(a)a.disabled=true;SS.graded++;document.querySelectorAll('.ft-act,.chars').forEach(x=>x.remove());
   const bl=document.querySelector('.blank');if(bl){bl.textContent=g.answer;bl.style.color=ok?'var(--ok)':'var(--bad)'}
   if(ok){SS.right++;const gain=Math.max(6,16-(it.hint||0)*4);SS.xp+=gain;grade(w,true,(it.hint||0)>0||it.retry)}else{grade(w,false);markWrong(it)}
@@ -18883,7 +18884,7 @@ rtBlocksHTML=function(lv,segs,cur,head,tail){
   PB_BLOCKS=B;
   const card=(i,big)=>{const b=B[i],dn=b.segs.filter(s=>s.done).length,all=dn===b.segs.length,words=b.segs.reduce((a,s)=>a+s.n,0),seen=b.segs.reduce((a,s)=>a+(s.done?s.n:s.seen),0),
       fw=topicWordsL(b.segs[0].t).find(x=>typeof hasPic==='function'&&hasPic(x));
-    return bkCard({pic:bkPic(b.picKeys,fw),title:b.title,label:big?LST('Наступна тема','Next topic'):'',sub:big&&cur?bkSubDedup(cur.name,b.title):`${dn} з ${b.segs.length} ${pluralUk(b.segs.length,['теми','тем','тем'])}`,
+    return bkCard({pic:bkPic(b.picKeys,fw),title:b.title,label:big?LST('Тема для вільної практики','Free-practice topic'):'',sub:big&&cur?bkSubDedup(cur.name,b.title):`${dn} з ${b.segs.length} ${pluralUk(b.segs.length,['теми','тем','тем'])}`,
       done:all,cur:big,share:words?seen/words:0,onclick:`pbOpen(${i})`,aria:`${b.title}: ${all?'пройдено':`${dn} з ${b.segs.length} тем`}. Відкрити`})};
   const curH=ci>=0?`<div class="bk-list">${card(ci,true)}</div>`:'';
   const doneI=vis.filter(i=>i!==ci);
@@ -23648,7 +23649,7 @@ function zqDate(d){try{const [y,m,dd]=d.split('-');return `${+dd}.${m}`}catch(e)
 on('session:end',()=>{try{S.zqLast=today()}catch(e){}});
 function zqRefreshWords(){try{const R=(S.srs||{})[S.lang]||{};return Object.keys(R).filter(k=>R[k]&&R[k].due&&R[k].due<=today()&&!(R[k].pl&&!R[k].lr)).sort((a,b)=>R[a].due<R[b].due?-1:1).map(k=>WORDS.find(w=>w.id===k)).filter(w=>w&&w[S.lang]).slice(0,8)}catch(e){return []}}
 function zqRefresh(){try{const ws=zqRefreshWords();if(!ws.length)return;const items=ws.map(w=>({kind:reviewKind(w),w,toUk:dirToUk(),phase:(typeof uiEn==='function'&&uiEn())?'Refresh':'Освіжити'}));
-  runSession(items,{noExtra:1 ,title:(typeof uiEn==='function'&&uiEn())?'Refreshed!':'Слова освіжено!',onFinish:()=>{try{if(S.zqBack)S.zqBack.done=1;const n=planBlocks().find(b=>b.id==='review');if(n&&!n.done)markBlock('review');save()}catch(e){}}})}catch(e){}}
+  runSession(items,{noExtra:1 ,title:(typeof uiEn==='function'&&uiEn())?'Refreshed!':'Слова освіжено!',onFinish:()=>{try{if(S.zqBack)S.zqBack.done=1;const n=planBlocks().find(b=>b.id==='review');if(n&&!n.done&&!zqRefreshWords().length)markBlock('review');save()  }catch(e){}}})}catch(e){}}
 function zqBackCard(){try{const B=S.zqBack;if(!B||B.d!==today()||B.done)return;const step=document.querySelector('#app .nf-step');if(!step||document.querySelector('#app .zq-back'))return;
   if(!zqRefreshWords().length)return;const en=typeof uiEn==='function'&&uiEn(),rv=step.querySelector('.nf-cta[onclick*="heroGo(\'review\')"]');
   step.insertAdjacentHTML('beforebegin',`<section class="zq-back" data-noi18n><button class="zq-back-x" aria-label="${en?'Hide':'Сховати'}" onclick="S.zqBack.done=1;save();this.closest('.zq-back').remove()">✕</button>
@@ -23851,7 +23852,7 @@ statsScreen=function(){try{applyTheme();const en=typeof uiEn==='function'&&uiEn(
   const SC=['#6b6394','#9cc8ff','#7cf0c5','#ffd36e','#ff9e6e','#ff7aa8','#c8a2ff'];
   const stages=STAGE_NAMES.map((n,i)=>({n,c:mine.filter(w=>Math.min(6,box(w))===i).length,col:SC[i]}));
   const hard=dvHard().map(x=>x.w).slice(0,8);  
-  const errs=Object.entries((S.errs&&S.errs[S.lang])||{}).filter(([c,e])=>e.n>0&&rule(c)).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
+  const errs=Object.entries((S.errs&&S.errs[S.lang])||{}).filter(([c,e])=>e.n>0&&c!=='meaning'&&rule(c)).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
   const DN=en?['Su','Mo','Tu','We','Th','Fr','Sa']:['нд','пн','вт','ср','чт','пт','сб'],dn=d=>DN[new Date(d+'T12:00').getDay()];
   const lv=typeof maxLv==='function'?maxLv():'A1',pct=typeof levelPct==='function'?levelPct(lv):0;
   const ring=(p,sz,sw,col)=>{const r=(sz-sw)/2,C=2*Math.PI*r;return `<svg viewBox="0 0 ${sz} ${sz}" class="pg-ring" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke="rgba(255,255,255,.09)" stroke-width="${sw}" fill="none"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round" stroke-dasharray="${(C*Math.max(.001,Math.min(1,p/100))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`};
@@ -23880,7 +23881,7 @@ statsScreen=function(){try{applyTheme();const en=typeof uiEn==='function'&&uiEn(
     <p class="pg-cap">${T('Кожне слово проходить шлях: упізнавання → у реченні → на слух → складання → диктант → написання.','Each word goes: recognise → in a sentence → by ear → build → dictation → writing.')}</p></div>
    <div class="pg-btns"><button class="pg-b" onclick="weekReport()">${icn('calendar')}${T('Тижневий звіт','Weekly report')}</button><button class="pg-b" onclick="achScreen()">${icn('medal')}${T('Досягнення','Achievements')}</button></div>
    <h2 class="pg-h">🎯 ${T('Робота над помилками','Fix your mistakes')}</h2>
-   ${errs.length?`<div class="pg-card">${errs.map(([c,e])=>{const r=rule(c);return `<details class="rulebox"><summary>${esc(r.t)} <span class="cnt-b">${e.n}</span></summary><div class="rule-body">${r.h}</div>${r.lesson>=0?`<button class="mini" onclick="grammarLesson(${r.lesson})">📘 ${T('Потренувати це правило','Practice this rule')}</button>`:''}</details>`}).join('')}</div>`:`<div class="pg-card pg-empty">${T('Тут з\'являться правила, в яких ти помиляєшся.','Rules you get wrong will show up here.')}</div>`}
+   ${errs.length?`<div class="pg-card">${errs.map(([c,e])=>{const r=rule(c);return `<details class="rulebox"><summary>${esc(r.t)} <span class="cnt-b">${e.n}</span></summary><div class="rule-body">${r.h}</div>${r.lesson>=0?`<button class="mini" onclick="grammarLesson(${r.lesson})">📘 ${T('Потренувати це правило','Practice this rule')}</button>`:''}</details>`}).join('')}</div>`:`<div class="pg-card pg-empty">${T('Тут з\'являться правила, в яких ти помиляєшся.','Rules you get wrong will show up here.')}${(n=>n?`<br>${T('Помилки в словах — у «Словник → Помилки» ('+n+').','Word mistakes are in Dictionary → Mistakes ('+n+').')}`:'')(typeof dvMistOpen==='function'?dvMistOpen().length:0)}</div>`}
    <h2 class="pg-h">${T('Найважчі слова','Hardest words')}</h2>
    ${hard.length?`<div class="pg-card">${hard.map(w=>`<div class="pg-hw"><span class="pg-hp">${String(picHTML(w)||'').trim()&&!/nopic/.test(picHTML(w))?picHTML(w):`<i class="pg-hl0">${esc(String(stripArt(w[S.lang]||'',S.lang)||'?').charAt(0).toUpperCase())}</i>`}</span><span class="pg-ht"><b lang="${S.lang}">${esc(w[S.lang])}</b><small>${esc(w.uk)}</small></span><small class="pg-hx">✗${st(w).l||0}</small><button class="zx-say" onclick="speak(${js(w[S.lang])})" aria-label="${T('Прослухати','Listen')}">${icn('speaker')}</button></div>`).join('')}
     <button class="btn big nf-cta pg-go" onclick="startHard()">${T('Потренувати важкі слова','Practice hard words')} ${icn('arrow')}</button></div>`:`<div class="pg-card pg-empty">${T('Важких слів поки немає.','No hard words yet.')}</div>`}
@@ -25728,7 +25729,7 @@ lsSpeak=function(){if(!canTalk)return false;const ws=lmTalk1st(dayWordList().fil
 {const _o=lsHide;lsHide=function(){const r=_o.apply(this,arguments);setTimeout(()=>{try{const b=document.querySelector('#app button.ls-showo');if(b&&DS&&DS.step)ziReveal(b)}catch(e){}},90);return r}}
 
 on('item:render',it=>{try{if(!it||it.kind!=='gbuild'||!it.g||!lsA1())return;const x=lsRule(),r=x&&x.r.re.test(it.g.t)?x.r:lsRuleN(it.g);if(!r)return;const t=LST(r.t[0],r.t[1]||r.t[0]),full=String(it.g.t),base=full.split(':')[0];
-  const W=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT);let n;while((n=W.nextNode())){const v=n.nodeValue;if(v.includes(full))n.nodeValue=v.replace(full,t);else if(v.trim()===base)n.nodeValue=v.replace(base,t);else continue;const p=n.parentElement;if(p)p.setAttribute('data-noi18n','')}}catch(e){}});
+  const W=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT);let n;while((n=W.nextNode())){const v=n.nodeValue;if(v.includes(full))n.nodeValue=v.replace(full,t).replace(/^(\s*)Правило:/,'$1'+LST('Правило:','Rule:'));else if(v.trim()===base)n.nodeValue=v.replace(base,t);else continue;const p=n.parentElement;if(p)p.setAttribute('data-noi18n','')}}catch(e){}});
 
 const LM_A1=[['','A','match'],['U','B','repeat'],['D','A','blitz'],['U','V','lant'],['M','B','swap'],['D','A','sounds'],['U','G','kasa'],['M','V','speak'],['D','B','listen'],
  ['U','V','match'],['M','S','abc'],['D','G','repeat'],['U','V','blitz'],['M','A','lant'],['D','B','sounds'],['U','V','kasa'],['M','G','rain'],['D','S','spell'],['U','V','speak'],['M','A','lant'],['D','B','match'],
