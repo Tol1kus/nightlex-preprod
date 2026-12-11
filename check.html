@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://api.nightlex.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://api.nightlex.com; media-src 'self' https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#111013">
 <meta name="robots" content="noindex">
 <title>Nightlex — Sprogtjek</title>
@@ -298,7 +298,7 @@ function go(){if(CUR)HIST.push(CUR);if(HIST.length>50)HIST.shift();review();wind
 function ttsKey(t){t=String(t==null?'':t).replace(/\s+/g,' ').trim();const b=new TextEncoder().encode(t);let a=0x811c9dc5,c=0x9747b28c;
   for(const x of b){a=Math.imul(a^x,0x01000193);c=Math.imul(c^x,0x01000193)}return ((a>>>0).toString(16).padStart(8,'0')+(c>>>0).toString(16).padStart(8,'0')).slice(0,12)}
 let SAY_A=null;
-function say(s){const k=ttsKey(s),base='audio/'+ST.lang+'/g/',kind=CUR&&CUR.k;
+function say(s){const k=ttsKey(s),base=(/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?'https://tol1kus.github.io/nightlex-audio-'+ST.lang:'audio/'+ST.lang)+'/g/',kind=CUR&&CUR.k;
   const cand=(kind==='t'?['r'+k+'.m4a','r'+k+'.mp3']:[]).concat([k+'.m4a',k+'.mp3']);
   try{speechSynthesis.cancel()}catch(e){}if(SAY_A)try{SAY_A.pause()}catch(e){}
   const tryN=i=>{if(i>=cand.length)return sayDev(s);const a=new Audio(base+cand[i]);SAY_A=a;let gone=false;const next=()=>{if(gone)return;gone=true;tryN(i+1)};
