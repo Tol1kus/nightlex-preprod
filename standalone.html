@@ -20109,10 +20109,10 @@ function ttsKey(t){t=String(t==null?'':t).replace(/\s+/g,' ').trim();const b=new
   for(const x of b){a=Math.imul(a^x,0x01000193);c=Math.imul(c^x,0x01000193)}
   return ((a>>>0).toString(16).padStart(8,'0')+(c>>>0).toString(16).padStart(8,'0')).slice(0,12)}
 
-const TTS_HOST=/^(localhost|127\.|\[::1\])/.test(location.hostname||'localhost')||!/^https?:$/.test(location.protocol)?'':'https://tol1kus.github.io/nightlex-audio-';
-const ttsDir=l=>TTS_HOST?TTS_HOST+l+'/g/':'audio/'+l+'/g/';
-const ttsPre=()=>{if(TTS_HOST&&!ttsPre.d&&typeof AUDIO_MODE!=='undefined'&&AUDIO_MODE==='file')try{ttsPre.d=1;const k=document.createElement('link');k.rel='preconnect';k.href=new URL(TTS_HOST).origin;k.crossOrigin='anonymous';document.head.appendChild(k)}catch(e){}};ttsPre();if(typeof onBig==='function')onBig(ttsPre);
-function ttsFile(t,ns){try{if(S.ttsOff||typeof AUDIO_MODE==='undefined'||AUDIO_MODE!=='file')return null;const z=TTS_SET[S.lang+(ns?'_'+ns:'')];if(!z)return null;const k=ttsKey(t);if(!z.has(k))return null;const mx=TTS_MP3S[S.lang+(ns?'_'+ns:'')];return ttsDir(S.lang)+(ns?'r':'')+k+(mx&&mx.has(k)?'.mp3':'.m4a')}catch(e){return null}}
+const TTS_HOST=/^(localhost|127\.|\[::1\])/.test(location.hostname||'localhost')||!/^https?:$/.test(location.protocol)?'':/(^|\.)nightlex\.com$/.test(location.hostname)?'cf':'https://tol1kus.github.io/nightlex-audio-';
+const ttsPart=n=>/^r?[0-7]/.test(n)?0:1,ttsUrl=(l,n)=>TTS_HOST==='cf'?'https://voice-'+l+ttsPart(n)+'.nightlex.com/'+n:TTS_HOST?TTS_HOST+l+'/g/'+n:'audio/'+l+'/g/'+n;
+const ttsPre=()=>{if(TTS_HOST&&!ttsPre.d&&typeof AUDIO_MODE!=='undefined'&&AUDIO_MODE==='file')try{ttsPre.d=1;const k=document.createElement('link');k.rel='preconnect';k.href=TTS_HOST==='cf'?'https://voice-'+S.lang+'0.nightlex.com':new URL(TTS_HOST).origin;k.crossOrigin='anonymous';document.head.appendChild(k)}catch(e){}};ttsPre();if(typeof onBig==='function')onBig(ttsPre);
+function ttsFile(t,ns){try{if(S.ttsOff||typeof AUDIO_MODE==='undefined'||AUDIO_MODE!=='file')return null;const z=TTS_SET[S.lang+(ns?'_'+ns:'')];if(!z)return null;const k=ttsKey(t);if(!z.has(k))return null;const mx=TTS_MP3S[S.lang+(ns?'_'+ns:'')];return ttsUrl(S.lang,(ns?'r':'')+k+(mx&&mx.has(k)?'.mp3':'.m4a'))}catch(e){return null}}
 {const _spT=speak;speak=function(text){const f=ttsFile(text);if(!f)return _spT.apply(this,arguments);const self=this,args=arguments;let fell=false;
   const fb=()=>{if(fell)return;fell=true;_spT.apply(self,args)};
   try{if(AU.cur)try{AU.cur.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
