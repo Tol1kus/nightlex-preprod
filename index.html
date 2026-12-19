@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob: https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com; connect-src 'self' https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com https://api.nightlex.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><link rel="stylesheet" href="style.00b226cec8.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Nightlex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;let re=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!re){re=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})</script><script>/* Cloudflare Web Analytics — лише на nightlex.com (не preprod, не тести) */if(/(^|\.)nightlex\.com$/.test(location.hostname)){const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "416b3480b5704fedb942b3c203d0e05c"}';document.head.appendChild(s)}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob: https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com; connect-src 'self' https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com https://api.nightlex.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><link rel="stylesheet" href="style.cbcb62408c.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Nightlex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;let re=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!re){re=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})</script><script>/* Cloudflare Web Analytics — лише на nightlex.com (не preprod, не тести) */if(/(^|\.)nightlex\.com$/.test(location.hostname)){const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "416b3480b5704fedb942b3c203d0e05c"}';document.head.appendChild(s)}</script>
 <meta name="theme-color" content="#19181B">
 <title>Nightlex — данська й англійська</title>
 <style>@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/golos-text-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
@@ -6693,7 +6693,7 @@ async function pvDeleteAll(){const T=PV_TXT[PV_LANG]||PV_TXT.uk;
   if(Date.now()-PV_ARM>5000){PV_ARM=Date.now();return toast(T.delArm)}PV_ARM=0;NO_SAVE=true;
   try{if(typeof SYNC!=='undefined'&&SYNC.refs){const refs=Object.values(SYNC.refs);SYNC.ok=false;SYNC.refs=null;
     await Promise.all(refs.map(r=>r.delete().catch(()=>{})))}}catch(e){}
-  try{localStorage.removeItem(STORE_KEY)}catch(e){}
+  try{localStorage.removeItem(STORE_KEY);localStorage.removeItem("nf-ltfill")}catch(e){}  
   toast(T.delDone);setTimeout(()=>location.reload(),900)}
 {const _ssPv=settingsScreen;settingsScreen=function(){const r=_ssPv.apply(this,arguments);try{
   const rep=[...document.querySelectorAll('#app .k-srow')].find(b=>/reportForm\(\{kind:'settings'\}\)/.test(b.getAttribute('onclick')||''));
@@ -7726,8 +7726,8 @@ const KN_TIP_MAX=1;
 function knMark(w){try{const x=st(w);if(x){x.kn=today();save()}}catch(e){}}
 function knTip(){try{S.knTip=S.knTip||0;if(S.knTip>=KN_TIP_MAX)return;S.knTip++;save();
   const en=typeof uiEn==='function'&&uiEn();toast(en?'We’ll check it at the end of the lesson and again in 2 days':'Перевіримо в кінці уроку й ще раз через 2 дні');
-  const t=document.getElementById('toast');if(!t||!t.classList.contains('show'))return;t.classList.add('kn-tip');
-  t.innerHTML=`<span class="kn-ic" aria-hidden="true"></span><span class="kn-tx"><b>${en?'Great — you know it?':'Знаєш? Чудово!'}</b><small>${en?'We’ll check it at the end of the lesson and again in 2 days — then it becomes “known”.':'Перевіримо в кінці уроку й ще раз через 2 дні — тоді слово стане «знаю».'}</small></span>`;
+  const t=document.getElementById('toast');if(!t||!t.classList.contains('show'))return;t.classList.add('kn-tip');t.classList.remove('tl');
+  t.innerHTML=`<span class="kn-ic" aria-hidden="true"></span><span class="kn-tx"><b>${en?'Great — you know it?':'Знаєш? Чудово!'}</b><small>${en?'We’ll check it later today and in 2 days.':'Перевіримо в кінці уроку й через 2 дні.'}</small></span>`;
   clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.classList.remove('kn-tip'),400)},3500)}catch(e){}}
 {const _knC=cardAnswer;cardAnswer=function(q){let it=null;try{it=SS&&SS.items&&SS.items[SS.i]}catch(e){}
   const r=_knC.apply(this,arguments);
@@ -9983,7 +9983,7 @@ function ziCenter(bar){try{const app=document.getElementById('app');if(!app||ziC
   const fb=app.querySelector('#fb'),early=ZI_CT.it===it&&ZI_CT.k===k&&!ZI_CT.touch&&Date.now()-ZI_CT.t<2500&&!(fb&&fb.textContent.trim());
   if(ZI_CT.it===it&&ZI_CT.k===k&&!early)return put();
   if((window.scrollY||0)>2)return;
-  first.style.marginTop='';delete first.dataset.ziCtr;const c0=parseFloat(getComputedStyle(first).marginTop)||0;
+  ks.forEach(c=>{if(c.dataset.ziCtr!=null){c.style.marginTop='';delete c.dataset.ziCtr}});/* коло 51 (знімок автора): зверху з'явилась смужка сцени — старий відступ лишався на картці завдання й штовхав поле вводу під кнопки */const c0=parseFloat(getComputedStyle(first).marginTop)||0;
   const tb=tr.getBoundingClientRect().bottom,rs=ks.map(c=>c.getBoundingClientRect());
   const top=Math.min(...rs.map(r=>r.top)),H=Math.max(...rs.map(r=>r.bottom))-top,free=ziCtrLim(bar)-12-tb;
   const fresh=ZI_CT.it!==it||ZI_CT.k!==k;ZI_CT.it=it;ZI_CT.k=k;ZI_CT.m=H<free?Math.max(0,Math.round((free-H)*0.5-(top-tb))):0;  
@@ -10173,14 +10173,16 @@ function micRec(b,o){o=o||{};const site=micSite(b)||{k:'x'};
   r.onerror=e=>{run.err=(e&&e.error)||'error';micForce(run,800)};
   r.onstart=r.onaudiostart=()=>{run.live=1;try{localStorage.setItem('nf-mic','1')}catch(x){}};r.onsoundstart=r.onspeechstart=()=>{MIC.voice=true;run.snd=1};r.onsoundend=r.onspeechend=()=>{MIC.voice=false};
   r.onend=()=>micEnd(run);
-  run.end=()=>{if(MIC.on!==run)return;MIC.on=null;micLvStop();micFree();clearTimeout(run.wd);clearTimeout(run.st);clearTimeout(run.cap);clearTimeout(run.fz);
+  run.end=()=>{if(MIC.on!==run)return;MIC.on=null;micLvStop();micFree();clearTimeout(run.wd);clearTimeout(run.st);clearTimeout(run.cap);clearTimeout(run.fz);clearTimeout(run.nw);
     const fin=run.fin||(run.txt?[run.txt]:null);if(fin)return micDone(run,fin);
     if(/not-allowed|service-not-allowed|audio-capture/.test(run.err)){
       MIC.denied=run.err==='audio-capture'?'nomic':(run.err==='service-not-allowed'&&micIOS()&&micStandalone())?'pwa':'denied';
       micDecorate();try{o.onFail&&o.onFail('denied')}catch(x){}return}
+    try{const B=document.querySelector('#app #tlB');if(B){B.classList.remove('tl-hint');void B.offsetWidth;B.classList.add('tl-hint')}}catch(x){}
     MIC.sil=(MIC.sil||0)+1;MIC.denied=null;MIC.last={k:micKey(site,b),silence:1};micDecorate();try{o.onFail&&o.onFail('silence')}catch(x){}};
   micDecorate();micLvStart(b);
   run.cap=setTimeout(()=>{if(MIC.on!==run)return;try{r.stop()}catch(x){}micForce(run,1200)},7000);
+  run.nw=setTimeout(()=>{if(MIC.on!==run||run.txt)return;try{r.stop()}catch(x){}micForce(run,1200)},5000);
   const go=()=>{if(MIC.on!==run)return;try{r.start()}catch(e){MIC.on=null;micLvStop();micFree();clearTimeout(run.cap);clearTimeout(run.st);MIC.last={k:micKey(site,b),silence:1};micDecorate();try{o.onFail&&o.onFail('error')}catch(x){}}};
   let ok=0;try{ok=localStorage.getItem('nf-mic')}catch(x){}
   if(ok&&micIOS()&&!o._re)run.st=setTimeout(()=>{if(MIC.on!==run||run.live||run.txt||run.err)return;MIC.on=null;micLvStop();clearTimeout(run.cap);r.onend=r.onerror=r.onresult=null;try{r.abort()}catch(x){}if(document.contains(b))setTimeout(()=>{if(!MIC.on&&document.contains(b))micRec(b,Object.assign({},o,{_re:1}))},200);else micFree()},2500);
@@ -10392,7 +10394,9 @@ function micPanel(s,b){const k=micKey(s,b),t=s.t?s.t(b):'',on=MIC.on&&MIC.on.b==
   const h=`<p class="mic-say">${say}</p>`;
   if(on)return s.free?'':`<p class="mic-st on"><i class="mic-dot" aria-hidden="true"></i><span>Говори — вікна засвітяться</span></p>`;
   if(!l)return h;
-  if(l.silence)return s.heard===false?h:h+`<p class="mic-st">Не почув — натисни й говори одразу</p>`;
+
+  if(l.silence){const tl=!!document.querySelector('#app #tlB'),q=`<div class="mic-acts"><button class="lt-chip mic-quiet-b" onclick="micQuiet(this)">${LST('Без голосу зараз','No voice for now')}</button></div>`;
+    return (s.heard===false?h:h+`<p class="mic-st">${tl?LST('Не розчув — склади фразу з плиток нижче','Didn’t catch that — build it from the tiles below'):'Не почув — натисни й говори одразу'}</p>`)+q}
   const heard=l.heard?`<p class="mic-st"><span>Почув:</span> <q lang="${lg}">${esc(l.heard)}</q></p>`:'';
   if(!l.n)return s.heard===false?h:h+heard;
   const n=l.n,k2=l.lit,all=k2>=n,one=n===1;
@@ -10584,6 +10588,10 @@ function micDayHTML(){let n=0;try{n=(S.spoke||{})[today()]||0}catch(e){}if(!n)re
   '@media (prefers-reduced-motion:reduce){.mic-bg .mcl,.mic-bg .mb1,.mic-bg .mb2,.mic-h .mlit.mln,.mic-row::after,.mic-sky i,.mic-h .mlit,.mic-h .mg,.mic-h .mwr,.mic-h .mrp,.mic-cosmos g,.mic-cosmos .mmh,.mic-street.all::after,.mic-street.all::before,.mic-res,.mic-next,.mic-dot,#app .mic-host.mic-nudge{animation:none!important}.mic-sky i{scale:1 .8;transition:none}.mic-sky,.mic-h .mlit,.mic-h .mg,.mic-h .mwr{transition:none}}';
   document.head.appendChild(st)}catch(e){}})();
 on('session:start',()=>{try{MIC.last=null}catch(e){}});
+
+
+function micQuiet(el){try{const b=micBtnOf(el),s=b&&micSite(b);document.documentElement.classList.add('mic-quiet');MIC.last=null;if(s&&s.skip&&!b.matches('.cf-mic'))s.skip(b)}catch(e){}}
+on('session:end',()=>{document.documentElement.classList.remove('mic-quiet')});on('screen',()=>{document.documentElement.classList.remove('mic-quiet')});
 
 const PLUS_LIVE=false;
 
@@ -10990,9 +10998,13 @@ on('item:render',()=>{setTimeout(zqCardScene,0);setTimeout(zqCardScene,200)});
 (function(){try{const st_=document.createElement('style');st_.textContent=CSSX[26];document.head.appendChild(st_)}catch(e){}})();
 
 
-(function(){try{const vv=window.visualViewport;if(!vv)return;let t=0;
+let ZQ_KB0=false;(function(){try{const vv=window.visualViewport;if(!vv)return;let t=0;
   const upd=()=>{const kb=window.innerHeight-vv.height-(vv.offsetTop||0)>140&&document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-    document.documentElement.classList.toggle('zq-kb',!!kb)};
+    document.documentElement.classList.toggle('zq-kb',!!kb);
+
+    if(kb)try{const bar=document.querySelector('body.in-session #app .zi-bar');if(bar){const r=bar.getBoundingClientRect(),vb=vv.height+(vv.offsetTop||0);if(r.bottom>vb-8)window.scrollBy(0,r.bottom-vb+12)}}catch(x){}
+
+    if(!kb&&ZQ_KB0&&(vv.offsetTop||0)>0)try{window.scrollTo(window.scrollX,window.scrollY)}catch(x){}ZQ_KB0=!!kb};
   vv.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(upd,60)});document.addEventListener('focusout',()=>setTimeout(upd,250));
   const st_=document.createElement('style');st_.textContent=`html.zq-kb body.in-session #app .zi-bar{position:static!important;margin:14px 0 0!important;padding:0!important;background:none!important;box-shadow:none!important;width:auto!important}
 html.zq-kb body.in-session #app{padding-bottom:24px!important}`;document.head.appendChild(st_)}catch(e){}})();
@@ -11641,8 +11653,53 @@ const ZQ_LT=[ // [данська, англійська (США), укр. для 
  {id:'shop',ic:'🛒',t:['Магазин','Shop'],p:[
   ['Hvor kan jeg finde …?','Where can I find …?','Де знайти …?'],['Kan jeg betale med kort?','Can I pay by card?','Можна оплатити карткою?'],
   ['Nej tak, ingen pose.','No bag, thanks.','Пакет не треба, дякую.'],['Har I den i en anden størrelse?','Do you have this in a different size?','Є інший розмір?'],['Kan jeg få pengene tilbage?','Can I get a refund?','Можна повернути гроші?'],['Den virker ikke længere.','It stopped working.','Він більше не працює.']]}];
+
+const ZQ_LT_HELP={id:'help',ic:'',t:['Рятівні фрази','Lifesaver phrases'],p:[ // [da, en, uk для da, uk для en, en-пояснення для da, [підпис uk, підпис en]]
+ ['Jeg taler ikke så godt dansk. Kan du tale lidt langsommere?','I don\'t speak English well yet. Can you speak more slowly?','Я ще погано говорю данською. Говоріть, будь ласка, повільніше.','Я ще погано говорю англійською. Говоріть, будь ласка, повільніше.','I don\'t speak Danish well yet. Can you speak more slowly?',['Повільніше, будь ласка','Slower, please']],
+ ['Undskyld, jeg forstår det ikke.','Sorry, I don\'t understand.','Вибачте, я не розумію.','','',['Не розумію','I don’t understand']],
+ ['Kan du sige det igen?','Can you say that again, please?','Можете повторити?','','',['Повторіть','Say it again']],
+ ['Kan du skrive det ned?','Can you write it down?','Можете записати?','','',['Напишіть','Write it down']],
+ ['Taler du engelsk?','','Ви говорите англійською?','','Do you speak English?',['Англійською?','English?']]]};
+const ZQ_LT_REP={
+ 'Hvor kan jeg finde …?':{da:[['Det står i gang fire.','Це в четвертому ряду.','It’s in aisle four.'],['Kom, jeg viser dig det.','Ходімо, я покажу.','Come, I’ll show you.']],en:[['It\'s in aisle four.','Це в четвертому ряду.'],['Follow me, I\'ll show you.','Ходімо, я покажу.']]},
+ 'Kan jeg betale med kort?':{da:[['Ja, selvfølgelig.','Так, звісно.','Yes, of course.'],['Desværre, kun kontanter.','На жаль, лише готівка.','Sorry, cash only.']],en:[['Sure, tap or insert your card.','Звісно, прикладіть або вставте картку.'],['Sorry, cash only.','На жаль, лише готівка.']]},
+ 'Har I den i en anden størrelse?':{da:[['Hvilken størrelse skal du bruge?','Який розмір вам потрібен?','What size do you need?'],['Nej, desværre. Det er den sidste.','На жаль, ні. Це останній.','Sorry, no. It’s the last one.']],en:[['What size are you looking for?','Який розмір шукаєте?'],['Sorry, that\'s the last one.','На жаль, це останній.']]},
+ 'Kan jeg få pengene tilbage?':{da:[['Har du kvitteringen?','У вас є чек?','Do you have the receipt?'],['Du kan få et tilgodebevis.','Можемо дати купон на цю суму.','You can get a credit note.']],en:[['Do you have the receipt?','У вас є чек?'],['We can give you store credit.','Можемо дати купон на цю суму.']]},
+ 'Hvor holder bus fem?':{da:[['På den anden side af vejen.','Через дорогу, на тому боці.','Across the street.'],['Lige rundt om hjørnet.','Одразу за рогом.','Just around the corner.']],en:[['Across the street.','Через дорогу.'],['Just around the corner.','Одразу за рогом.']]},
+ 'Én billet til centrum, tak.':{da:[['Du kan købe den i appen.','Квиток можна купити в застосунку.','You can buy it in the app.'],['Kort eller kontanter?','Карткою чи готівкою?','Card or cash?']],en:[['You can pay with your phone.','Можна заплатити телефоном.'],['Card or cash?','Карткою чи готівкою?']]},
+ 'Jeg har fået et brev fra kommunen.':{da:[['Må jeg se brevet?','Можна подивитися лист?','May I see the letter?'],['Det skal du ringe til Borgerservice om.','Щодо цього треба подзвонити в Borgerservice (служба для мешканців).','You need to call Citizen Service about that.']],en:[['Can I see the letter?','Можна подивитися лист?'],['You\'ll need to call that office.','Вам треба подзвонити в цей офіс.']]},
+ 'Jeg har en tid klokken ti.':{da:[['Hvad er dit navn?','Як вас звати?','What’s your name?'],['Tag et nummer og sæt dig.','Візьміть номерок і сідайте.','Take a number and have a seat.']],en:[['What\'s your name?','Як вас звати?'],['Have a seat, they\'ll call you.','Сідайте, вас покличуть.']]},
+ 'Mit barn er sygt i dag.':{da:[['Tak for besked. God bedring!','Дякую, що повідомили. Хай одужує!','Thanks for letting us know. Get well soon!']],en:[['Thanks for letting us know.','Дякую, що повідомили.'],['Hope they feel better soon!','Хай швидше одужує!']]},
+ 'Jeg skal hente medicin på recept.':{da:[['Hvad er dit CPR-nummer?','Ваш CPR-номер?','What’s your CPR number?'],['Må jeg se dit sundhedskort?','Можна вашу картку здоров\'я (жовту)?','May I see your health card?']],en:[['What\'s your date of birth?','Ваша дата народження?'],['What\'s the name on the prescription?','На чиє ім\'я рецепт?']]},
+ 'Hvor mange skal jeg tage om dagen?':{da:[['To tabletter tre gange om dagen.','По дві таблетки тричі на день.','Two tablets three times a day.'],['Det står på pakken.','Це написано на упаковці.','It says on the package.']],en:[['Two tablets every six hours.','По дві таблетки кожні шість годин.'],['It\'s on the label.','Це написано на етикетці.']]},
+ 'Jeg vil gerne bestille en tid hos lægen.':{da:[['Hvad drejer det sig om?','З якого питання?','What is it about?'],['Kan du komme i morgen klokken ni?','Можете прийти завтра о дев\'ятій?','Can you come tomorrow at nine?']],en:[['What\'s the reason for your visit?','Яка причина візиту?'],['Can you come in tomorrow at nine?','Можете прийти завтра о дев\'ятій?']]},
+ 'Jeg har brug for en ambulance.':{da:[['Hvad er adressen?','Яка адреса?','What’s the address?'],['Trækker personen vejret?','Людина дихає?','Is the person breathing?']],en:[['What\'s the address of your emergency?','Яка адреса, де це сталося?'],['Is the person breathing?','Людина дихає?']]},
+ 'Taler du engelsk?':{da:[['Ja, lidt.','Так, трохи.','Yes, a little.'],['Ja, selvfølgelig.','Так, звісно.','Yes, of course.']]}};
+function zqLtCat(id){if(id==='help')return Object.assign({},ZQ_LT_HELP,{p:ZQ_LT_HELP.p.filter(p=>S.lang==='da'||p[1])});return ZQ_LT.find(c=>c.id===id)||null}
+function zqLtAll(){const R=[];ZQ_LT.concat([zqLtCat('help')]).forEach(c=>{if(c.id!=='mine')c.p.forEach((p,i)=>R.push({p,cid:c.id,i}))});return R}
+function zqLtFillAll(){try{return JSON.parse(localStorage.getItem('nf-ltfill')||'{}')||{}}catch(e){return {}}}
+function zqLtFillGet(k){return String(zqLtFillAll()[S.lang+'|'+k]||'')}
+function zqLtFillSet(k,v,t0){try{const A=zqLtFillAll();v=String(v||'').slice(0,80);if(v.trim())A[S.lang+'|'+k]=v;else delete A[S.lang+'|'+k];localStorage.setItem('nf-ltfill',JSON.stringify(A))}catch(e){}
+  try{const b=document.querySelector('.zl-full .zl-fbig');if(b)b.textContent=zqLtFilled(t0,k);document.querySelectorAll('#app .zl-ph').forEach(c=>{if(c.dataset.k===k){const x=c.querySelector(':scope > b');if(x)x.textContent=zqLtFilled(t0,k)}})}catch(e){}}
+function zqLtFilled(t,k){const v=zqLtFillGet(k).trim();return v?String(t).replace(/…/,v):String(t)}
+function zqLtSpk(t,k){return zqLtFilled(t,k).replace(/…/g,'').replace(/\s+([?.!,])/g,'$1').replace(/\s{2,}/g,' ').trim()}
+function zqLtRepHTML(p){const R=ZQ_LT_REP[p[0]],L_=R&&R[S.lang];if(!L_)return '';const en=ZQK_L();
+  return `<details class="zl-rep"><summary>${en?'What they might say':'Що можуть відповісти'}</summary><ul>${L_.map(r=>`<li><button class="zl-rp" onclick="zqLtSay(this,${js(r[0])})"><b lang="${S.lang}">${esc(r[0])}</b><small>${esc(en&&r[2]?r[2]:r[1])}</small></button></li>`).join('')}</ul></details>`}
+function zqLtCard(p,i,cid){const en=ZQK_L(),T=(u,e)=>en?e:u,da=S.lang==='da',t0=da?p[0]:p[1],sp=`zqLtSpk(${js(t0)},${js(p[0])})`;
+  return `<div class="zl-ph" data-k="${esc(p[0])}" style="--d:${Math.min(i,8)*45}ms"><b lang="${S.lang}">${esc(zqLtFilled(t0,p[0]))}</b><small>${esc(zqLtMean(p,en,da))}</small>
+     <div class="zl-acts"><button class="zl-say" onclick="zqLtSay(this,${sp})">${icn('speaker')}${T('Скажи','Say')}</button><button class="zl-slow" onclick="zqLtSay(this,${sp},1)" aria-label="${T('Повільно','Slowly')}" title="${T('Повільно','Slowly')}">${icn('turtle')}</button><button onclick="lightShow(${i},'${cid}')">${zqLtIc()}${T('Показати','Show')}</button></div>${zqLtRepHTML(p)}</div>`}
+function zqLtRec(k){try{S.ltRec=S.ltRec||{};const L_=(S.ltRec[S.lang]=S.ltRec[S.lang]||[]);if(L_[0]===k)return;const i=L_.indexOf(k);if(i>=0)L_.splice(i,1);L_.unshift(k);L_.length=Math.min(L_.length,4);save()}catch(e){}}
+function zqLtRecentHTML(cid){try{if(cid==='mine')return '';const en=ZQK_L(),A=zqLtAll(),R=((S.ltRec||{})[S.lang]||[]).map(k=>A.find(x=>x.p[0]===k)).filter(Boolean).slice(0,3);if(!R.length)return '';
+  return `<div class="zl-recent"><small>${en?'Recent':'Недавні'}</small>${R.map(x=>`<button class="zl-hb" onclick="lightShow(${x.i},'${x.cid}')" lang="${S.lang}">${esc(zqLtFilled(S.lang==='da'?x.p[0]:x.p[1],x.p[0]))}</button>`).join('')}</div>`}catch(e){return ''}}
+function zqLtFind(q){try{const L_=document.getElementById('zlList');if(!L_)return;q=String(q||'').trim().toLowerCase();const en=ZQK_L(),da=S.lang==='da';
+  if(!q){const C=zqLtCat(ZQ_LTC)||ZQ_LT[0];L_.innerHTML=zqLtRecentHTML(C.id)+C.p.map((p,i)=>zqLtCard(p,i,C.id)).join('')}
+  else{const seen=new Set(),R=zqLtAll().filter(x=>{if(seen.has(x.p[0]))return false;const h=[da?x.p[0]:x.p[1],zqLtMean(x.p,en,da),x.p[2]].join(' ').toLowerCase();if(!h.includes(q))return false;seen.add(x.p[0]);return true}).slice(0,20);
+    L_.innerHTML=R.length?R.map((x,j)=>zqLtCard(x.p,x.i,x.cid)).join(''):`<p class="zl-none">${en?'Nothing found. Try another word.':'Нічого не знайдено. Спробуй інше слово.'}</p>`}
+  if(typeof ltPinDeco==='function')ltPinDeco()}catch(e){}}
+
+const ZQ_LT_ORD=['shop','bus','kom','sch','apo','doc','sos'];ZQ_LT.sort((a,b)=>ZQ_LT_ORD.indexOf(a.id)-ZQ_LT_ORD.indexOf(b.id));
 function zqLtMean(p,en,da){return en?(da?(p[4]||p[1]):p[2]):(da?p[2]:(p[3]||p[2]))}
-let ZQ_LTC='sos';
+let ZQ_LTC='shop';
 
 const ZQ_LT_IC={sos:'<path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1"/><path d="M6 20v-6a6 6 0 0 1 12 0v6"/><path d="M4 20h16"/><path d="M12 11v5M9.5 13.5h5"/>',
   apo:'<rect x="3.5" y="9" width="17" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.6 8.2l4.8 8.6"/>',
@@ -11665,26 +11722,28 @@ function lightScreen(cat){try{if(cat)ZQ_LTC=cat;applyTheme();document.body.class
   const tx=p=>da?p[0]:p[1],mean=p=>zqLtMean(p,en,da),cc=id=>ZQ_LT_CC[id]||'#B9A2FF';
   const tel=(n,t)=>`<a class="zl-tel" href="tel:${n}" onclick="return zqTelArm(this)" data-n="${n}"><b>${n}</b><span>${t}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 5.5 5.5l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i></a>`;
   app.innerHTML=`<div class="zl" style="--cc:${cc(C.id)}">
-   <div class="pg-hd"><div><small>${L().flag} ${esc(langName())}</small><h1>${T('Ліхтарик','Lantern')}</h1></div><button class="pg-x" onclick="tabGo('talk')" aria-label="${T('Закрити','Close')}">${icn('close')}</button></div>
+   <div class="pg-hd"><div><small>${L().flag} ${esc(langName())}</small><h1>${T('Ліхтарик','Lantern')}</h1></div>${C.id!=='sos'?`<button class="zl-sosb" onclick="lightScreen('sos')" aria-label="${T('Екстрено: номери й фрази','Emergency: numbers and phrases')}">${da?'112':'911'}</button>`:''}<button class="pg-x" onclick="tabGo('talk')" aria-label="${T('Закрити','Close')}">${icn('close')}</button></div>
    <section class="zl-hero"><span class="zl-stars" aria-hidden="true"></span><span class="zl-glow" aria-hidden="true"></span>${zqLtLamp()}
     <div class="zl-ht"><small>${T('Фрази на випадок','Phrases for real life')}</small><b>${T('Покажи або дай грі сказати за тебе','Show it, or let the game say it for you')}</b>
      <span class="zl-hp off">${T('без інтернету','works offline')}</span></div></section>
+   <div class="zl-help" role="group" aria-label="${T('Рятівні фрази','Lifesaver phrases')}"><small>${T('Рятівні фрази','Lifesavers')}</small><div>${zqLtCat('help').p.map((p,i)=>`<button class="zl-hb" onclick="lightShow(${i},'help')">${esc(en?p[5][1]:p[5][0])}</button>`).join('')}</div></div>
+   <label class="zl-find">${icn('search')}<input type="search" placeholder="${T('Знайти фразу…','Find a phrase…')}" aria-label="${T('Знайти фразу','Find a phrase')}" oninput="zqLtFind(this.value)" autocomplete="off"></label>
    <div class="zl-cats" role="tablist">${ZQ_LT.map(c=>`<button class="zl-cat${c.id===C.id?' on':''}" role="tab" aria-selected="${c.id===C.id}" style="--cc:${cc(c.id)}" onclick="lightScreen('${c.id}')"><span class="zl-ci">${zqLtCatIc(c.id)}</span>${esc(en?c.t[1]:c.t[0])}</button>`).join('')}</div>
    ${C.id==='sos'?`<div class="zl-sos">${da?tel('112',T('швидка, пожежна, поліція','ambulance, fire, police'))+tel('1813',T('невідкладна допомога, коли твій лікар не працює — лише в Столичному регіоні; в інших регіонах свій номер','urgent help when your doctor\'s office is closed — Capital Region only; other regions have their own number'))+tel('114',T('поліція, не терміново','police, non-urgent')):tel('911',T('швидка, пожежна, поліція (США)','ambulance, fire, police (USA)'))}</div>`:''}
-   <div class="zl-list">${C.p.map((p,i)=>`<div class="zl-ph" style="--d:${i*45}ms"><b lang="${S.lang}">${esc(tx(p))}</b><small>${esc(mean(p))}</small>
-     <div class="zl-acts"><button class="zl-say" onclick="zqLtSay(this,${js(tx(p).replace(/…/g,''))})">${icn('speaker')}${T('Скажи','Say')}</button><button class="zl-slow" onclick="zqLtSay(this,${js(tx(p).replace(/…/g,''))},1)" aria-label="${T('Повільно','Slowly')}" title="${T('Повільно','Slowly')}">${icn('turtle')}</button><button onclick="lightShow(${i})">${zqLtIc()}${T('Показати','Show')}</button></div></div>`).join('')}</div>
+   <div class="zl-list" id="zlList">${zqLtRecentHTML(C.id)}${C.p.map((p,i)=>zqLtCard(p,i,C.id)).join('')}</div>
    <p class="zl-warn">${T('Фрази склав ШІ, носії ще не перевіряли. У небезпеці — одразу дзвони '+(da?'112':'911')+'.','Phrases written by AI, not yet checked by native speakers. In danger — call '+(da?'112':'911')+' right away.')}</p></div>`;
-  window.scrollTo(0,0);try{const on=app.querySelector('.zl-cat.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}emit('screen','talk')}catch(e){console.error(e)}}
+  window.scrollTo(0,0);try{if(typeof ltPinDeco==='function')ltPinDeco()}catch(e){}try{const on=app.querySelector('.zl-cat.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}emit('screen','talk')}catch(e){console.error(e)}}
 function zqTelArm(a){try{if(a.dataset.arm==='1')return true;a.dataset.arm='1';a.classList.add('arm');const sp=a.querySelector('span'),en=ZQK_L();if(sp){a.dataset.t=sp.textContent;sp.textContent=en?'Tap again to call '+a.dataset.n:'Торкнись ще раз, щоб подзвонити на '+a.dataset.n}
   setTimeout(()=>{try{a.dataset.arm='';a.classList.remove('arm');if(sp&&a.dataset.t)sp.textContent=a.dataset.t}catch(e){}},4000);return false}catch(e){return true}}
-function zqLtSay(b,t,slow){try{if(slow&&typeof slowSpeak==='function')slowSpeak(t);else speak(t)}catch(e){}const c=b&&b.closest('.zl-ph,.zl-fin');if(!c)return;
+function zqLtSay(b,t,slow){try{if(slow&&typeof slowSpeak==='function')slowSpeak(t);else speak(t)}catch(e){}const c=b&&b.closest('.zl-ph,.zl-fin');if(!c)return;if(c.dataset.k)zqLtRec(c.dataset.k);
   document.querySelectorAll('.zl-ph.say,.zl-fin.say').forEach(x=>x.classList.remove('say'));c.classList.add('say');clearTimeout(c._zt);c._zt=setTimeout(()=>c.classList.remove('say'),Math.min(6000,900+t.length*(slow?110:75)))}
 function zqLtIc(){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'}
-function lightShow(i){try{const C=ZQ_LT.find(c=>c.id===ZQ_LTC)||ZQ_LT[0],n=C.p.length;i=((i%n)+n)%n;const p=C.p[i],da=S.lang==='da',t=da?p[0]:p[1],en=ZQK_L(),cc=ZQ_LT_CC[C.id]||'#FFD27A';document.querySelectorAll('.zl-full').forEach(e=>e.remove());
+function lightShow(i,cid){try{const C=zqLtCat(cid||ZQ_LTC)||ZQ_LT[0],n=C.p.length;i=((i%n)+n)%n;const p=C.p[i],da=S.lang==='da',t0=da?p[0]:p[1],fl=zqLtFillGet(p[0]),t=zqLtFilled(t0,p[0]),en=ZQK_L(),cc=ZQ_LT_CC[C.id]||'#FFD27A';zqLtRec(p[0]);document.querySelectorAll('.zl-full').forEach(e=>e.remove());
   document.body.insertAdjacentHTML('beforeend',`<div class="zl-full" role="dialog" aria-modal="true" style="--cc:${cc}" onclick="if(event.target===this)this.remove()"><button class="zl-x" onclick="this.parentElement.remove()" aria-label="${en?'Close':'Закрити'}">${icn('close')}</button>
-   <div class="zl-fin"><span class="zl-fc">${zqLtCatIc(C.id)}${esc(en?C.t[1]:C.t[0])} · ${i+1} / ${n}</span><b lang="${S.lang}">${esc(t)}</b><small>${esc(zqLtMean(p,en,da))}</small>
-   <div class="zl-fb"><button class="zl-fs" onclick="zqLtSay(this,${js(t.replace(/…/g,''))})">${icn('speaker')} ${en?'Say it':'Скажи'}</button><button class="zl-fsl" onclick="zqLtSay(this,${js(t.replace(/…/g,''))},1)">${icn('turtle')} ${en?'Slowly':'Повільно'}</button></div></div>
-   ${n>1?`<button class="zl-nv p" onclick="lightShow(${i-1})" aria-label="${en?'Previous phrase':'Попередня фраза'}">${icn('chev')}</button><button class="zl-nv n" onclick="lightShow(${i+1})" aria-label="${en?'Next phrase':'Наступна фраза'}">${icn('chev')}</button>`:''}
+   <div class="zl-fin"><span class="zl-fc">${zqLtCatIc(C.id)}${esc(en?C.t[1]:C.t[0])} · ${i+1} / ${n}</span><b lang="${S.lang}" class="zl-fbig">${esc(t)}</b><small>${esc(zqLtMean(p,en,da))}</small>
+   ${/…/.test(t0)?`<label class="zl-fill"><span>${en?'Fill in the blank (kept only on this phone):':'Допиши пропуск (зберігається лише на цьому телефоні):'}</span><input type="text" value="${esc(fl)}" placeholder="${en?'e.g. your address':'напр. твоя адреса'}" oninput="zqLtFillSet(${js(p[0])},this.value,${js(t0)})" autocomplete="off"></label>`:''}
+   <div class="zl-fb"><button class="zl-fs" onclick="zqLtSay(this,zqLtSpk(${js(t0)},${js(p[0])}))">${icn('speaker')} ${en?'Say it':'Скажи'}</button><button class="zl-fsl" onclick="zqLtSay(this,zqLtSpk(${js(t0)},${js(p[0])}),1)">${icn('turtle')} ${en?'Slowly':'Повільно'}</button></div>${zqLtRepHTML(p)}</div>
+   ${n>1?`<button class="zl-nv p" onclick="lightShow(${i-1},'${C.id}')" aria-label="${en?'Previous phrase':'Попередня фраза'}">${icn('chev')}</button><button class="zl-nv n" onclick="lightShow(${i+1},'${C.id}')" aria-label="${en?'Next phrase':'Наступна фраза'}">${icn('chev')}</button>`:''}
    <em class="zl-fh">${en?'Hand the phone to the person — the text is big':'Дай телефон людині — текст великий'}</em></div>`)}catch(e){}}
 
 {const _tkL=talkTab;talkTab=function(){const r=_tkL.apply(this,arguments);try{const en=ZQK_L(),T=(u,e)=>en?e:u,a=document.getElementById('app');if(!a||a.querySelector('.zl-life'))return r;
@@ -12039,18 +12098,20 @@ weekReport=function(){applyTheme();const en=wsEn(),w=weekStats(0),p=weekStats(1)
 
 
 function ltPins(){S.ltPin=S.ltPin||{};return S.ltPin[S.lang]=S.ltPin[S.lang]||[]}
-function ltFind(k){for(const c of ZQ_LT){if(c.id==='mine')continue;const p=c.p.find(x=>x[0]===k);if(p)return p}return null}
+function ltFind(k){for(const c of ZQ_LT.concat(typeof zqLtCat==='function'?[zqLtCat('help')]:[])){if(c.id==='mine')continue;const p=c.p.find(x=>x[0]===k);if(p)return p}return null}
 function ltSyncMine(){const i=ZQ_LT.findIndex(c=>c.id==='mine'),P=ltPins().map(ltFind).filter(Boolean);
-  if(!P.length){if(i>=0)ZQ_LT.splice(i,1);if(ZQ_LTC==='mine')ZQ_LTC='sos';return}
+  if(!P.length){if(i>=0)ZQ_LT.splice(i,1);if(ZQ_LTC==='mine')ZQ_LTC='shop';return}
   const C={id:'mine',ic:'⭐',t:['Мої фрази','My phrases'],p:P};if(i>=0)ZQ_LT[i]=C;else ZQ_LT.unshift(C)}
 function ltPin(k,btn){try{const L_=ltPins(),i=L_.indexOf(k),en=typeof uiEn==='function'&&uiEn();if(i>=0)L_.splice(i,1);else{L_.push(k);if(L_.length>30)L_.shift()}save();
   const on=i<0;if(btn){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)}
   toast(on?(en?'Added to “My phrases”':'Додано в «Мої фрази»'):(en?'Removed from “My phrases”':'Прибрано з «Моїх фраз»'));
   if(ZQ_LTC==='mine'||(on&&ltPins().length===1))lightScreen()}catch(e){console.error(e)}}
+function ltPinDeco(){try{const en=typeof uiEn==='function'&&uiEn(),pins=ltPins();
+  document.querySelectorAll('#app .zl .zl-ph[data-k]').forEach(el=>{if(el.querySelector('.zl-pin'))return;const k=el.dataset.k,on=pins.includes(k);
+    el.insertAdjacentHTML('afterbegin',`<button class="zl-pin${on?' on':''}" aria-pressed="${on}" aria-label="${en?'Save to My phrases':'Зберегти в «Мої фрази»'}" onclick="ltPin(${js(k)},this)">${icn('star')}</button>`)})}catch(e){}}
 {const _ls=lightScreen;lightScreen=function(cat){try{ltSyncMine()}catch(e){}const r=_ls.apply(this,arguments);
   try{const C=ZQ_LT.find(c=>c.id===ZQ_LTC)||ZQ_LT[0],da=S.lang==='da',en=typeof uiEn==='function'&&uiEn(),pins=ltPins();
-    document.querySelectorAll('#app .zl-list .zl-ph').forEach((el,i)=>{const p=C.p[i];if(!p||el.querySelector('.zl-pin'))return;const k=p[0],on=pins.includes(k);
-      el.insertAdjacentHTML('afterbegin',`<button class="zl-pin${on?' on':''}" aria-pressed="${on}" aria-label="${en?'Save to My phrases':'Зберегти в «Мої фрази»'}" onclick="ltPin(${js(k)},this)">${icn('star')}</button>`)});
+    ltPinDeco();
     if(C.id==='mine'){const l=document.querySelector('#app .zl-list');if(l)l.insertAdjacentHTML('beforebegin',`<p class="zl-mine">${en?'Your saved phrases — always at hand, even without internet.':'Твої збережені фрази — завжди під рукою, навіть без інтернету.'}</p>`)}}catch(e){}
   return r}}
 (function(){const st=document.createElement('style');st.textContent=CSSX[56];document.head.appendChild(st)})();
@@ -12815,10 +12876,10 @@ on('item:render',it=>{try{if(!it||it.kind!=='gbuild'||!it.g||!lsA1())return;cons
     const over=os[os.length-1].getBoundingClientRect().bottom-(innerHeight-12),room=c.getBoundingClientRect().top-hb-8,hide=mr&&mr.bottom>hb?mr.bottom-hb+4:0;
     if((first?over>0:scrollY>0&&hide>0)&&room>0){let d=Math.min(Math.max(over,hide),room);if(hide&&d<hide&&mr)d=Math.min(d,Math.max(0,mr.top-hb-4));if(d<=0)return;const mx=document.documentElement.scrollHeight-innerHeight-scrollY;if(d>mx){const o=os[0].parentNode;o.style.paddingBottom=(parseFloat(getComputedStyle(o).paddingBottom)||0)+(d-mx)+'px'}window.scrollBy(0,d)}};
   setTimeout(()=>adj(1),160);setTimeout(()=>adj(0),700)}}catch(e){}return r}}
-const NL_SCN_K=new Set(['fill','fillt','choice','build','type','listen','trans','mcq','pic','picchoice','irr','gram']);
-on('item:render',it=>{try{if(window.NF_NO_DAY1||innerHeight<780||!it||!NL_SCN_K.has(it.kind))return;const app=document.getElementById('app'),tr=app&&app.querySelector(':scope > .top-row');if(!tr||app.querySelector(':scope > .nl-scn'))return;
+const NL_SCN_K=new Set(['fill','fillt','choice','build','type','pic','picchoice','listen','trans','mcq','irr','gram']);
+on('item:render',it=>{try{if(window.NF_NO_DAY1||innerHeight<640||!it||!NL_SCN_K.has(it.kind))return;const app=document.getElementById('app'),tr=app&&app.querySelector(':scope > .top-row');if(!tr||app.querySelector(':scope > .nl-scn'))return;
   let sc=typeof lsScene==='function'&&lsScene();if(!sc)return;if(/^(Минулого разу|Last time)/.test(String(it.phase||''))){const c=lsCnt(),k=(c.d===today()?c.n-1:c.n)-1,y=k>=0&&lsAt(k);if(y)sc=y}const cov=lsCov(sc,1);if(!cov)return;
-  tr.insertAdjacentHTML('afterend',`<div class="nl-scn${/_[24]\.webp/.test(cov)?' nl-scn-o':''}" aria-hidden="true">${cov.replace('loading="lazy"','')}<span class="nl-scn-c"><i class="nl-scn-ff">${typeof ZQ_FF_SVG!=='undefined'?ZQ_FF_SVG:''}</i>${esc(dlgTitle(sc.s))}</span></div>`)}catch(e){}});
+  tr.insertAdjacentHTML('afterend',`<div class="nl-scn nl-scn-pl${/_[24]\.webp/.test(cov)?' nl-scn-o':''}" aria-hidden="true">${cov.replace('loading="lazy"','')}<span class="nl-scn-c"><i class="nl-scn-ff">${typeof ZQ_FF_SVG!=='undefined'?ZQ_FF_SVG:''}</i>${esc(dlgTitle(sc.s))}</span></div>`)}catch(e){}});
 on('result',o=>{try{if(!o||o.title!=='Повторення завершено!')return;const u=document.querySelector('#app .nf-unlock'),r=u&&u.querySelector('.nf-ul-ring');if(!r||u.querySelector('.ls-open'))return;const sc=lsScene();if(!sc)return;const cov=lsCov(sc);if(!cov)return;
   const ST=nfStages(planBlocks().filter(b=>!b.bonus)).filter(x=>x.bs.length&&!x.bonus),d=ST.map(x=>x.bs.every(b=>b.done)),k=d.lastIndexOf(true);if(k<0)return;  
   r.outerHTML=`<div class="ls-open nl-ul-open" role="img" aria-label="${LST('Картинка розмови відкривається частина за частиною','The scene opens part by part')}">${cov.replace('loading="lazy"','')}<b class="ls-veil" style="--f0:${Math.round(100*k/ST.length)}%;--f1:${Math.round(100*(k+1)/ST.length)}%"></b><span class="ls-twk" aria-hidden="true" style="--f1:${Math.round(100*(k+1)/ST.length)}%"><i></i><i></i><i></i></span></div><div class="ls-pips" aria-hidden="true">${ST.map((x,i)=>`<i class="${i===k?'now':d[i]?'on':''}"><svg viewBox="0 0 20 24"><path d="M2 23V8l8-6 8 6v15z"/><rect x="6.5" y="11" width="7" height="8" rx="1.2"/></svg></i>`).join('')}</div>`;
