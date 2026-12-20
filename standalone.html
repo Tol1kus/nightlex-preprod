@@ -20054,9 +20054,9 @@ function uiChooseHTML(){const cur=typeof uiEn==='function'&&uiEn()?'en':'uk';
   return `<div class="onb nf-onb nf-full nf-launch ui-first">
     <div class="nf-brand"><b class="nl-wm" aria-label="NightLex"><i>Night</i><i class="lx">Lex</i><svg class="nl-wm-s" viewBox="-10 -10 20 20" aria-hidden="true"><path d="${nfSpark(0,0,9)}"/></svg></b></div>
     <h2 class="ui-q" data-noi18n>Interface language</h2>
-    ${opt('uk','UA','Українська','вчу англійську (US) або данську')}
-    ${opt('en','EN','English','learn Danish with English explanations')}
+    ${uiFromEn()?opt('en','EN','English','learn Danish with English explanations')+opt('uk','UA','Українська','вчу англійську (US) або данську'):opt('uk','UA','Українська','вчу англійську (US) або данську')+opt('en','EN','English','learn Danish with English explanations')}
   </div>`}
+function uiFromEn(){try{return /[?&]ui=en(&|$)/.test(location.search)}catch(e){return false}}
 function uiWaitSplash(){const el=document.querySelector('#app .ui-first');if(!el||!document.querySelector('.nf-splash:not(.out)'))return;el.classList.add('ui-wait');
   const t=setInterval(()=>{const sp=document.querySelector('.nf-splash');if(!sp||sp.classList.contains('out')){clearInterval(t);el.classList.remove('ui-wait')}},120)}
 function uiChooseScreen(){applyTheme();document.body.classList.add('in-session');REDRAW=uiChooseScreen;app.innerHTML=uiChooseHTML();uiWaitSplash()}
@@ -24677,7 +24677,7 @@ on('home:after',()=>{try{if(S.a2hs||!(S.xp>0)||lxStandalone()||lxIAB()||document
 
 function lxIAB(){return /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Snapchat|Pinterest|LinkedInApp|Line\//i.test(navigator.userAgent||'')}
 
-function lxEn(){try{if(typeof uiEn==='function'&&uiEn())return true;if(localStorage.getItem(UI_KEY))return false;const r=document.referrer||'';if(/nightlex\.com\/(en|da)\//.test(r))return true;if(/nightlex\.com\/?(\?|$)/.test(r))return false;return !/^(uk|ru)/i.test(navigator.language||'')}catch(e){return false}}
+function lxEn(){try{if(typeof uiEn==='function'&&uiEn())return true;if(localStorage.getItem(UI_KEY))return false;if(typeof uiFromEn==='function'&&uiFromEn())return true;const r=document.referrer||'';if(/nightlex\.com\/(en|da)\//.test(r))return true;if(/nightlex\.com\/?(\?|$)/.test(r))return false;return !/^(uk|ru)/i.test(navigator.language||'')}catch(e){return false}}
 function lxIabSheet(){try{const en=lxEn(),ios=lxIOS();if(document.querySelector('.lx-iab'))return;
   document.body.insertAdjacentHTML('beforeend',`<div class="rt-sheet-bg on nw-bg lx-a2 lx-iab" role="dialog" aria-modal="true" aria-label="${en?'Open in your browser':'Відкрий у браузері'}">${/Instagram/i.test(navigator.userAgent||'')?`<span class="lx-ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>`:''}<div class="rt-sheet lx-a2c">
    <div class="lx-ph" aria-hidden="true"><i></i><i></i><i></i><i class="lx-app"><span>☾</span></i><i></i><i></i></div>
