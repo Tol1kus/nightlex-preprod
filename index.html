@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob: https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com; connect-src 'self' https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com https://api.nightlex.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><link rel="stylesheet" href="style.0a38928326.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Nightlex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;let re=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!re){re=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})</script><script>/* Cloudflare Web Analytics — лише на nightlex.com (не preprod, не тести) */if(/(^|\.)nightlex\.com$/.test(location.hostname)){const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "416b3480b5704fedb942b3c203d0e05c"}';document.head.appendChild(s)}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob: https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com; connect-src 'self' https://tol1kus.github.io/nightlex-audio-da/ https://tol1kus.github.io/nightlex-audio-en/ https://voice-da0.nightlex.com https://voice-da1.nightlex.com https://voice-en0.nightlex.com https://voice-en1.nightlex.com https://api.nightlex.com https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><link rel="stylesheet" href="style.0549bb6969.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Nightlex"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{const had=!!navigator.serviceWorker.controller;let re=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!re){re=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{})})</script><script>/* Cloudflare Web Analytics — лише на nightlex.com (не preprod, не тести) */if(/(^|\.)nightlex\.com$/.test(location.hostname)){const s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token": "416b3480b5704fedb942b3c203d0e05c"}';document.head.appendChild(s)}</script>
 <meta name="theme-color" content="#19181B">
 <title>Nightlex — данська й англійська</title>
 <style>@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/golos-text-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
@@ -10345,11 +10345,6 @@ const MIC_DEFS='<svg id="micDefs" width="0" height="0" aria-hidden="true" style=
   '<pattern id="micPQ" width="4.4" height="3" patternUnits="userSpaceOnUse"><rect x=".3" y=".2" width="3.6" height="1.1" rx=".55" fill="#fff" fill-opacity=".14"/><rect x="2.5" y="1.7" width="3.6" height="1.1" rx=".55" fill="#fff" fill-opacity=".1"/><rect x="-1.9" y="1.7" width="3.6" height="1.1" rx=".55" fill="#fff" fill-opacity=".1"/></pattern>'+
   '</defs></svg>';
 function micDefs(){try{if(!document.getElementById('micDefs'))document.body.insertAdjacentHTML('beforeend',MIC_DEFS)}catch(e){}}
-function micRows(hs,s,W,G){const wd=h=>micHW(h,G),tot=hs.reduce((a,h)=>a+wd(h),0),cap=W>120?W-16:(micCompact(s)?270:300);
-  if(hs.length<3||tot<=cap)return [hs];let best=1,bv=1e9,acc=0;
-  for(let i=1;i<hs.length;i++){acc+=wd(hs[i-1]);const v=Math.max(acc,tot-acc);if(v<bv){bv=v;best=i}}
-  if(bv<=cap||hs.length<5)return [hs.slice(0,best),hs.slice(best)];
-  const n=Math.min(4,Math.max(3,Math.ceil(tot/cap))),rows=[[]];let w=0;hs.forEach(h=>{const x=wd(h);if(w&&w+x>Math.min(cap,tot/n*1.18)&&rows.length<n){rows.push([]);w=0}rows[rows.length-1].push(h);w+=x});return rows}
 function micBgHTML(W,G,seed){const w=W>120?Math.round(W):360,P=G.pad,cp=G.cp,R=x=>Math.round(x*10)/10,yb=P+Math.round(G.H*.62),h=yb+10;
   let q=(seed^0x9e3779b9)>>>0;const rn=()=>((q=(Math.imul(q,1103515245)+12345)>>>0)>>>8)/16777216;
   let o=`<ellipse class="mcl" cx="${R(w*(.42+rn()*.2))}" cy="${R(P*.34)}" rx="${R(w*.2)}" ry="${cp?3:5}" fill="url(#micGK)"/><ellipse class="mcl b" cx="${R(w*(.78+rn()*.12))}" cy="${R(P*.62)}" rx="${R(w*.14)}" ry="${cp?2.5:4}" fill="url(#micGK)"/>`;
@@ -10373,10 +10368,18 @@ function micBgHTML(W,G,seed){const w=W>120?Math.round(W):360,P=G.pad,cp=G.cp,R=x
 const MIC_SKY='<div class="mic-sky" aria-hidden="true"><i></i><i></i><i></i></div><svg class="mic-cosmos" aria-hidden="true"><circle class="mmh" cx="30" cy="19" r="24" fill="url(#micGM)"/><circle cx="30" cy="19" r="6.5" fill="url(#micGO)"/>'+
   '<g class="ms1"><circle cx="14%" cy="9" r=".9"/><circle cx="38%" cy="6" r="1.1"/><circle cx="57%" cy="14" r=".8"/><circle cx="76%" cy="5" r="1"/><circle cx="93%" cy="17" r=".9"/></g>'+
   '<g class="ms2"><circle cx="24%" cy="16" r=".8"/><circle cx="47%" cy="22" r=".7"/><circle cx="66%" cy="9" r="1.2"/><circle cx="85%" cy="11" r=".7"/><circle cx="4%" cy="34" r=".7"/></g></svg>';
-function micStreetHTML(s,b,W){micDefs();const hs=micHouses(s,b),seed=micHash((s.t&&s.t(b))||s.k),lg=micLang(s),one=hs.length===1&&!s.free,G=micGeo(s,one),fx=W>120&&(!s.free||G.strip);let i0=0;
-  return MIC_SKY+micBgHTML(W,G,seed)+micRows(hs,s,W,G).map((r,ri)=>{let o=r.map((x,j)=>micHouseHTML(x,i0+j,seed,lg,G,ri)).join('');
-    if(fx){const half=Math.ceil((W-r.reduce((a,h)=>a+micHW(h,G),0))/2)+4;o=micFill(half,seed+ri*7,G,ri)+o+micFill(half,(seed>>>3)+ri*5,G,ri)}
-    i0+=r.length;return `<div class="mic-row${fx?' fx':''}" style="--wa:${G.wq-G.qh}px;--qh:${G.qh}px">${o}</div>`}).join('')}
+function micStreetHTML(s,b,W){micDefs();let hs=micHouses(s,b),one=hs.length===1&&!s.free,G=micGeo(s,one);const seed=micHash((s.t&&s.t(b))||s.k),lg=micLang(s);
+  if(one&&W>120&&hs[0].t&&/\s/.test(hs[0].t)&&micHW(hs[0],G)>W-16){const h0=hs[0];hs=String(h0.t).split(/\s+/).filter(Boolean).map(t=>({t,st:h0.st,tap:false}));one=false;G=micGeo(s,false)}
+  const fx=W>120&&(!s.free||G.strip),E=G.cp?14:20,tot=hs.reduce((a,h)=>a+micHW(h,G),0),pan=W>120&&tot+(fx?2*E:16)>W;
+  let o=hs.map((x,j)=>micHouseHTML(x,j,seed,lg,G,0)).join('');
+  if(fx){const half=pan?E:Math.ceil((W-tot)/2)+4;o=micFill(half,seed,G,0)+o+micFill(half,seed>>>3,G,0).replace('class="mic-fx"','class="mic-fx mic-fr"')}
+  const row=`<div class="mic-row${fx?' fx':''}" style="--wa:${G.wq-G.qh}px;--qh:${G.qh}px">${o}</div>`;
+  return MIC_SKY+micBgHTML(W,G,seed)+(pan?`<div class="mic-pan">${row}</div>`:row)}
+function micPan(st){try{const p=st&&st.querySelector(':scope > .mic-pan');if(!p)return;const hs=[...p.querySelectorAll('.mic-h')];if(!hs.length)return;
+  const t=st.classList.contains('rec')?(hs.find(h=>!h.classList.contains('warm'))||hs[hs.length-1]):(hs.find(h=>h.classList.contains('miss'))||hs[0]);
+  const x=Math.max(0,Math.min(p.scrollWidth-p.clientWidth,t.offsetLeft+t.offsetWidth/2-p.clientWidth/2));if(Math.abs(p.scrollLeft-x)>1)p.scrollTo({left:x,behavior:micRM()?'auto':'smooth'})}catch(e){}}
+function micPanWrap(st,row){try{if(row.parentElement&&row.parentElement.classList.contains('mic-pan'))return;if(row.scrollWidth<=st.clientWidth+1)return;
+  const p=document.createElement('div');p.className='mic-pan';row.before(p);p.append(row)}catch(e){}}
 function micBtnDeco(s,b,state){try{
   if(!b.querySelector('.mic-lamp')){
     if(s.k==='sh'||s.k==='pron')b.innerHTML=`<span class="mic-lamp">${MIC_LAMP}</span><span class="mic-lbl"></span>`;
@@ -10424,7 +10427,7 @@ function micDeco(s,b){if(!b.dataset.micId)b.dataset.micId='m'+(++MIC.seq);b.clas
   const sig=micSig(s,b);if(p.dataset.sig===sig&&st.dataset.sig===sig)return;p.dataset.sig=st.dataset.sig=sig;
   const on=!!(MIC.on&&MIC.on.b===b),l=MIC.last&&MIC.last.k===micKey(s,b)?MIC.last:null;
   st.className='mic-street'+(micCompact(s)?' cp':'')+(s.free?' free':'')+(on?' rec':'')+(l&&l.n&&l.lit>=l.n?' all':'')+(MIC.denied&&!on?' na':'')+(s.free&&!on&&!(l&&l.heard)?' idle':'');  // 6.12.2026 (автор: «прибираємо»): у розмові вулиця без слів не стоїть порожня — з'являється, коли людина говорить, і лишається з почутими словами
-  st.innerHTML=micStreetHTML(s,b,st.clientWidth);
+  st.innerHTML=micStreetHTML(s,b,st.clientWidth);micPan(st);
   const tx=p.querySelector(':scope > .mic-txt');if(tx)tx.innerHTML=micPanel(s,b);
   micBtnDeco(s,b,on?'on':l&&l.n&&l.lit<l.n?'again':'');
   if(!on&&(l||MIC.denied)&&tx&&MIC.rv!==sig){MIC.rv=sig;micReveal(tx)}
@@ -10438,11 +10441,12 @@ function micDecorate(){try{if(typeof app==='undefined'||!app)return;app.querySel
 function micStreetOf(b){try{return b&&b.dataset.micId?app.querySelector(`.mic-street[data-for="${b.dataset.micId}"]`):null}catch(e){return null}}
 function micInterim(run){try{const st=micStreetOf(run.b),row=st&&st.querySelector('.mic-row');if(!row)return;const hs=[...st.querySelectorAll('.mic-h')];const s=run.site;
   if(s.free){const ws=run.txt?run.txt.split(/\s+/).filter(Boolean).slice(0,10):[],seed=micHash(s.k),lg=micLang(s),G=micGeo(s,false);
-    for(let i=0;i<ws.length;i++){const c=row.children[i],hh=micHouseHTML({t:ws[i],st:'warm'},i,seed,lg,G);if(c){const w=c.querySelector('.mic-word');if(!w||w.textContent!==ws[i])c.outerHTML=hh}else row.insertAdjacentHTML('beforeend',hh)}
-    while(row.children.length>ws.length)row.lastElementChild.remove();return}
+    const H=()=>[...row.querySelectorAll(':scope > .mic-h')];for(let i=0;i<ws.length;i++){const c=H()[i],hh=micHouseHTML({t:ws[i],st:'warm'},i,seed,lg,G,0);if(c){const w=c.querySelector('.mic-word');if(!w||w.textContent!==ws[i])c.outerHTML=hh}
+      else{const l=H().pop(),fr=row.querySelector(':scope > .mic-fr');if(l)l.insertAdjacentHTML('afterend',hh);else if(fr)fr.insertAdjacentHTML('beforebegin',hh);else row.insertAdjacentHTML('beforeend',hh)}}
+    H().slice(ws.length).forEach(e=>e.remove());micPanWrap(st,row);micPan(st);return}
   if(!run.t)return;
   if(s.own){const ok=!!run.txt&&micScore(run.txt,run.t)>=.5;hs.forEach(h=>h.classList.toggle('warm',ok))}
-  else{const m=spMarks(run.t,run.txt||'');hs.forEach((h,i)=>h.classList.toggle('warm',!!(m[i]&&m[i].ok)&&!!run.txt))}}catch(e){}}
+  else{const m=spMarks(run.t,run.txt||'');hs.forEach((h,i)=>h.classList.toggle('warm',!!(m[i]&&m[i].ok)&&!!run.txt))}micPan(st)}catch(e){}}
 function micBtnOf(el){const p=el&&el.closest('.mic-ui,.mic-street');return p?app.querySelector(`[data-mic-id="${p.dataset.for}"]`):null}
 function micAgain(el){const b=micBtnOf(el);MIC.last=null;MIC.denied=null;if(b){b.click()}else micDecorate()}
 function micSkip(el){const b=micBtnOf(el),s=micSite(b);try{s&&s.skip&&s.skip(b)}catch(e){}}
@@ -10523,7 +10527,7 @@ function micDayHTML(){let n=0;try{n=(S.spoke||{})[today()]||0}catch(e){}if(!n)re
   '.mic-bg .mb1{animation:micTw 3.2s ease-in-out infinite}.mic-bg .mb2{animation:micTw 3.2s ease-in-out -1.6s infinite}'+
   '.mic-street.rec .mic-bg .mk1,.mic-street.rec .mic-bg .mkc{opacity:.9}'+
 
-  '.mic-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;row-gap:4px;justify-content:center;align-items:flex-end;min-height:20px}.mic-row+.mic-row{margin-top:4px}'+
+  '.mic-row{position:relative;z-index:1;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;min-height:20px}'+'.mic-pan{position:relative;z-index:1;margin:-12px -8px 0;padding-top:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:none}'+'.mic-pan::-webkit-scrollbar{display:none}.mic-pan>.mic-row.fx{width:max-content;justify-content:flex-start;margin:0}'+
   '.mic-row.fx{flex-wrap:nowrap;margin-left:-8px;margin-right:-8px}'+
   '.mic-row::before{content:"";position:absolute;left:-9px;right:-9px;bottom:0;height:calc(var(--wa,8px) + var(--qh,4px));z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 0/100% .7px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 3.4px,transparent 3.4px 4.6px) 0 1.2px/100% calc(var(--qh,4px)*.36) no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 3.4px,transparent 3.4px 4.6px) 2.3px calc(var(--qh,4px)*.62)/100% calc(var(--qh,4px)*.3) no-repeat,linear-gradient(180deg,var(--qy) 0 var(--qh,4px),var(--wt) var(--qh,4px),var(--wb))}'+
   '.mic-row::after{content:"";position:absolute;left:-9px;right:-9px;bottom:0;height:var(--wa,8px);z-index:2;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 1.6px,rgba(255,255,255,.07) 1.6px 2.3px),linear-gradient(180deg,var(--mh,transparent),transparent 60%,color-mix(in srgb,var(--wb) 70%,transparent));animation:micRip 6s ease-in-out infinite alternate}'+
@@ -13425,7 +13429,9 @@ function fitKey(w){try{const g=parseGap(w.sent[S.lang]);if(!g)return '';let s=St
   s=s.toLowerCase().replace(/’/g,"'").replace(/[^\p{L}\p{N}_' -]/gu,'').replace(/\s+/g,' ').trim();let x=5381;for(let i=0;i<s.length;i++)x=(Math.imul(x,33)^s.charCodeAt(i))>>>0;return x.toString(36)}catch(e){return ''}}
 const fitSet=w=>(FIT_SET[S.lang]||{})[fitKey(w)];
 const fitSure=w=>{const s=fitSet(w);return s?s!=='*'&&s[0]!=='=':(FIT_SEEN[S.lang]||'').includes(' '+fitKey(w)+' ')};
-{const _o=fillSafeOpts;fillSafeOpts=function(w,g){const s=w&&g&&w.sent&&fitSet(w);if(s&&s!=='*'){const a=String(g.answer),up=!String(g.pre).trim()&&/^\p{Lu}/u.test(a);return [a].concat(shuffle(s.replace(/^=/,'').split('/')).slice(0,3).map(x=>up?x[0].toUpperCase()+x.slice(1):x))}return _o.apply(this,arguments)}}
+{const _o=fillSafeOpts;fillSafeOpts=function(w,g){const s=w&&g&&w.sent&&fitSet(w);if(s&&s!=='*'){const a=String(g.answer),up=!String(g.pre).trim()&&/^\p{Lu}/u.test(a),lc=x=>String(x).toLowerCase(),o=s.replace(/^=/,'').split('/').filter(x=>lc(x)!==lc(a));
+
+    (g.opts||[]).forEach(x=>{if(o.length<3&&x&&lc(x)!==lc(a)&&!o.some(y=>lc(y)===lc(x)))o.push(x)});return [a].concat(shuffle(o).slice(0,3).map(x=>up?x[0].toUpperCase()+x.slice(1):x))}return _o.apply(this,arguments)}}
 {const _o=fxMaskUk;fxMaskUk=function(u,w){return w&&w.sent&&FIT_SET[S.lang]&&(!fitSure(w)||(typeof hardLv==='function'&&hardLv()<1))?ukSentence(String(u||''),false):_o.apply(this,arguments)}}
 
 
