@@ -3,15 +3,15 @@
 // Встановлення (14.11.2026): не качає заново те, що сторінка щойно завантажила — index.html лише звіряється (304), файли з хешем беруться з HTTP-кешу.
 // 15.11.2026: dev, preprod і main — на одному домені, кеші спільні; назва кешу містить шлях сайту, і кожен SW видаляє лише свої старі кеші
 const PFX='lingvo-'+new URL(self.registration.scope).pathname.replace(/[^a-z0-9-]/gi,'')+'~';  // «~» — щоб «lingvo-nightlex~» не був початком «lingvo-nightlex-main~»
-const CACHE=PFX+'ed2a6d3f48';
-const HASHED=["data/core.6a1dc4a324.js", "data/more.d89ec5a691.js", "data/i18n_en.9c4c0ee9d3.js", "data/i18n_c.ef8ff930e5.js", "fonts/golos-text-cyrillic.woff2", "fonts/golos-text-latin-ext.woff2", "fonts/golos-text-latin.woff2", "fonts/unbounded-cyrillic.woff2", "fonts/unbounded-latin-ext.woff2", "fonts/unbounded-latin.woff2", "fonts/literata-latin-700-normal.woff2", "style.d28eaaa70e.css"];
+const CACHE=PFX+'0de3c25d27';
+const HASHED=["data/core.19fd7e594a.js", "data/more.8df618883c.js", "data/i18n_en.19d96b3d82.js", "data/i18n_c.0a9024c994.js", "fonts/golos-text-cyrillic.woff2", "fonts/golos-text-latin-ext.woff2", "fonts/golos-text-latin.woff2", "fonts/unbounded-cyrillic.woff2", "fonts/unbounded-latin-ext.woff2", "fonts/unbounded-latin.woff2", "fonts/literata-latin-700-normal.woff2", "style.db1a3e75bb.css"];
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','data/sent_A1.json','data/sent_A2.json','data/sent_B1.json','data/sent_B2.json','data/sent_C1.json','data/sent_C2.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all([
   c.addAll(CORE.map(u=>new Request(u,{cache:'no-cache'}))),c.addAll(HASHED)])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==VOICE&&(k.startsWith(PFX)||/^lingvo-[0-9a-f]+$/.test(k))).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // озвучка (11.12.2026) — окремі сайти nightlex-audio-<мова>: назва файла = текст, тому запис незмінний; свій кеш, який не зникає з новою версією гри → вивчене звучить і без інтернету.
 // Програвач просить шматками (Range) — такі відповіді (206) не кешуємо, але повний запис із кешу віддаємо. Перезапис тієї самої фрази → підняти номер VOICE.
-const VOICE=PFX+'voice1',VOICE_MAX=6000;
+const VOICE=PFX+'voice2',VOICE_MAX=6000;
 async function voice(req){const c=await caches.open(VOICE),r=await c.match(req.url);if(r)return r;const res=await fetch(req);
   if(res.status===200&&res.type!=='opaque'){const k=res.clone();c.put(req.url,k).then(async()=>{if(Math.random()<.02){const ks=await c.keys();for(const x of ks.slice(0,Math.max(0,ks.length-VOICE_MAX)))await c.delete(x)}}).catch(()=>{})}return res}
 self.addEventListener('fetch',e=>{
